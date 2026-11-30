@@ -500,7 +500,7 @@
       </div>
 
       <p class="intro-text">
-        平时主要靠 Codex、Claude Code 配合 Dify、RAGFlow 把业务需求做成能跑、能验收的东西。大二给淘宝服饰商家做 AI 商品图时，摸出了一套提示词规范和虚拟试穿工作台；毕业后在公司扛了不少政企离线问答、企业知识库和存量排雷的活；业余还折腾了一个本地私书应用和一个 3D 桌面角色。下面放的都是实际跑起来的截屏、成图和录屏片段，哪块还没做好我也直接写在了下面。
+        平时主要靠 Codex、Claude Code 配合 Dify、RAGFlow 把业务需求做成能跑、能验收的东西。大二给淘宝服饰商家做 AI 商品图时，摸出了一套提示词规范和虚拟试穿工作台；毕业后在公司扛了不少政企离线问答、企业知识库和存量排雷的活；业余还折腾了一个本地私书应用和一个 3D 桌面角色。下面放的都是实际跑起来的截屏、成图和录屏片段。
       </p>
 
       <div class="intro-links">
@@ -530,7 +530,7 @@
         </div>
         <div class="prose">
           <p>
-            给淘宝和跨境服饰商家批量出图时，最难的不是“单张好看”，而是把不同款式的印花字母、烫钻图案、蕾丝花边、绑带版型自然穿到模特身上，还能跟海边强日照、草坪遮阳伞或街头石阶的光影严丝合缝。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
+            给淘宝服饰商家批量出图时，最难的不是“单张好看”，而是把不同款式的印花字母、烫钻图案、蕾丝花边、绑带版型自然穿到模特身上，还能跟海边强日照、草坪遮阳伞或街头石阶的光影严丝合缝。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
           </p>
         </div>
       </div>
@@ -555,7 +555,6 @@
           <div class="tab-switch">
             <button class="active" data-vto-set="resort">海边女装新作</button>
             <button data-vto-set="cn">秋冬同款套图</button>
-            <button data-vto-set="global">跨境大衣多场景</button>
           </div>
         </div>
       </div>
@@ -609,7 +608,6 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
           <p>
             为了不烧在线 API 钱，我拿 10 段公开授权录屏在本地纯 CPU 做了实测选型：<code>Paraformer-zh INT8</code> 转 30 秒音频平均只要 1.02 秒（占 393MB 内存），配合 <code>PP-OCRv6</code> 做界面文字提取，跑通了异步渲染任务和 30 天过期分享页。
           </p>
-          <p class="honest-note">目前局限：已用合成真值和公开录屏跑过评测，还缺真实团队拿内部交接视频做真人盲测。</p>
         </div>
       </div>
     </article>
@@ -640,10 +638,6 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         <div class="shot-bar">
           <span>左：桌面端书页（已打包 macOS arm64 .dmg） · 右：三星 Note9 真机实拍</span>
         </div>
-      </div>
-
-      <div class="col">
-        <p class="honest-note">目前局限：定位是单机本地私书，还没做账号登录和跨设备云同步，不能直接开放公网多用户使用。</p>
       </div>
     </article>
 
@@ -677,9 +671,6 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
             </p>
             <p>
               <strong>排过的真坑二（缺音素静音）：</strong>普通话里像“痛快”的 <code>uai1</code> 超出声学模型词表时，整句合成完原窗却完全静音。按普通话词典把缺失音素展开成已有成分后，重新跑 CPU CTC 对齐恢复了 145 帧口型，实际口型延迟在 20 毫秒左右。
-            </p>
-            <p class="honest-note" style="margin-top:0;">
-              目前还没解决好的地方：本地显卡同时跑对话、语音和动作采样时，首声等待时间还偏长（显卡忙时要几十秒甚至更久），实机麦克风随时打断也还在继续磨。
             </p>
           </div>
         </div>
@@ -809,14 +800,6 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
             { src: './assets/vto-cn-1.jpg', cap: '棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型' },
             { src: './assets/vto-cn-2.jpg', cap: '石阶外景 — 同套服装与人物迁移到自然光街景' },
             { src: './assets/vto-cn-3.jpg', cap: '街头近景 — 保持面料垂感、包扣纹路与日常手持道具衔接' }
-          ]
-        },
-        global: {
-          bar: '跨境大衣多场景套图（同款双面大衣与围巾跨街拍/买手店/咖啡馆光影一致）',
-          items: [
-            { src: './assets/vto-global-1.jpg', cap: '街头外景 — 炭灰双面大衣与灰围巾在自然街景光影下还原' },
-            { src: './assets/vto-global-2.jpg', cap: '买手店室内 — 同款服装与人物切换至冷暖混合橱窗光' },
-            { src: './assets/vto-global-3.jpg', cap: '复古咖啡馆 — 对镜构图保持大衣内里拼色与围巾垂坠' }
           ]
         }
       };
