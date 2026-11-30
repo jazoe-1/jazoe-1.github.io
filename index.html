@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钟国发 · AI 应用落地与智能体实施作品集</title>
+  <meta name="description" content="钟国发（深圳/广州）AI 应用落地与智能体实施作品集：企业级 RAG、政务完全离线智能体、存量 AI 排雷、昇腾 910B 离线压测、Dify 工作流构建器与实时产品界面演示。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --navy: #0b1220;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 32px rgba(15, 23, 42, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn-print {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-print:hover { background: var(--accent-dark); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(15, 118, 110, 0.18), transparent 42%),
+        var(--navy);
+      color: #f8fafc;
+      padding: 52px 24px 44px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #93c5fd;
+      background: rgba(30, 58, 138, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 39px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.3px;
+      max-width: 880px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #60a5fa;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-bottom: 20px;
+      line-height: 1.72;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta strong { color: #f1f5f9; }
+    .hero-meta a { color: #93c5fd; text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .hero-btn.primary {
+      background: #2563eb;
+      color: #fff;
+      border: 1px solid #3b82f6;
+    }
+
+    .hero-btn.primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .hero-btn.secondary {
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-btn.secondary:hover {
+      border-color: #93c5fd;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Verified Proof Bar */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .proof-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 14px 14px 12px;
+    }
+
+    .proof-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: #60a5fa;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 4px;
+    }
+
+    .proof-desc {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Live UI Gallery */
+    .gallery-section {
+      margin-bottom: 34px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+      break-inside: avoid;
+    }
+
+    .shot-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .shot-frame {
+      position: relative;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .shot-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .shot-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .shot-meta {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .shot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shot-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .shot-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .shot-link:hover { text-decoration: underline; }
+
+    .shot-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* Inline Screenshots inside Case Card */
+    .case-shots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .case-shots.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mini-shot {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #f8fafc;
+      cursor: zoom-in;
+    }
+
+    .mini-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-shot figcaption {
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Case Study Cards */
+    .case-list {
+      display: grid;
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+      break-inside: avoid;
+    }
+
+    .case-card:hover { box-shadow: var(--shadow-hover); }
+    .case-card.hidden { display: none; }
+
+    .case-top {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .case-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag.owner-solo {
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .tag.owner-takeover {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tag.neutral {
+      border-color: var(--line);
+      background: #fff;
+      color: var(--ink-2);
+    }
+
+    .case-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .case-title {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .case-repo {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .case-repo a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .case-repo a:hover { text-decoration: underline; }
+
+    .case-summary {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .case-body {
+      padding: 18px 24px 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Inline SVG Architecture Diagram Box */
+    .arch-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .arch-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .arch-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 2-Col Details */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .detail-block h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-block h4::before {
+      content: "";
+      width: 4px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: 13px;
+    }
+
+    .detail-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .detail-list strong { color: var(--ink); }
+
+    /* War Story Callout */
+    .war-story {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    .war-story-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+
+    /* Metrics Row inside card */
+    .card-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metric-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Methodology Section */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .pillar h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* Ownership Transparency Table */
+    .boundary-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    table.boundary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    table.boundary-table th,
+    table.boundary-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    table.boundary-table th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    table.boundary-table td { color: var(--ink-2); }
+    table.boundary-table td strong { color: var(--ink); }
+
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1200px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-shots, .case-shots.three-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 9mm 10mm; }
+      body { background: #fff; font-size: 10.3px; line-height: 1.44; }
+      .topbar, .filter-bar, .hero-actions, .lightbox { display: none !important; }
+      .hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 16px 18px 14px;
+        border-radius: 8px;
+      }
+      .hero-eyebrow { margin-bottom: 8px; font-size: 9.5px; }
+      .hero h1 { font-size: 18.5px; margin-bottom: 7px; }
+      .hero-lead { font-size: 10.5px; margin-bottom: 9px; line-height: 1.48; }
+      .hero-meta { font-size: 10px; margin-bottom: 12px; }
+      .proof-grid { grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .proof-card { padding: 7px 8px; }
+      .proof-val { font-size: 14px; }
+      .proof-title { font-size: 10px; }
+      .proof-desc { font-size: 9px; }
+      .container { padding: 12px 0 0; }
+      .section-header { margin-bottom: 9px; }
+      .section-title { font-size: 14.5px; }
+      .section-sub { font-size: 10px; }
+      .gallery-section { margin-bottom: 14px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .shot-card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .shot-meta { padding: 8px 10px; gap: 3px; }
+      .shot-title { font-size: 11px; }
+      .shot-desc { font-size: 9.5px; }
+      .shot-badge { font-size: 9px; padding: 2px 6px; }
+      .case-list { gap: 11px; }
+      .case-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        page-break-inside: avoid;
+      }
+      .case-card.hidden { display: block !important; }
+      .case-top { padding: 9px 12px 7px; }
+      .case-body { padding: 9px 12px 10px; gap: 8px; }
+      .case-title { font-size: 12.5px; }
+      .case-summary { font-size: 10px; margin-top: 4px; }
+      .arch-box { padding: 7px 9px; }
+      .arch-caption { margin-bottom: 4px; font-size: 9px; }
+      .case-shots { gap: 8px; }
+      .mini-shot figcaption { padding: 4px 7px; font-size: 9.5px; }
+      .detail-grid { grid-template-columns: 1.18fr 0.82fr; gap: 9px; }
+      .detail-list { font-size: 10px; gap: 4px; }
+      .war-story { padding: 7px 9px; font-size: 9.8px; }
+      .metric-pill { font-size: 9.2px; padding: 2px 6px; }
+      .pillars-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 7px; }
+      .pillar { box-shadow: none; padding: 9px; }
+      .pillar h3 { font-size: 11px; margin-bottom: 4px; }
+      .pillar p { font-size: 9.5px; line-height: 1.4; }
+      .boundary-box {
+        box-shadow: none;
+        margin-top: 12px;
+        padding: 10px 12px;
+        page-break-inside: avoid;
+      }
+      table.boundary-table { font-size: 9.5px; margin-top: 7px; }
+      table.boundary-table th, table.boundary-table td { padding: 4px 6px; }
+      .print-break-before { page-break-before: always; break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot">ZG</span>
+        <span>钟国发 · AI 应用落地作品集</span>
+      </a>
+      <div class="nav-links">
+        <a href="#gallery">界面实拍</a>
+        <a href="#cases">核心交付案例</a>
+        <a href="#methodology">AI-Native 交付纪律</a>
+        <a href="#boundary">贡献诚实边界</a>
+        <button class="btn-print" onclick="window.print()">导出 PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">AI-NATIVE APPLICATION &amp; AGENT DELIVERY · 2026 深圳 / 广州</div>
+      <h1>把<em>不稳定的大模型 Demo</em>，做成防幻觉、可验收、可演示的真实产品</h1>
+      <p class="hero-lead">
+        我是<strong>钟国发</strong>（23 岁 · 2026 届毕业生 · 华世智能 AI 应用工程师）。深度结合 <strong>Codex / Claude Code / Dify / RAGFlow / MCP</strong> 做业务交付——核心价值不是空谈概念，而是<strong>拆解业务痛点、搭建确定性防幻觉护栏、接手存量系统排查真故障</strong>，让 AI 能力真正通过政企和企业客户验收。
+      </p>
+      <div class="hero-meta">
+        <span><strong>意向岗位：</strong>AI 应用落地 / 智能体实施 / AI 产品交付</span>
+        <span><strong>城市：</strong>深圳（可接受广州）</span>
+        <span><strong>联系：</strong>15622294127 · 1875150694@qq.com</span>
+        <span><strong>在线主页：</strong><a href="https://jazoe-1.github.io" target="_blank" rel="noreferrer">jazoe-1.github.io</a></span>
+        <span><strong>GitHub：</strong><a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">github.com/jazoe-1</a></span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="./demos/dify-expert-agent/" target="_blank" rel="noreferrer">⚡ 在线体验 Dify 工作流构建器</a>
+        <a class="hero-btn secondary" href="#gallery">📸 查看真实界面实拍</a>
+        <a class="hero-btn secondary" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">📂 访问 GitHub 个人实践仓</a>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-val">65 项排雷</div>
+          <div class="proof-title">假 AI 缺陷审计清零</div>
+          <div class="proof-desc">10 天 141 commits · 清零 31 条严重故障</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">100%</div>
+          <div class="proof-title">政务离线检索引用核验</div>
+          <div class="proof-desc">代码驱动 Dify v3.8 · 无网内网交付</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">82 + 17 库</div>
+          <div class="proof-title">双引擎知识库生产落地</div>
+          <div class="proof-desc">Dify + RAGFlow · 公网安全应急热修</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">8×910B</div>
+          <div class="proof-title">昇腾国产算力实测调优</div>
+          <div class="proof-desc">TTFT 491ms · 纠偏流式吞吐口径失真</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">10,000+</div>
+          <div class="proof-title">商业 AIGC 商品图交付</div>
+          <div class="proof-desc">服饰视觉 SOP · 多模型虚拟影棚工作台</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== LIVE UI GALLERY ==================== -->
+    <section id="gallery" class="gallery-section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Real Product Interface Showcase</div>
+          <h2 class="section-title">真实运行界面实拍（点击可放大查看细节）</h2>
+        </div>
+        <p class="section-sub">以下均为个人实践或分支迭代项目的真实前端运行界面（涉密政企项目因保密要求采用下方脱敏架构图呈现）。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card">
+          <div class="shot-frame" data-lightbox="./assets/agent-explain-overview.png" data-caption="Agent Explain 项目阅读器（lan-ai-bridge）：实时跟踪 Codex/Claude 会话改动、目录架构与验证结果">
+            <img src="./assets/agent-explain-overview.png" alt="Agent Explain 项目阅读器界面" loading="lazy" />
+            <span class="shot-badge">Python 纯标准库 · 实时网页</span>
+          </div>
+          <div class="shot-meta">
+            <div class="shot-head">
+              <span class="shot-title">Agent Explain｜AI 编程会话与架构审计台</span>
+              <a class="shot-link" href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">查看仓库 →</a>
+            </div>
+            <p class="shot-desc">解决团队用 AI 编程时“改了什么看不清、重复代码难发现”的痛点，只读跟随 Codex/Claude 会话，按模块协作图和业务流程展示真实源码证据。</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-frame" data-lightbox="./assets/dify-workflow.png" data-caption="Dify Expert Agent：可视化节点组件库、工作流画布编排与一键校验导出 Dify DSL">
+            <img src="./assets/dify-workflow.png" alt="Dify Expert Agent 工作流画布界面" loading="lazy" />
+            <span class="shot-badge">可在线体验预览</span>
+          </div>
+          <div class="shot-meta">
+            <div class="shot-head">
+              <span class="shot-title">Dify Expert Agent｜可视化工作流构建台</span>
+              <a class="shot-link" href="./demos/dify-expert-agent/" target="_blank" rel="noreferrer">⚡ 在线体验 →</a>
+            </div>
+            <p class="shot-desc">将自然语言需求分阶段拆解为咨询蓝图与 Dify 节点画布，支持节点组件库、可视化编排、校验与 DSL 导出；另有 Python 下一代版本直连真实 Dify API。</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-frame" data-lightbox="./assets/planning-factory.png" data-caption="Planning Factory：7 阶段（澄清→需求→调研→方案→可行→校验→定稿）多模型方案执行台">
+            <img src="./assets/planning-factory.png" alt="Planning Factory 7 阶段方案执行台" loading="lazy" />
+            <span class="shot-badge">7 阶段状态机 · SSE 流式</span>
+          </div>
+          <div class="shot-meta">
+            <div class="shot-head">
+              <span class="shot-title">Planning Factory｜多模型 7 阶段方案工厂</span>
+              <a class="shot-link" href="#case-multiagent">查看说明 →</a>
+            </div>
+            <p class="shot-desc">把业务目标、约束与人工随时插话干预收束进 7 阶段状态机，结合多模型路由与反证核查，同步输出实时事件流、结构化 JSON 与可执行交付方案。</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-frame" data-lightbox="./assets/aii-studio-features.png" data-caption="Aii Studio（VTO）：面向电商服饰商家的 AI 虚拟试穿、服装提取与多模型视觉工作台">
+            <img src="./assets/aii-studio-features.png" alt="Aii Studio 电商虚拟影棚界面" loading="lazy" />
+            <span class="shot-badge">分支二开 · 28/29 commits</span>
+          </div>
+          <div class="shot-meta">
+            <div class="shot-head">
+              <span class="shot-title">Aii Studio（VTO）｜AI 电商虚拟影棚工作台</span>
+              <a class="shot-link" href="#case-multiagent">查看详情 →</a>
+            </div>
+            <p class="shot-desc">基于初始原型深度迭代，完善虚拟试穿、服装提取、多机位套图与 2×2 分块放大，并对接多模型图像/视频代理网关；配套 SOP 累计支撑 10,000+ 商业商品图交付。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== METHODOLOGY + BOUNDARY ==================== -->
+    <section id="methodology" style="margin-bottom: 24px;">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">AI-Native Delivery Discipline</div>
+          <h2 class="section-title">为什么我的 AI 落地「不靠感觉不错就交付」？</h2>
+        </div>
+        <p class="section-sub">高频使用 Codex / Claude Code 加速交付的同时，把精力放在业务拆解与 4 条确定性验收纪律上。</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 01</div>
+          <h3>确定性护栏优先</h3>
+          <p>能用程序规则兜底的绝不赌模型自觉：引用白名单、章节边界保护、零-LLM 槽位派生、fail-closed 权限注册表与防覆盖写库守卫。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 02</div>
+          <h3>双模型复核与熔断</h3>
+          <p>单模型既当运动员又当裁判必出幻觉：关键链路引入 <code>temperature=0</code> 原意核对、启发式降级保底与多级 <code>fail-branch</code> 容错。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 03</div>
+          <h3>真问题与业务级验收</h3>
+          <p>不只测「接口返回 200」，重点抓真机原声演示、并发稳定性、端到端页面操作与 14 套自动判分核验，用客户可见结果替代口头验收。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 04</div>
+          <h3>可回源与一键回滚</h3>
+          <p>从逐页 SHA-256 JSONL 回源到公网热修复一键回滚脚本、从代码编译式工作流到会话审计台，确保线上问题查得清、退得回。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundary" class="boundary-box" style="margin-top: 0; margin-bottom: 30px;">
+      <div class="section-kicker">Contribution Transparency · 诚信边界声明</div>
+      <h2 class="section-title" style="font-size: 16.5px; margin-bottom: 4px;">所有项目严格区分「独立开发 / 主力交付 / 接手主导 / 分支二开」</h2>
+      <p style="font-size: 12.5px; color: var(--muted);">不包装开源底座、不夸大协作边界、不拿刷出来的测试数充门面，面试现场均可按需演示运行效果与个人仓源码。</p>
+
+      <table class="boundary-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">项目</th>
+            <th style="width: 18%;">真实贡献边界</th>
+            <th>可验证核心交付与验收锚点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LAN AI Bridge 三件套</strong></td>
+            <td><strong>100% 独立开发</strong></td>
+            <td>GitHub 公开个人实践项目：Python 3.12+ 纯标准库局域网只读 MCP 文件桥、实时会话与架构审计网页台、简历源码溯源工具。</td>
+          </tr>
+          <tr>
+            <td><strong>Rag2 / rag3 / PureDoc</strong></td>
+            <td><strong>主力交付与维护</strong></td>
+            <td>7 阶段文档预处理管线、融合质量裁决、公网安全热修与 PureDoc 离线版为主力交付；公司既有 Vue 3 用户台负责知识库模块联调。</td>
+          </tr>
+          <tr>
+            <td><strong>SaleAssistant</strong></td>
+            <td><strong>接手主导核心迭代</strong></td>
+            <td>团队同事搭建前期底座，本人接手后提交 141 commits，主导律所多租户改造、1,755 法条防幻觉、8 域排雷与 200 并发验收。</td>
+          </tr>
+          <tr>
+            <td><strong>巡察 v3.8 / 公文写作 / 910B 压测</strong></td>
+            <td><strong>主导 / 独立交付</strong></td>
+            <td>代码驱动工作流升级、双模型复核与原生 DOCX 服务、应用/服务层 910B 防失真压测与 OCR 交付服务（非 CANN 底层算子开发）。</td>
+          </tr>
+          <tr>
+            <td><strong>Aii Studio (VTO) / 造价二开</strong></td>
+            <td><strong>深度分支二开</strong></td>
+            <td>分别基于初始原型分支（28/29 commits）与团队底座（190 文件扩展）完成多模型网关与行业业务闭环。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== CASES ==================== -->
+    <section id="cases" class="print-break-before">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Case Studies &amp; Architecture Blueprints</div>
+          <h2 class="section-title">6 大真实落地代表作（架构蓝图 + 排雷复盘 + 实拍截图）</h2>
+        </div>
+        <p class="section-sub">政企与商业项目已完成脱敏处理；按业务域筛选查看，每张卡片顶部明确标注真实贡献边界。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="作品分类筛选">
+        <button class="filter-btn active" data-filter="all">全部作品 (6)</button>
+        <button class="filter-btn" data-filter="rag">RAG 与防幻觉</button>
+        <button class="filter-btn" data-filter="agent">多智能体与工作流</button>
+        <button class="filter-btn" data-filter="offline">离线与国产算力</button>
+        <button class="filter-btn" data-filter="devtools">AI 提效与审计工具</button>
+        <button class="filter-btn" data-filter="product">产品化与 AIGC 视觉</button>
+      </div>
+
+      <div class="case-list">
+
+        <!-- CASE 1: SaleAssistant -->
+        <article class="case-card" id="case-sale" data-tags="rag agent product">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-takeover">接手主导核心迭代 · 141 commits</span>
+              <span class="tag">法律 RAG 防幻觉</span>
+              <span class="tag">8 域假 AI 排雷</span>
+              <span class="tag neutral">FastAPI · WeKnora · SQLite/PG · ASR/TTS · Playwright</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">01. SaleAssistant｜多行业 AI 销售助手律所垂直改造与 8 域质量治理</h3>
+              <span class="case-repo">企业生产项目 · 脱敏架构展示</span>
+            </div>
+            <p class="case-summary">接手团队既有美业单行业底座后，10 天高密度提交 141 commits，主导多租户组织权限重构、律所 1,755 法条防编造检索闭环，以及覆盖 8 大业务域的假 AI 清零与 200 并发真机验收。</p>
+          </div>
+          <div class="case-body">
+            <div class="arch-box">
+              <div class="arch-caption">
+                <span>ARCHITECTURE · 法律检索三条硬约束 + 生成后引用白名单闭环</span>
+                <span>Zero Hallucinated Law Articles</span>
+              </div>
+              <svg viewBox="0 0 920 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SaleAssistant 法律防幻觉与多租户架构图">
+                <defs>
+                  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                </defs>
+                <rect x="8" y="24" width="150" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="83" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">多租户入口 &amp; 权限</text>
+                <text x="83" y="68" text-anchor="middle" font-size="10.5" fill="#475569">fail-closed 注册表</text>
+                <text x="83" y="84" text-anchor="middle" font-size="10.5" fill="#475569">组织层级 + 分层 Agent</text>
+                <text x="83" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">6 角色隔离验权</text>
+
+                <line x1="158" y1="72" x2="188" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="192" y="24" width="192" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                <text x="288" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">法源路由 + 两段打分重排</text>
+                <text x="288" y="68" text-anchor="middle" font-size="10.5" fill="#334155">行业词 0.75 + 2-gram 0.25</text>
+                <text x="288" y="84" text-anchor="middle" font-size="10.5" fill="#334155">1,755 法条 + 58 判例懒加载</text>
+                <text x="288" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">valid_to 时效强制过滤</text>
+
+                <line x1="384" y1="72" x2="414" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="418" y="24" width="176" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="506" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">LLM 话术生成 + 校验</text>
+                <text x="506" y="68" text-anchor="middle" font-size="10.5" fill="#475569">中文/数字条号归一</text>
+                <text x="506" y="84" text-anchor="middle" font-size="10.5" fill="#475569">verify_citations 白名单</text>
+                <text x="506" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">引用仅程序库表拼装</text>
+
+                <line x1="594" y1="72" x2="624" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="628" y="24" width="136" height="96" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="696" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">跨方言数据层</text>
+                <text x="696" y="68" text-anchor="middle" font-size="10.5" fill="#334155">SQLite / PG 兼容</text>
+                <text x="696" y="84" text-anchor="middle" font-size="10.5" fill="#334155">RETURNING 游标</text>
+                <text x="696" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">并发写锁防死锁</text>
+
+                <line x1="764" y1="72" x2="794" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <rect x="798" y="24" width="114" height="96" rx="8" fill="#0f172a"/>
+                <text x="855" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f8fafc">真机验收</text>
+                <text x="855" y="69" text-anchor="middle" font-size="10.5" fill="#93c5fd">200 并发 0 错</text>
+                <text x="855" y="86" text-anchor="middle" font-size="10.5" fill="#5eead4">p95 386ms</text>
+                <text x="855" y="103" text-anchor="middle" font-size="10" fill="#fde68a">重启 5.65s 无丢数</text>
+              </svg>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>关键落地决策</h4>
+                <ul class="detail-list">
+                  <li><strong>防编造三条硬约束</strong>：模型不允许自由生成法条编号，引用卡片由程序从命中库表拼装；生成文本过 <code>verify_citations</code>（支持「第三十九条」与「第39条」及「N-M」归一）拦截未命中法条。</li>
+                  <li><strong>fail-closed 权限体系</strong>：以 <code>has_permission</code> 权限注册表实现「未登记即默认拒绝」，防止律所/美业多租户跨组织越权与话术串台。</li>
+                  <li><strong>高并发与真机验收</strong>：解决高并发对话 turn 事务嵌套故障，测试服实测 200 并发只读 100%、30 秒 1,143 次混合请求 0 错误（p95 386ms）、重启 5.65 秒恢复无丢数，完成安卓真机 OTA 与客户原声演示。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>8 域排雷复盘（真实踩坑）</h4>
+                <div class="war-story">
+                  <div class="war-story-title">War Story · 揪出 65 处「规则冒充模型」与 11 处「空壳占位」</div>
+                  接手初期表面接口全通，但系统只读复测暴露出大量「假智能」：演示模式伪造连通性成功、空声纹返回随机向量、规则兜底硬算进语义均分。牵头 8 域全量排查清零 31 条严重功能错误，所有规则兜底显式降级标注，才真正通过客户现场原声验收。
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <span class="metric-pill">141 commits · 交付 34 项业务需求</span>
+              <span class="metric-pill">65 处假 AI + 31 条严重故障清零</span>
+              <span class="metric-pill">200 并发 0 错 / p95 386ms</span>
+              <span class="metric-pill">1,755 法条 + 58 判例防编造</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 2: Rag2 / rag3 / PureDoc -->
+        <article class="case-card" id="case-rag" data-tags="rag offline product">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-solo">主力交付与线上维护</span>
+              <span class="tag">7 阶段异步文档管线</span>
+              <span class="tag">公网安全应急热修</span>
+              <span class="tag neutral">FastAPI · React · Vue 3 · Redis/RQ · MinIO · Dify · RAGFlow</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">02. Rag2 / rag3 / PureDoc｜企业级 RAG 文档预处理与双引擎知识库平台</h3>
+              <span class="case-repo">大型燃气国企 &amp; 政务离线交付</span>
+            </div>
+            <p class="case-summary">面向制度手册、复杂表格与扫描件构建 7 阶段异步文档预处理平台，打通生产环境 Dify（82 库）与 RAGFlow（17 库），完成公网未授权漏洞应急热修，并剥离交付 290MB 政务完全离线纯净版 PureDoc。</p>
+          </div>
+          <div class="case-body">
+            <div class="arch-box">
+              <div class="arch-caption">
+                <span>ARCHITECTURE · 7 阶段异步切分管线 + 启发式/LLM 融合质量裁决门禁</span>
+                <span>Zero Cross-Section Truncation</span>
+              </div>
+              <svg viewBox="0 0 920 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rag2 7阶段异步预处理与双引擎架构图">
+                <defs>
+                  <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                  </marker>
+                </defs>
+                <rect x="8" y="22" width="112" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="64" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">1-3. 上传与解析</text>
+                <text x="64" y="68" text-anchor="middle" font-size="10" fill="#475569">多格式转码</text>
+                <text x="64" y="84" text-anchor="middle" font-size="10" fill="#475569">OCR/图像公式增强</text>
+
+                <line x1="120" y1="64" x2="146" y2="64" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr2)"/>
+
+                <rect x="150" y="22" width="160" height="84" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                <text x="230" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">4-5. 目录与 LLM 切分</text>
+                <text x="230" y="68" text-anchor="middle" font-size="10" fill="#334155">行号区间语义切分标注</text>
+                <text x="230" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">不跨大章节边界微块合并</text>
+
+                <line x1="310" y1="64" x2="336" y2="64" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr2)"/>
+
+                <rect x="340" y="22" width="178" height="84" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+                <text x="429" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">6. 融合质量裁决门禁</text>
+                <text x="429" y="67" text-anchor="middle" font-size="10" fill="#78350f">模型异常→启发式保底</text>
+                <text x="429" y="84" text-anchor="middle" font-size="10" fill="#78350f">单方批判→软重试/FAQ容错</text>
+
+                <line x1="518" y1="64" x2="544" y2="64" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr2)"/>
+
+                <rect x="548" y="22" width="168" height="84" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+                <text x="632" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">7. 双引擎归档入库</text>
+                <text x="632" y="67" text-anchor="middle" font-size="10" fill="#334155">Dify 82 库 + 分类/标签</text>
+                <text x="632" y="84" text-anchor="middle" font-size="10" fill="#334155">RAGFlow 17 库 / 18 API</text>
+
+                <line x1="716" y1="64" x2="742" y2="64" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr2)"/>
+
+                <rect x="746" y="22" width="166" height="84" rx="7" fill="#0f172a"/>
+                <text x="829" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f8fafc">安全与离线发行</text>
+                <text x="829" y="67" text-anchor="middle" font-size="10" fill="#93c5fd">网关令牌+Scope 热修</text>
+                <text x="829" y="84" text-anchor="middle" font-size="10" fill="#5eead4">PureDoc 290MB 纯净包</text>
+              </svg>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>核心业务价值</h4>
+                <ul class="detail-list">
+                  <li><strong>不跨大章节边界的语义合并</strong>：消除超碎微块召回噪声，同时杜绝把相邻两章制度条款揉进同一父块，显著改善复杂制度问答准确度。</li>
+                  <li><strong>零破坏存量升级</strong>：在公司既有 Vue 3 用户台接入知识库模块，以「不改现有接口与表结构」上线「分类+标签」，无缝对接生产 Dify 82 库与 RAGFlow 17 库。</li>
+                  <li><strong>政务无外网发行（PureDoc）</strong>：剥离外网与 Dify 依赖，扩展重复复核、多级索引与错别字/拼音补全，打包交付 290MB 完全离线纯净版。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>线上安全应急复盘</h4>
+                <div class="war-story">
+                  <div class="war-story-title">War Story · 公网 /api/documents 未授权暴露热修复</div>
+                  排查生产环境时独立发现 <code>/api/documents</code> 存在公网匿名未授权访问风险。迅速上线「Nginx 网关令牌注入 + 用户台 Scope 隔离 + 匿名 401 封堵 + 一键回滚脚本」，用真实浏览器跑通用户台 19/19 与管理端 10/10 接口无回归。
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <span class="metric-pill">生产 Dify 82 库 + RAGFlow 17 库</span>
+              <span class="metric-pill">公网未授权漏洞热修与一键回滚</span>
+              <span class="metric-pill">PureDoc 290MB 完全离线发行</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 3: Offline Patrol QA v3.8 + dify-docx-agents -->
+        <article class="case-card" id="case-gov" data-tags="rag agent offline">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-solo">主导交付 · 完全离线</span>
+              <span class="tag">代码驱动 Dify 工作流</span>
+              <span class="tag">双模型原意复核</span>
+              <span class="tag neutral">Qwen3.5-27B · GraphRAG · Dify 1.11.1 · FastAPI · ARM64</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">03. 政务完全离线巡察问答（v3.8）&amp; 公文写作原生 DOCX 双模型服务</h3>
+              <span class="case-repo">政务无网内网交付 · 脱敏架构展示</span>
+            </div>
+            <p class="case-summary">面向完全离线政务内网（600–700 份涉密巡察文档）与公文辅助写作场景，告别手工拖画布易错顽疾，以「代码驱动图升级 + 多级熔断 + 双模型原意复核 + 原生 DOCX 解耦」实现可对账问答与 ARM64 离线交付。</p>
+          </div>
+          <div class="case-body">
+            <div class="arch-box">
+              <div class="arch-caption">
+                <span>ARCHITECTURE · 代码驱动 Dify v3.8 检索循环 + 公文双模型复核解耦</span>
+                <span>Zero Manual Canvas Drift</span>
+              </div>
+              <svg viewBox="0 0 920 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dify v3.8 检索循环与公文双模型复核架构">
+                <defs>
+                  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                </defs>
+                <rect x="8" y="10" width="166" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+                <text x="91" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">巡察 v3.8 代码图升级</text>
+                <text x="91" y="49" text-anchor="middle" font-size="10" fill="#334155">v3.7(9节点)→v3.8(16节点)</text>
+                <line x1="174" y1="36" x2="202" y2="36" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="206" y="10" width="224" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="318" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">零-LLM 槽位派生 + 双非空门</text>
+                <text x="318" y="49" text-anchor="middle" font-size="10" fill="#475569">防泛区域污染 · 计数/时间线视图整段抑制</text>
+                <line x1="430" y1="36" x2="458" y2="36" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="462" y="10" width="218" height="52" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+                <text x="571" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">多级 fail-branch + sem_norm</text>
+                <text x="571" y="49" text-anchor="middle" font-size="10" fill="#334155">补充链异常不阻断主链 · 防覆盖写库</text>
+                <line x1="680" y1="36" x2="708" y2="36" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="712" y="10" width="200" height="52" rx="6" fill="#0f172a"/>
+                <text x="812" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#5eead4">14 套自动判分套件</text>
+                <text x="812" y="49" text-anchor="middle" font-size="10" fill="#f8fafc">检索引用核验 100% 达标</text>
+
+                <rect x="8" y="78" width="166" height="52" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+                <text x="91" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">公文写作 4 Chatflow</text>
+                <text x="91" y="117" text-anchor="middle" font-size="10" fill="#78350f">build_chatflows.py 编译</text>
+                <line x1="174" y1="104" x2="202" y2="104" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="206" y="78" width="224" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="318" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">提取盲区兜底 /v1/inspect</text>
+                <text x="318" y="117" text-anchor="middle" font-size="10" fill="#475569">攻克 Dify 1.11 丢失文本框/页眉/控件</text>
+                <line x1="430" y1="104" x2="458" y2="104" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="462" y="78" width="218" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+                <text x="571" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">双模型原意复核门禁</text>
+                <text x="571" y="117" text-anchor="middle" font-size="10" fill="#334155">temp=0 裁决拒绝同义篡改</text>
+                <line x1="680" y1="104" x2="708" y2="104" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+                <rect x="712" y="78" width="200" height="52" rx="6" fill="#0f172a"/>
+                <text x="812" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#93c5fd">原生 DOCX + ARM64 镜像</text>
+                <text x="812" y="117" text-anchor="middle" font-size="10" fill="#f8fafc">国标公文排版 + 错字黄标批注</text>
+              </svg>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>核心落地亮点</h4>
+                <ul class="detail-list">
+                  <li><strong>脚本驱动工作流演进（零手工拖拽漂移）</strong>：将巡察工作流从 v3.7 安全演进至 v3.8，A 组 SQL 通道零破坏，彻底解决复杂 Dify 工作流人工拖拽易错、难 diff、难回滚的问题。</li>
+                  <li><strong>涉密无网内网全链路</strong>：样本不可外发环境下自建内网录入框架、仿真样本生成器与 GraphRAG 断点续跑工具，完整支撑「发现→整改→复查→销号」全周期对账。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>双模型复核与盲区排雷</h4>
+                <div class="war-story">
+                  <div class="war-story-title">War Story · Dify 原生提取器静默丢内容 + 校对同义篡改</div>
+                  实测发现 Dify 1.11 原生文档提取器会静默丢失公文里的文本框、页眉和内容控件导致漏检；同时单模型校对常把正确公文措辞改成近义词。通过自动回退原生 FastAPI <code>/v1/inspect</code> + 引入 <code>temperature=0</code> 原意核对模型逐条裁决，彻底消除漏提与误改。
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <span class="metric-pill">14 套自动判分 · 引用准确率 100%</span>
+              <span class="metric-pill">4 套代码编译式公文 Chatflow</span>
+              <span class="metric-pill">ARM64 / 麒麟完全离线交付</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 4: LAN AI Bridge -->
+        <article class="case-card" id="case-lan" data-tags="devtools agent">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-solo">100% 独立开发 · GitHub 公开个人实践</span>
+              <span class="tag">Python 3.12+ 纯标准库零依赖</span>
+              <span class="tag">MCP / AI 会话审计网页</span>
+              <span class="tag neutral">Windows / macOS 跨平台</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">04. LAN AI Bridge｜跨平台零依赖 AI 协作与审计工具三件套</h3>
+              <span class="case-repo">GitHub 公开仓：<a href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">github.com/jazoe-1/lan-ai-bridge</a></span>
+            </div>
+            <p class="case-summary">围绕「双机安全跨网协作、AI 编程过程可视化审计、简历与真实源码溯源」三个日常高频痛点独立开发的三件套工具——零第三方 pip 依赖，内网环境开箱即用，可现场演示。</p>
+          </div>
+          <div class="case-body">
+            <div class="case-shots">
+              <figure class="mini-shot" data-lightbox="./assets/agent-explain-overview.png" data-caption="Agent Explain 工作概览：自动解析 Codex/Claude 会话改动文件、测试状态与新增重复候选">
+                <img src="./assets/agent-explain-overview.png" alt="Agent Explain 工作概览实拍" loading="lazy" />
+                <figcaption>实拍 1：工作概览（实时跟随 Codex/Claude 会话与文件改动）</figcaption>
+              </figure>
+              <figure class="mini-shot" data-lightbox="./assets/agent-explain-arch.png" data-caption="Agent Explain 项目架构页：展示运行主线、模块职责与真实源码导入引用关系">
+                <img src="./assets/agent-explain-arch.png" alt="Agent Explain 架构页实拍" loading="lazy" />
+                <figcaption>实拍 2：项目架构与模块协作（基于真实源码引用核对）</figcaption>
+              </figure>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>三件套真实解决的痛点</h4>
+                <ul class="detail-list">
+                  <li><strong><code>lan-file-bridge</code>（只读 MCP 文件桥）</strong>：双机协作时让 Codex/Claude 安全只读访问局域网目录，采用原始词法 + <code>realpath</code> 双重敏感路径拦截，防符号链接、UNC 与 Windows junction 越界。</li>
+                  <li><strong><code>agent-explain-tui</code>（AI 会话与架构审计台）</strong>：实时解码 Codex/Claude 会话并生成本地网页，可视化展示项目结构、业务流与 AST 重复代码候选，已在 12,030 文件真仓完成只读复查。</li>
+                  <li><strong><code>resume-interview-prep</code>（简历源码溯源插件）</strong>：自动感知简历变更 Diff，挂接本地源码 <code>file:line</code> 真实锚点并生成分层复盘题单。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>真实跨平台排雷</h4>
+                <div class="war-story">
+                  <div class="war-story-title">War Story · Windows 并发启动竞态与软链逃逸防护</div>
+                  在 Windows/macOS 双机联调时定位并发写状态文件导致的部分读损坏，以及「把 <code>.env</code> 做成普通软链绕过敏感词过滤」的边界风险。改用同目录临时文件 + <code>os.replace</code> 原子替换并补齐双重路径核验，做到受限内网零依赖稳定运行。
+                </div>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <span class="metric-pill">100% 独立开发 · 零三方依赖</span>
+              <span class="metric-pill">支持 Codex / Claude stdio MCP</span>
+              <span class="metric-pill">12,030 文件真仓只读审计验证</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 5: Ascend 910B + OCR Delivery -->
+        <article class="case-card" id="case-ascend" data-tags="offline rag">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-solo">独立交付</span>
+              <span class="tag">8×昇腾 910B4 纯内网实测</span>
+              <span class="tag">吞吐口径纠偏</span>
+              <span class="tag neutral">Python · npu-smi · vLLM · PaddleOCR-VL · FastAPI · Docker</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">05. 昇腾 910B 国产算力防失真压测套件 &amp; 可追溯 OCR Web 交付服务</h3>
+              <span class="case-repo">国产化算力诊断与政企 OCR 交付</span>
+            </div>
+            <p class="case-summary">针对国产昇腾 NPU 私有化交付中「压测数据水分大、长文本卡死、多页 OCR 偶发 500 且无法溯源」三大痛点，独立交付离线压测工具与容器化逐页 SHA-256 回源 OCR 服务。</p>
+          </div>
+          <div class="case-body">
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>核心工程与交付规范</h4>
+                <ul class="detail-list">
+                  <li><strong>防 Prefix Cache 虚高设计</strong>：压测请求默认注入每请求唯一前缀，避免 vLLM 缓存命中造成 TTFT 虚假漂亮；接入 <code>/tokenize</code> 长度校准与 KV Cache 观测。</li>
+                  <li><strong>国产硬件双适配与实测基线</strong>：自动识别 <code>nvidia-smi</code> 与 <code>npu-smi</code>，在 8×昇腾 910B4（64GB HBM）纯内网测出 Qwen3.8-27B 基线（短请求 TTFT 491ms、decode 约 64.1 tok/s）与 256K→128K 降级边界。</li>
+                  <li><strong>逐页可回源 OCR 交付</strong>：制定《910B-OCR 输出模板与识别要求》并交付容器化 Web 服务，每页输出 SHA-256 JSONL 回源记录、原始引擎回执定位与人工质检回填。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>数据口径排雷</h4>
+                <div class="war-story">
+                  <div class="war-story-title">War Story · SSE 分片误计 Token + 并发串行瓶颈定位</div>
+                  旧脚本把 SSE chunk 数直接当成生成 token 数导致吞吐严重失真；纠偏口径后通过 1→4→10 并发梯度压测，发现墙钟近 8 倍放大而总吞吐持平，准确定位服务端串行调度与 <code>max-num-seqs</code> 瓶颈，并对 PaddleOCR-VL 多页 500 故障实施拆页隔离。
+                </div>
+              </div>
+            </div>
+            <div class="card-metrics">
+              <span class="metric-pill">8×昇腾 910B4 实测 TTFT 491ms</span>
+              <span class="metric-pill">decode 约 64.1 tok/s 真实口径</span>
+              <span class="metric-pill">逐页 SHA-256 JSONL 可回源</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE 6: Multi-Agent Builders + Cross-Platform & VTO -->
+        <article class="case-card" id="case-multiagent" data-tags="agent product">
+          <div class="case-top">
+            <div class="case-badges">
+              <span class="tag owner-solo">独立主导 + 分支二开（28/29 commits）</span>
+              <span class="tag">多智能体工作流与规划</span>
+              <span class="tag">跨端产品 + 电商 AIGC</span>
+              <span class="tag neutral">React 19 · TypeScript · Tauri · Expo · ComfyUI</span>
+            </div>
+            <div class="case-title-row">
+              <h3 class="case-title">06. 多智能体 Dify 构建与方案工厂 · 跨端私书（life-scribe）&amp; 电商视觉台（VTO）</h3>
+              <span class="case-repo">
+                GitHub 公开实践仓：<a href="https://github.com/jazoe-1/openclaw-dify-expert-agent" target="_blank" rel="noreferrer">openclaw-dify-expert-agent</a> ·
+                <a href="https://github.com/jazoe-1/dify-expert-agent" target="_blank" rel="noreferrer">dify-expert-agent</a> ·
+                <a href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">life-scribe</a>
+              </span>
+            </div>
+            <p class="case-summary">覆盖「多智能体自动构建 Dify 工作流、7 阶段多模型方案规划、Web/移动/桌面三端跨端产品打包、以及 10,000+ 商业电商商品图 AIGC 视觉交付」的完整产品化落地实绩。</p>
+          </div>
+          <div class="case-body">
+            <div class="case-shots three-col">
+              <figure class="mini-shot" data-lightbox="./assets/dify-workspace.png" data-caption="Dify Expert Agent Stage 01：自然语言需求咨询与智能体方案拆解">
+                <img src="./assets/dify-workspace.png" alt="Dify Expert Agent 咨询页" loading="lazy" />
+                <figcaption>Dify 构建器 · Stage 01 咨询入口</figcaption>
+              </figure>
+              <figure class="mini-shot" data-lightbox="./assets/planning-factory.png" data-caption="Planning Factory：7 阶段方案推进画布、实时事件流与 JSON/Markdown 双产物">
+                <img src="./assets/planning-factory.png" alt="Planning Factory 7 阶段执行台" loading="lazy" />
+                <figcaption>Planning Factory · 7 阶段规划台</figcaption>
+              </figure>
+              <figure class="mini-shot" data-lightbox="./assets/aii-studio-features.png" data-caption="Aii Studio（VTO）：服装试穿、服装提取与多机位商品图生成工作台">
+                <img src="./assets/aii-studio-features.png" alt="Aii Studio 虚拟影棚" loading="lazy" />
+                <figcaption>Aii Studio · 电商虚拟影棚</figcaption>
+              </figure>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>多智能体构建与跨端产品实践</h4>
+                <ul class="detail-list">
+                  <li><strong>Dify 构建器双代演进 &amp; Planning Factory</strong>：v1（React/TS，<a href="./demos/dify-expert-agent/" target="_blank" rel="noreferrer" style="color:var(--accent);font-weight:700;">支持在线界面预览</a>）五角色协同生成 DSL；v2（Python OpenClaw）直连真实 Dify 节点/工具能力面落地质量门禁与运行时探针；<code>Planning Factory</code> 以 7 阶段状态机 + 多模型路由直接输出可执行方案包。</li>
+                  <li><strong><code>life-scribe</code> &amp; <code>ai-novel-engineer</code></strong>：围绕真实个人体验落地 Web / Expo / Tauri macOS 三端私书（本地优先加密存储、采集恢复、按次授权与 3D 翻页，产出 <code>arm64 .dmg</code>）及长篇创作去 AI 味诊断对照闭环。</li>
+                </ul>
+              </div>
+              <div class="detail-block">
+                <h4>商业视觉 SOP &amp; 多模型网关二开</h4>
+                <ul class="detail-list">
+                  <li><strong>10,000+ 淘宝服饰商品图交付 SOP</strong>：2024–2026 沉淀 ComfyUI/LoRA 一致性控制、<code>TASK/CHANGES/UNCHANGED</code> 结构化 Prompt 与「纯视觉生成 + 后期排版」防乱码规范。</li>
+                  <li><strong>Aii Studio（VTO）分支二开（28/29 commits）</strong>：基于原型分支主导核心迭代，完善虚拟试穿、多机位套图、2×2 分块放大与提示词反推，对接 Kling/Runway/Seedance 视频与 OpenRouter/Doubao Seedream 图像代理网关。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-metrics">
+              <span class="metric-pill">Dify 构建器在线可预览</span>
+              <span class="metric-pill">Web / Expo / Tauri macOS 三端</span>
+              <span class="metric-pill">10,000+ 淘宝商业商品图交付</span>
+              <span class="metric-pill">VTO 分支 28/29 commits</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>钟国发 · AI 应用落地与智能体实施作品集（2026）｜ 15622294127 ｜ 1875150694@qq.com</span>
+      <span>在线地址：<a href="https://jazoe-1.github.io" style="color:var(--accent);text-decoration:none;font-weight:700;">jazoe-1.github.io</a> ｜ 支持点击截图放大与右上角导出 PDF</span>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.case-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          cards.forEach((card) => {
+            if (filter === 'all') {
+              card.classList.remove('hidden');
+            } else {
+              const tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+              card.classList.toggle('hidden', !tags.includes(filter));
+            }
+          });
+        });
+      });
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      document.querySelectorAll('[data-lightbox]').forEach((el) => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.getAttribute('data-lightbox');
+          lbCap.textContent = el.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        });
+      });
+      lb.addEventListener('click', () => lb.classList.remove('open'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lb.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
