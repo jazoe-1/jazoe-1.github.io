@@ -530,24 +530,31 @@
         </div>
         <div class="prose">
           <p>
-            给淘宝服饰商家批量出图时，最头疼的不是“出一张好看的图”，而是同一件衣服换正面、侧面、背面三个角度时，格纹错位、刺绣丢了、背景光影全飘。2024 到 2026 年边接单边攒出了一套 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来又在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了一个完整的 Web 工作台。
+            给淘宝和跨境服饰商家批量出图时，最难的不是“单张好看”，而是同一套衣服从棚拍换到石阶外景、街头或咖啡馆时，版型、披肩褶皱、格纹包细节和人物脸部都别飘。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
           </p>
         </div>
       </div>
 
       <div class="wide">
-        <div class="vto-strip">
-          <div class="vto-card" data-zoom="./assets/vto-front.jpg">
-            <img src="./assets/vto-front.jpg" alt="VTO 格纹衬衫正面细节还原" loading="lazy" />
-            <span>正面 — 保持格纹走向、胸口刺绣与原姿势</span>
+        <div class="vto-strip" id="vto-strip">
+          <div class="vto-card" data-zoom="./assets/vto-cn-1.jpg">
+            <img id="vto-img-1" src="./assets/vto-cn-1.jpg" alt="商业服饰多场景套图 1 — 棚拍对镜" loading="lazy" />
+            <span id="vto-cap-1">棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-side.jpg">
-            <img src="./assets/vto-side.jpg" alt="VTO 同款格纹衬衫侧面套图" loading="lazy" />
-            <span>侧面 — 同件衣服与同场景光影衔接</span>
+          <div class="vto-card" data-zoom="./assets/vto-cn-2.jpg">
+            <img id="vto-img-2" src="./assets/vto-cn-2.jpg" alt="商业服饰多场景套图 2 — 石阶外景" loading="lazy" />
+            <span id="vto-cap-2">石阶外景 — 同套服装与人物迁移到自然光街景</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-back.jpg">
-            <img src="./assets/vto-back.jpg" alt="VTO 同款格纹衬衫背身展示" loading="lazy" />
-            <span>背身 — 随性穿法展示背部版型</span>
+          <div class="vto-card" data-zoom="./assets/vto-cn-3.jpg">
+            <img id="vto-img-3" src="./assets/vto-cn-3.jpg" alt="商业服饰多场景套图 3 — 街头近景" loading="lazy" />
+            <span id="vto-cap-3">街头近景 — 保持面料垂感、包扣纹路与日常手持道具衔接</span>
+          </div>
+        </div>
+        <div class="shot-bar">
+          <span id="vto-bar-cap">商业精修实拍套图（同人同款跨场景一致性 · 点击可放大）</span>
+          <div class="tab-switch">
+            <button class="active" data-vto-set="cn">国内电商套图</button>
+            <button data-vto-set="global">跨境大衣多场景</button>
           </div>
         </div>
       </div>
@@ -555,13 +562,13 @@
       <div class="col">
         <pre class="prompt-excerpt"># 实际项目里沉淀的提示词结构（摘自 vto/提示词设计规范.md）
 # TASK
-Virtual try-on: Transfer image2:[CLOTHING] to image1:[MODEL] with exact fit and fabric detail
+Virtual try-on &amp; scene transfer: Keep image1:[OUTFIT] exact cut, fabric texture and accessories across locations
 
 # CHANGES
-1. Clothing: replace upper garment with image2:[CLOTHING], preserve plaid alignment &amp; chest embroidery
+1. Scene &amp; Lighting: move subject to sunlit stone steps / street wall with natural overcast daylight and candid pose
 
 # UNCHANGED
-1. CRITICAL: keep model pose, hand props, stone wall background and natural lighting unchanged</pre>
+1. CRITICAL: preserve face identity, navy shirt fit, draped knit folds, plaid crossbody bag hardware and trouser drape</pre>
         <p class="honest-note">说明：前端原型最初来自 AI Studio 导出的 React 模板，我负责后续 28/29 次提交的多模型网关、计费后台、视频适配与实际商业提示词规范。</p>
       </div>
     </article>
@@ -582,13 +589,14 @@ Virtual try-on: Transfer image2:[CLOTHING] to image1:[MODEL] with exact fit and 
 
       <div class="wide">
         <div class="shot-breakout">
-          <div class="shot-border" data-zoom="./assets/vision-sop-refinement.png">
-            <img id="vs-img" src="./assets/vision-sop-refinement.png" alt="Vision SOP 视频精炼与步骤核验界面" loading="lazy" />
+          <div class="shot-border" data-zoom="./assets/vision-sop-rendered.png">
+            <img id="vs-img" src="./assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP 核验界面" loading="lazy" />
           </div>
           <div class="shot-bar">
-            <span id="vs-cap">录屏精炼与步骤核验页 — 保留所有语音段，压缩比 2.25×，混合真值边界 F1 = 1.0（16/16 边）</span>
+            <span id="vs-cap">已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×</span>
             <div class="tab-switch">
-              <button class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼与步骤核验页 — 保留所有语音段，压缩比 2.25×，混合真值边界 F1 = 1.0（16/16 边）">精炼与 SOP</button>
+              <button class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">渲染与三帧 SOP</button>
+              <button data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留所有语音讲解">精炼审阅</button>
               <button data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目总览页 — 接入 GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
             </div>
           </div>
@@ -693,11 +701,16 @@ Virtual try-on: Transfer image2:[CLOTHING] to image1:[MODEL] with exact fit and 
 
       <div class="wide">
         <div class="shot-breakout">
-          <div class="shot-border" data-zoom="./assets/lan-bridge-overview.png">
-            <img src="./assets/lan-bridge-overview.png" alt="Agent Explain 本地网页实拍" loading="lazy" />
+          <div class="shot-border" data-zoom="./assets/lan-bridge-architecture.png">
+            <img id="lan-img" src="./assets/lan-bridge-architecture.png" alt="Agent Explain 项目架构与模块协作界面" loading="lazy" />
           </div>
           <div class="shot-bar">
-            <span>Agent Explain 实时网页（图示为合成示例数据；实际已在 12,030 文件真仓里跑过只读复查）</span>
+            <span id="lan-cap">项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）</span>
+            <div class="tab-switch">
+              <button class="active" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">模块架构</button>
+              <button data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与源码入口对照">业务流程</button>
+              <button data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟着 Codex/Claude 会话自动展示改动与测试退出码">实时概览</button>
+            </div>
           </div>
         </div>
       </div>
@@ -776,6 +789,43 @@ Virtual try-on: Transfer image2:[CLOTHING] to image1:[MODEL] with exact fit and 
             img.parentElement.setAttribute('data-zoom', src);
           }
           if (cap && txt) cap.textContent = txt;
+          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+      const VTO_SETS = {
+        cn: {
+          bar: '商业精修实拍套图（同人同款跨场景一致性 · 点击可放大）',
+          items: [
+            { src: './assets/vto-cn-1.jpg', cap: '棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型' },
+            { src: './assets/vto-cn-2.jpg', cap: '石阶外景 — 同套服装与人物迁移到自然光街景' },
+            { src: './assets/vto-cn-3.jpg', cap: '街头近景 — 保持面料垂感、包扣纹路与日常手持道具衔接' }
+          ]
+        },
+        global: {
+          bar: '跨境大衣多场景套图（同款双面大衣与围巾跨街拍/买手店/咖啡馆光影一致）',
+          items: [
+            { src: './assets/vto-global-1.jpg', cap: '街头外景 — 炭灰双面大衣与灰围巾在自然街景光影下还原' },
+            { src: './assets/vto-global-2.jpg', cap: '买手店室内 — 同款服装与人物切换至冷暖混合橱窗光' },
+            { src: './assets/vto-global-3.jpg', cap: '复古咖啡馆 — 对镜构图保持大衣内里拼色与围巾垂坠' }
+          ]
+        }
+      };
+      document.querySelectorAll('[data-vto-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const set = VTO_SETS[btn.getAttribute('data-vto-set')];
+          if (!set) return;
+          set.items.forEach((it, idx) => {
+            const img = document.getElementById('vto-img-' + (idx + 1));
+            const cap = document.getElementById('vto-cap-' + (idx + 1));
+            if (img) {
+              img.src = it.src;
+              img.parentElement.setAttribute('data-zoom', it.src);
+            }
+            if (cap) cap.textContent = it.cap;
+          });
+          const barCap = document.getElementById('vto-bar-cap');
+          if (barCap) barCap.textContent = set.bar;
           btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
         });
