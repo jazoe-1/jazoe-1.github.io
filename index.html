@@ -530,30 +530,31 @@
         </div>
         <div class="prose">
           <p>
-            给淘宝和跨境服饰商家批量出图时，最难的不是“单张好看”，而是同一套衣服从棚拍换到石阶外景、街头或咖啡馆时，版型、披肩褶皱、格纹包细节和人物脸部都别飘。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
+            给淘宝和跨境服饰商家批量出图时，最难的不是“单张好看”，而是把不同款式的印花字母、烫钻图案、蕾丝花边、绑带版型自然穿到模特身上，还能跟海边强日照、草坪遮阳伞或街头石阶的光影严丝合缝。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
           </p>
         </div>
       </div>
 
       <div class="wide">
         <div class="vto-strip" id="vto-strip">
-          <div class="vto-card" data-zoom="./assets/vto-cn-1.jpg">
-            <img id="vto-img-1" src="./assets/vto-cn-1.jpg" alt="商业服饰多场景套图 1 — 棚拍对镜" loading="lazy" />
-            <span id="vto-cap-1">棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型</span>
+          <div class="vto-card" data-zoom="./assets/vto-new-1.jpg">
+            <img id="vto-img-1" src="./assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" loading="lazy" />
+            <span id="vto-cap-1">沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-cn-2.jpg">
-            <img id="vto-img-2" src="./assets/vto-cn-2.jpg" alt="商业服饰多场景套图 2 — 石阶外景" loading="lazy" />
-            <span id="vto-cap-2">石阶外景 — 同套服装与人物迁移到自然光街景</span>
+          <div class="vto-card" data-zoom="./assets/vto-new-2.jpg">
+            <img id="vto-img-2" src="./assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" loading="lazy" />
+            <span id="vto-cap-2">热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-cn-3.jpg">
-            <img id="vto-img-3" src="./assets/vto-cn-3.jpg" alt="商业服饰多场景套图 3 — 街头近景" loading="lazy" />
-            <span id="vto-cap-3">街头近景 — 保持面料垂感、包扣纹路与日常手持道具衔接</span>
+          <div class="vto-card" data-zoom="./assets/vto-new-3.jpg">
+            <img id="vto-img-3" src="./assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" loading="lazy" />
+            <span id="vto-cap-3">椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感</span>
           </div>
         </div>
         <div class="shot-bar">
-          <span id="vto-bar-cap">商业精修实拍套图（同人同款跨场景一致性 · 点击可放大）</span>
+          <span id="vto-bar-cap">商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击可放大）</span>
           <div class="tab-switch">
-            <button class="active" data-vto-set="cn">国内电商套图</button>
+            <button class="active" data-vto-set="resort">海边女装新作</button>
+            <button data-vto-set="cn">秋冬同款套图</button>
             <button data-vto-set="global">跨境大衣多场景</button>
           </div>
         </div>
@@ -562,13 +563,13 @@
       <div class="col">
         <pre class="prompt-excerpt"># 实际项目里沉淀的提示词结构（摘自 vto/提示词设计规范.md）
 # TASK
-Virtual try-on &amp; scene transfer: Keep image1:[OUTFIT] exact cut, fabric texture and accessories across locations
+Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print graphics, lace trim and natural sunlight
 
 # CHANGES
-1. Scene &amp; Lighting: move subject to sunlit stone steps / street wall with natural overcast daylight and candid pose
+1. Garment fit: transfer exact chest print / rhinestone motif, waist ribbon lacing and sheer hem drape to match body pose
 
 # UNCHANGED
-1. CRITICAL: preserve face identity, navy shirt fit, draped knit folds, plaid crossbody bag hardware and trouser drape</pre>
+1. CRITICAL: keep model identity, hair flow, beach/resort daylight direction and realistic cast shadows unchanged</pre>
         <p class="honest-note">说明：前端原型最初来自 AI Studio 导出的 React 模板，我负责后续 28/29 次提交的多模型网关、计费后台、视频适配与实际商业提示词规范。</p>
       </div>
     </article>
@@ -794,8 +795,16 @@ Virtual try-on &amp; scene transfer: Keep image1:[OUTFIT] exact cut, fabric text
         });
       });
       const VTO_SETS = {
+        resort: {
+          bar: '商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击可放大）',
+          items: [
+            { src: './assets/vto-new-1.jpg', cap: '沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原' },
+            { src: './assets/vto-new-2.jpg', cap: '热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合' },
+            { src: './assets/vto-new-3.jpg', cap: '椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感' }
+          ]
+        },
         cn: {
-          bar: '商业精修实拍套图（同人同款跨场景一致性 · 点击可放大）',
+          bar: '秋冬同款跨场景套图（同人同款从棚拍迁移到石阶/街景）',
           items: [
             { src: './assets/vto-cn-1.jpg', cap: '棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型' },
             { src: './assets/vto-cn-2.jpg', cap: '石阶外景 — 同套服装与人物迁移到自然光街景' },
