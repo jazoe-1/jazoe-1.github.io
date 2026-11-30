@@ -3,249 +3,507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>钟国发 — AI 应用落地与智能体实施</title>
-  <meta name="description" content="钟国发（深圳 / 广州）个人作品与交付选集：企业级 RAG、政务完全离线智能体、存量系统排雷与 AI 协作工具。" />
+  <title>钟国发 — AI 应用落地与智能体作品集</title>
+  <meta name="description" content="钟国发（深圳 / 广州）极简作品集：Vision SOP、生平 life-scribe、LAN AI Bridge、Lapwing 3D 具身交互，以及企业级 RAG 与政务完全离线交付。" />
   <style>
     :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --ink: #141413;
-      --ink-2: #52524e;
-      --muted: #8a8a84;
-      --line: #e7e5e0;
-      --accent: #141413;
+      --paper: #f6f5f1;
+      --mat: #eceae3;
+      --white: #ffffff;
+      --ink: #121211;
+      --ink-2: #52514d;
+      --muted: #8b8982;
+      --line: #e2e0d8;
+      --line-strong: #cfccc2;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       font-size: 15px;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 72px 24px 96px;
-    }
-
-    /* Header */
-    header {
-      padding-bottom: 56px;
+    /* Ultra-clean sticky hairline nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 241, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
-    .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 18px;
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    h1 {
-      font-size: clamp(28px, 4.2vw, 36px);
+    .nav-brand {
+      font-size: 13.5px;
       font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.28;
+      letter-spacing: 0.02em;
       color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-brand span {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 400;
+      margin-left: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink-2);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--ink);
+    }
+
+    /* Main Container */
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px 56px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
       margin-bottom: 20px;
     }
 
-    .lead {
-      font-size: 16px;
-      color: var(--ink-2);
-      max-width: 640px;
-      margin-bottom: 28px;
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--ink);
     }
 
-    .meta {
+    .hero-aside {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-bio {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.78;
+    }
+
+    .hero-contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 24px;
-      font-size: 13.5px;
+      gap: 8px 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    .meta a {
+    .hero-contacts a {
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-strong);
       padding-bottom: 1px;
       transition: border-color 0.15s;
     }
 
-    .meta a:hover { border-color: var(--ink); }
+    .hero-contacts a:hover { border-color: var(--ink); }
 
-    /* Sections */
-    section {
-      padding: 56px 0;
+    .hero-pillars {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .hp-item {
+      display: grid;
+      gap: 4px;
+    }
+
+    .hp-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .hp-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hp-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* Section Framing */
+    .section {
+      padding: 76px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    section:last-of-type { border-bottom: none; }
+    .section:last-of-type { border-bottom: none; }
 
-    .sec-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
-
-    /* Minimal Project Entries */
-    .work-list {
-      display: grid;
-      gap: 56px;
-    }
-
-    .work-item {
-      display: grid;
-      gap: 14px;
-    }
-
-    .work-head {
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px 16px;
+      gap: 12px;
+      margin-bottom: 48px;
     }
 
-    .work-title {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .work-title .idx {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    .sec-title {
       font-size: 13px;
-      font-weight: 500;
+      font-family: var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-right: 10px;
     }
 
-    .work-role {
+    .sec-note {
       font-size: 13px;
       color: var(--muted);
     }
 
-    .work-body {
-      font-size: 14.8px;
-      color: var(--ink-2);
-      max-width: 680px;
+    /* Gallery Works */
+    .works {
+      display: grid;
+      gap: 96px;
     }
 
-    .work-fact {
-      font-size: 13.5px;
-      color: var(--ink);
-      padding-left: 14px;
-      border-left: 2px solid var(--ink);
-      max-width: 660px;
+    .work {
+      display: grid;
+      gap: 24px;
     }
 
-    .work-link {
-      font-size: 13.5px;
-      color: var(--ink);
-      text-decoration: none;
-      width: fit-content;
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 1px;
-      transition: border-color 0.15s;
     }
 
-    .work-link:hover { border-color: var(--ink); }
+    .work-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-    .figure {
-      margin-top: 8px;
-      background: var(--surface);
+    .work-idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .work-name {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .work-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Museum-Framed Artboard */
+    .artboard {
+      background: var(--mat);
+      border-radius: 12px;
+      padding: 28px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+    }
+
+    .artboard.dark-mat {
+      background: #1c1c1a;
+      border-color: #2b2b28;
+    }
+
+    .frame-single {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
       overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(18, 18, 17, 0.08);
+      box-shadow: 0 18px 44px rgba(18, 18, 17, 0.07);
       cursor: zoom-in;
     }
 
-    .figure img {
+    .frame-single img {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .figure figcaption {
-      padding: 10px 14px;
+    /* Dual-device artboard (Desktop + Mobile) */
+    .frame-dual {
+      display: grid;
+      grid-template-columns: 3.15fr 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .device-desktop,
+    .device-mobile {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(18, 18, 17, 0.08);
+      box-shadow: 0 18px 44px rgba(18, 18, 17, 0.08);
+      cursor: zoom-in;
+    }
+
+    .device-mobile {
+      border-radius: 16px;
+      border: 3px solid #1e1e1c;
+    }
+
+    .device-desktop img,
+    .device-mobile img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .artboard-foot {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 12.5px;
       color: var(--muted);
+    }
+
+    .artboard.dark-mat .artboard-foot {
+      color: #a8a69e;
+    }
+
+    .art-switch {
+      display: inline-flex;
+      gap: 12px;
+    }
+
+    .art-switch button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .art-switch button.active,
+    .art-switch button:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* 2-Column Editorial Caption */
+    .work-desc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px 48px;
+      align-items: start;
+      padding-top: 4px;
+    }
+
+    .work-narrative {
+      display: grid;
+      gap: 14px;
+    }
+
+    .work-narrative p {
+      font-size: 14.8px;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.15s;
+    }
+
+    .work-link:hover { border-color: var(--ink); }
+
+    .work-facts {
+      display: grid;
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      padding: 10px 0;
       border-top: 1px solid var(--line);
-      background: var(--bg);
+      font-size: 13px;
+      line-height: 1.55;
     }
 
-    /* Compact Enterprise List */
-    .delivery-list {
-      display: grid;
-      gap: 32px;
+    .fact-row:last-child {
+      border-bottom: 1px solid var(--line);
     }
 
-    .delivery-row {
+    .fact-k {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .fact-v {
+      color: var(--ink);
+    }
+
+    /* Enterprise Ledger */
+    .ledger {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .ledger-row {
       display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 8px 24px;
+      grid-template-columns: 210px 135px 1fr;
+      gap: 12px 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
       align-items: baseline;
     }
 
-    .delivery-key {
-      font-size: 13.5px;
+    .ledger-name {
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink);
     }
 
-    .delivery-sub {
-      display: block;
+    .ledger-role {
+      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 400;
       color: var(--muted);
-      margin-top: 2px;
     }
 
-    .delivery-val {
-      font-size: 14.5px;
+    .ledger-detail {
+      font-size: 14px;
       color: var(--ink-2);
+      line-height: 1.72;
     }
 
-    .delivery-val strong {
+    .ledger-detail strong {
       color: var(--ink);
       font-weight: 600;
     }
 
-    /* Principles */
-    .notes {
+    /* Principles & Colophon */
+    .principles {
       display: grid;
-      gap: 14px;
-      font-size: 14.5px;
-      color: var(--ink-2);
-      max-width: 660px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
     }
 
-    .notes strong {
-      color: var(--ink);
+    .p-col h3 {
+      font-size: 14px;
       font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
-    footer {
-      padding-top: 40px;
+    .p-col p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.72;
+    }
+
+    .footer {
+      padding: 36px 0 64px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--ink);
+      text-decoration: none;
     }
 
     /* Lightbox */
@@ -253,144 +511,436 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(20, 20, 19, 0.86);
+      background: rgba(18, 18, 17, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
       cursor: zoom-out;
     }
+
     .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      max-width: min(1240px, 95vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
     .lightbox img {
-      max-width: min(1160px, 96vw);
-      max-height: 88vh;
+      max-width: 100%;
+      max-height: 82vh;
       border-radius: 8px;
       background: #fff;
     }
 
-    @media (max-width: 640px) {
-      .wrap { padding: 48px 20px 72px; }
-      .delivery-row { grid-template-columns: 1fr; }
+    .lightbox-cap {
+      color: #d6d3cb;
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .hero-pillars,
+      .work-desc-grid,
+      .ledger-row,
+      .principles {
+        grid-template-columns: 1fr;
+      }
+      .frame-dual { grid-template-columns: 1fr; }
+      .device-mobile { max-width: 240px; margin: 0 auto; }
+      .artboard { padding: 16px; }
+      .hero { padding: 56px 0 44px; }
+      .works { gap: 64px; }
+      .nav-brand span { display: none; }
+    }
+
+    /* Refined 4-Page A4 Editorial Print Layout */
+    @media print {
+      @page { size: A4; margin: 11mm 12mm; }
+      body { background: #ffffff; font-size: 9.8px; line-height: 1.55; }
+      .nav, .art-switch, .lightbox { display: none !important; }
+      .page { max-width: 100%; padding: 0; }
+      .hero { padding: 4px 0 18px; }
+      .hero-grid { grid-template-columns: 1.35fr 0.85fr !important; gap: 16px 28px; }
+      .hero-kicker { margin-bottom: 8px; font-size: 9px; }
+      .hero h1 { font-size: 22px; }
+      .hero-bio { font-size: 10px; line-height: 1.55; }
+      .hero-contacts { font-size: 9.5px; gap: 4px 14px; }
+      .hero-pillars { margin-top: 16px; padding-top: 12px; grid-template-columns: repeat(3, 1fr) !important; gap: 14px; }
+      .hp-title { font-size: 10.5px; }
+      .hp-desc { font-size: 9.2px; }
+      .section { padding: 18px 0; }
+      .sec-head { margin-bottom: 14px; }
+      .works { gap: 22px; }
+      .work { gap: 11px; page-break-inside: avoid; break-inside: avoid; }
+      .work-top { padding-bottom: 6px; }
+      .work-name { font-size: 14px; }
+      .work-meta { font-size: 9.5px; }
+      .artboard {
+        background: #f3f2ee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .artboard.dark-mat {
+        background: #1c1c1a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .frame-single { box-shadow: none; }
+      .frame-single img { max-height: 105mm; object-fit: contain; margin: 0 auto; background: #fff; }
+      .frame-dual { grid-template-columns: 3.15fr 1fr !important; gap: 10px; }
+      .device-desktop, .device-mobile { box-shadow: none; }
+      .device-desktop img, .device-mobile img { max-height: 92mm; object-fit: contain; }
+      .artboard-foot { margin-top: 7px; font-size: 9px; }
+      .work-desc-grid { grid-template-columns: 1.25fr 0.95fr !important; gap: 10px 22px; }
+      .work-narrative p { font-size: 9.8px; line-height: 1.55; }
+      .work-link { font-size: 9.2px; }
+      .fact-row { padding: 5px 0; font-size: 9.2px; grid-template-columns: 58px 1fr; }
+      .print-break { page-break-before: always; break-before: page; }
+      .ledger-row { grid-template-columns: 145px 96px 1fr !important; gap: 6px 14px; padding: 10px 0; }
+      .ledger-name { font-size: 10.5px; }
+      .ledger-role { font-size: 9px; }
+      .ledger-detail { font-size: 9.6px; line-height: 1.5; }
+      .principles { grid-template-columns: repeat(3, 1fr) !important; gap: 16px; }
+      .p-col h3 { font-size: 10.5px; margin-bottom: 4px; }
+      .p-col p { font-size: 9.2px; line-height: 1.5; }
+      .footer { padding: 14px 0 0; font-size: 9px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">ZHONG GUOFA · 深圳 / 广州 · 2026</div>
-      <h1>钟国发<br/>AI 应用落地与智能体实施</h1>
-      <p class="lead">
-        深度使用 Codex / Claude Code / Dify / RAGFlow。专注于把不稳定的大模型原型推向真实业务验收——做需求拆解、防幻觉护栏、存量排雷与离线交付。
-      </p>
-      <div class="meta">
-        <span>15622294127</span>
-        <a href="mailto:1875150694@qq.com">1875150694@qq.com</a>
-        <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub · jazoe-1</a>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">钟国发<span>ZHONG GUOFA</span></a>
+      <div class="nav-links">
+        <a href="#works">精选作品</a>
+        <a href="#delivery">企业交付</a>
+        <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub</a>
+        <button onclick="window.print()">导出 PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page" id="top">
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">AI-NATIVE APPLICATION &amp; AGENT DELIVERY · 2026</div>
+          <h1>做能通过真实业务验收的<br/>AI 产品与智能体系统。</h1>
+        </div>
+        <div class="hero-aside">
+          <p class="hero-bio">
+            钟国发，23 岁，现居深圳（可接受广州）。深度使用 Codex / Claude Code / Dify / RAGFlow，专注把不稳定的大模型原型拆解为防幻觉、可追溯、可离线交付的产品。
+          </p>
+          <div class="hero-contacts">
+            <span>15622294127</span>
+            <a href="mailto:1875150694@qq.com">1875150694@qq.com</a>
+            <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">github.com/jazoe-1</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-pillars">
+        <div class="hp-item">
+          <span class="hp-num">01</span>
+          <span class="hp-title">多模态与 RAG 产品化</span>
+          <span class="hp-desc">长录屏精炼 SOP、本地优先跨端 AI 私书、企业双引擎知识库与 3D 具身交互系统。</span>
+        </div>
+        <div class="hp-item">
+          <span class="hp-num">02</span>
+          <span class="hp-title">政企完全离线实施</span>
+          <span class="hp-desc">脚本驱动 Dify 工作流、双模型原意复核、ARM64 离线镜像与昇腾 910B 实测诊断。</span>
+        </div>
+        <div class="hp-item">
+          <span class="hp-num">03</span>
+          <span class="hp-title">存量 AI 排雷与护栏</span>
+          <span class="hp-desc">接手复杂系统快速定位假 AI、未授权暴露、吞吐失真与动作碰撞等真实线上隐患。</span>
+        </div>
       </div>
     </header>
 
-    <section>
-      <div class="sec-label">01 · Selected Work / 个人实践与界面实拍</div>
-      <div class="work-list">
+    <!-- ==================== SELECTED WORKS (4 CURATED) ==================== -->
+    <section class="section" id="works">
+      <div class="sec-head">
+        <span class="sec-title">Selected Work · 01 — 04</span>
+        <span class="sec-note">全部为真实运行截图，点击画面可查看大图</span>
+      </div>
 
-        <article class="work-item" id="case-lan">
-          <div class="work-head">
-            <h2 class="work-title"><span class="idx">01</span>LAN AI Bridge</h2>
-            <span class="work-role">独立开发 · Python 3.12+ 零依赖 · MCP</span>
+      <div class="works">
+
+        <!-- 01: Vision SOP -->
+        <article class="work" id="case-vision-sop">
+          <div class="work-top">
+            <div class="work-heading">
+              <span class="work-idx">01 / 04</span>
+              <h2 class="work-name">Vision SOP</h2>
+            </div>
+            <span class="work-meta">项目交接知识库与长录屏 AI 精炼工作台 · 独立开发 · 2026</span>
           </div>
-          <p class="work-body">
-            围绕双机安全协作与 AI 编程过程审计开发的跨平台三件套：局域网只读 MCP 文件桥（词法与 realpath 双重防越界）、Codex/Claude 实时会话与架构审计网页台、动态简历源码溯源工具。
-          </p>
-          <div class="work-fact">已在 12,030 文件真仓完成只读复查，无第三方 pip 依赖，受限内网开箱即用。</div>
-          <a class="work-link" href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">github.com/jazoe-1/lan-ai-bridge ↗</a>
-          <figure class="figure" data-zoom="./assets/agent-explain-overview.png">
-            <img src="./assets/agent-explain-overview.png" alt="Agent Explain 实时项目阅读器" loading="lazy" />
-            <figcaption>Agent Explain — 本地实时网页，跟踪 Codex/Claude 会话改动、模块协作与源码证据</figcaption>
-          </figure>
+
+          <div class="artboard">
+            <div class="frame-single" data-zoom="./assets/vision-sop-refinement.png" data-caption="Vision SOP — 长录屏精炼时间线与可核验交接 SOP（操作前 / 操作 / 操作后三帧对照）">
+              <img id="vision-sop-img" src="./assets/vision-sop-refinement.png" alt="Vision SOP 界面实拍" />
+            </div>
+            <div class="artboard-foot">
+              <span id="vision-sop-cap">视频精炼与步骤核验视图 — 自动剔除无效等待，保留语音与操作前后三帧</span>
+              <div class="art-switch">
+                <button class="active" data-switch-target="vision-sop-img" data-cap-target="vision-sop-cap" data-src="./assets/vision-sop-refinement.png" data-cap="视频精炼与步骤核验视图 — 自动剔除无效等待，保留语音与操作前后三帧">精炼与 SOP</button>
+                <button data-switch-target="vision-sop-img" data-cap-target="vision-sop-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目交接总览视图 — 同步 GitHub 仓库、多格式文档证据与风险清单">项目总览</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-desc-grid">
+            <div class="work-narrative">
+              <p>
+                围绕团队项目交接“录屏太长没人看、文档分散查不到出处”的痛点构建：统一接入 GitHub 仓库、Office 文档与长操作录屏，以视觉变化检测结合词级转写窗口自动剔除静态等待段，生成带出处引用、操作前后三帧对照与可撤销审计的 SOP 和紧凑视频。
+              </p>
+            </div>
+            <div class="work-facts">
+              <div class="fact-row"><span class="fact-k">精炼精度</span><span class="fact-v">混合真值边界 F1 = 1.0（16/16 边），语音零误删，紧凑压缩 2.25×</span></div>
+              <div class="fact-row"><span class="fact-k">本地实测</span><span class="fact-v">10 段公开录屏纯 CPU 零费用评测：Paraformer-zh INT8（1.02s/30s）与 PP-OCRv6</span></div>
+              <div class="fact-row"><span class="fact-k">架构形态</span><span class="fact-v">Next.js + FastAPI + PostgreSQL/pgvector + Chrome 录制扩展 + 异步渲染任务</span></div>
+            </div>
+          </div>
         </article>
 
-        <article class="work-item" id="case-multiagent">
-          <div class="work-head">
-            <h2 class="work-title"><span class="idx">02</span>OpenClaw Dify Expert &amp; Planning Factory</h2>
-            <span class="work-role">独立主导 · Multi-Agent · 方案规划</span>
+        <!-- 02: Life-Scribe -->
+        <article class="work print-break" id="case-life-scribe">
+          <div class="work-top">
+            <div class="work-heading">
+              <span class="work-idx">02 / 04</span>
+              <h2 class="work-name">生平 · life-scribe</h2>
+            </div>
+            <span class="work-meta">本地优先、按次授权的跨端 AI 私书 · 独立开发 · 2026</span>
           </div>
-          <p class="work-body">
-            两套围绕真实运行时的智能体工具：OpenClaw Dify Expert 直接对接真实 Dify 节点与工具能力面，实现探索、质量门禁、运行时探针与能力固化复用；Planning Factory 以 7 阶段状态机与人工插话机制，同步输出实时事件流、结构化 JSON 与可执行方案。
-          </p>
-          <a class="work-link" href="https://github.com/jazoe-1/openclaw-dify-expert-agent" target="_blank" rel="noreferrer">github.com/jazoe-1/openclaw-dify-expert-agent ↗</a>
-          <figure class="figure" data-zoom="./assets/planning-factory.png">
-            <img src="./assets/planning-factory.png" alt="Planning Factory 7 阶段方案执行台" loading="lazy" />
-            <figcaption>Planning Factory — 7 阶段方案推进画布（澄清 → 需求 → 调研 → 方案 → 可行 → 校验 → 定稿）</figcaption>
-          </figure>
+
+          <div class="artboard">
+            <div class="frame-dual">
+              <div class="device-desktop" data-zoom="./assets/life-scribe-desktop.png" data-caption="生平（life-scribe）桌面端 — 本地私书阅读页、原始依据与显影插图入口">
+                <img src="./assets/life-scribe-desktop.png" alt="生平桌面端界面实拍" loading="lazy" />
+              </div>
+              <div class="device-mobile" data-zoom="./assets/life-scribe-mobile.png" data-caption="生平（life-scribe）三星 Note9 真机实拍 — 移动端私书卷册与双面小传">
+                <img src="./assets/life-scribe-mobile.png" alt="生平移动端真机实拍" loading="lazy" />
+              </div>
+            </div>
+            <div class="artboard-foot">
+              <span>桌面端与三星 Note9 真机实拍对照 — 留白书页设计，原话与 AI 草稿严格分层</span>
+            </div>
+          </div>
+
+          <div class="work-desc-grid">
+            <div class="work-narrative">
+              <p>
+                一款面向长期个人记录的跨端 AI 应用。原话、照片与录音默认每 2 秒本地加密保存、中断可恢复；调用任何文字/看图/转写模型前均明确披露供应商与处理路线并按次授权，生成内容与「真实层 / 想象层」双面小传绝不篡改原始记录。
+              </p>
+              <a class="work-link" href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">github.com/jazoe-1/life-scribe ↗</a>
+            </div>
+            <div class="work-facts">
+              <div class="fact-row"><span class="fact-k">三端交付</span><span class="fact-v">Web / Expo 移动端 / Tauri macOS 桌面端（已产出 arm64 .dmg）</span></div>
+              <div class="fact-row"><span class="fact-k">隐私与恢复</span><span class="fact-v">无密钥可完整离线使用，采集中断待收好恢复与模型披露回执绑定</span></div>
+              <div class="fact-row"><span class="fact-k">真机验证</span><span class="fact-v">完成三星 Note9 相机、录音中断恢复与 3D 翻页交互实测</span></div>
+            </div>
+          </div>
         </article>
 
-        <article class="work-item">
-          <div class="work-head">
-            <h2 class="work-title"><span class="idx">03</span>生平（life-scribe）&amp; Aii Studio 电商视觉工作台</h2>
-            <span class="work-role">跨端产品 · 分支二开 · 商业视觉 SOP</span>
+        <!-- 03: LAN AI Bridge -->
+        <article class="work" id="case-lan">
+          <div class="work-top">
+            <div class="work-heading">
+              <span class="work-idx">03 / 04</span>
+              <h2 class="work-name">LAN AI Bridge</h2>
+            </div>
+            <span class="work-meta">零依赖跨平台 AI 协作与会话审计三件套 · 独立开发 · 2026</span>
           </div>
-          <p class="work-body">
-            life-scribe 为 Web / Expo / Tauri macOS 三端本地优先加密私书应用（按次授权、采集恢复与 3D 翻页）；电商侧沉淀 ComfyUI/LoRA 与结构化 Prompt 规范累计支撑 10,000+ 商业商品图交付，并基于 VTO 原型分支完成虚拟试穿与多模型图像/视频网关二开。
-          </p>
-          <a class="work-link" href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">github.com/jazoe-1/life-scribe ↗</a>
-          <figure class="figure" data-zoom="./assets/aii-studio-features.png">
-            <img src="./assets/aii-studio-features.png" alt="Aii Studio 虚拟影棚" loading="lazy" />
-            <figcaption>Aii Studio（VTO）— 面向电商服饰的虚拟试穿、服装提取与多模型视觉工作台</figcaption>
-          </figure>
+
+          <div class="artboard">
+            <div class="frame-single" data-zoom="./assets/lan-bridge-overview.png" data-caption="Agent Explain（lan-ai-bridge）— 实时本地网页，追踪 Codex/Claude 会话改动、模块协作与源码证据">
+              <img src="./assets/lan-bridge-overview.png" alt="Agent Explain 实时网页界面" loading="lazy" />
+            </div>
+            <div class="artboard-foot">
+              <span>Agent Explain 本地实时网页 — 只读跟随原生 Codex/Claude 会话，逐轮呈现文件改动与架构脉络</span>
+            </div>
+          </div>
+
+          <div class="work-desc-grid">
+            <div class="work-narrative">
+              <p>
+                诞生于双机维护万级文件项目的真实痛点：一套仅依赖 Python 3.12+ 标准库的跨平台三件套——局域网只读 MCP 文件桥、实时解码 AI 编程会话与 AST 重复代码的网页审计台，以及随简历 Diff 自动溯源本地源码行号的复盘插件。
+              </p>
+              <a class="work-link" href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">github.com/jazoe-1/lan-ai-bridge ↗</a>
+            </div>
+            <div class="work-facts">
+              <div class="fact-row"><span class="fact-k">零依赖</span><span class="fact-v">纯 Python 3.12+ 标准库实现 HTTP、stdio MCP 与 AST 分析，受限内网秒启</span></div>
+              <div class="fact-row"><span class="fact-k">安全防线</span><span class="fact-v">原始词法 + realpath 双重拦截，封堵软链绕过、UNC、ADS 与 junction 越界</span></div>
+              <div class="fact-row"><span class="fact-k">实战复查</span><span class="fact-v">已在 12,030 文件真仓完成只读复查，以 os.replace 消解跨平台并发写竞态</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04: Lapwing -->
+        <article class="work print-break" id="case-lapwing">
+          <div class="work-top">
+            <div class="work-heading">
+              <span class="work-idx">04 / 04</span>
+              <h2 class="work-name">Lapwing 具身交互系统</h2>
+            </div>
+            <span class="work-meta">本地 3D 具身对话角色 · 记忆 / 神经姿态 / Unity 实机闭环 · 2026</span>
+          </div>
+
+          <div class="artboard dark-mat">
+            <div class="frame-single" data-zoom="./assets/lapwing-embodied.png" data-caption="Lapwing Unity 实机运行帧 — 对话语义驱动全身神经动作、手指姿态与 ARKit 表情实时同步">
+              <img src="./assets/lapwing-embodied.png" alt="Lapwing 3D 具身交互运行实拍" loading="lazy" />
+            </div>
+            <div class="artboard-foot">
+              <span>Unity 3D 实时驱动画面 — 由 Purple 双轨记忆与 Phantom Puppeteer 姿态链路协同驱动</span>
+            </div>
+          </div>
+
+          <div class="work-desc-grid">
+            <div class="work-narrative">
+              <p>
+                将对话记忆、语义手势规划与 3D 角色表现贯通在本机闭环中：<code>Project Purple</code> 负责 ChromaDB/JSONL 双轨记忆与桌面状态感知；<code>Phantom Puppeteer v3.0</code> 基于 DPoser-X / SMPL-X 生成 22 骨骼全身姿态、15 骨骼手指与 52 维 ARKit 表情，按对话语境自主决定手势重音与留白，通过 WebSocket ~30 FPS 驱动 Unity 角色。
+              </p>
+            </div>
+            <div class="work-facts">
+              <div class="fact-row"><span class="fact-k">碰撞排雷</span><span class="fact-v">修复手臂侵入躯干触发 21.2cm 单帧跳手，改为 0.74s 平滑归还（单帧 ≤3.0mm）</span></div>
+              <div class="fact-row"><span class="fact-k">口型对齐</span><span class="fact-v">补齐普通话缺词音素展开与 CTC 对齐，恢复 145 帧 VRM 口型（延迟约 20ms）</span></div>
+              <div class="fact-row"><span class="fact-k">验收体系</span><span class="fact-v">建立同声原速 A/B 对照实录与 Unity 自动采集核验，用真实音画结果定优劣</span></div>
+            </div>
+          </div>
         </article>
 
       </div>
     </section>
 
-    <section>
-      <div class="sec-label">02 · Production Delivery / 企业与政企真实交付（脱敏）</div>
-      <div class="delivery-list">
-        <div class="delivery-row">
-          <div class="delivery-key">SaleAssistant<span class="delivery-sub">接手主导 · 141 commits</span></div>
-          <div class="delivery-val">接手美业底座并主导律所多租户改造与 1,755 条法条引用白名单防编造；牵头 8 域质量排查清零 <strong>31 条严重故障与 65 处「规则冒充模型」</strong>假 AI 缺陷，通过 200 并发压测（p95 386ms）与客户真机原声验收。</div>
+    <!-- ==================== ENTERPRISE DELIVERY LEDGER ==================== -->
+    <section class="section print-break" id="delivery">
+      <div class="sec-head">
+        <span class="sec-title">Production Delivery · 企业与政企真实落地（脱敏）</span>
+        <span class="sec-note">严格区分主力交付、接手主导与分支二开边界</span>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="ledger-name">SaleAssistant 多行业 AI 销售助手</div>
+          <div class="ledger-role">接手主导 · 141 commits</div>
+          <div class="ledger-detail">
+            接手美业初始底座后 10 天提交 141 commits，推动律所多租户权限与 fail-closed 注册表改造，落地 1,755 条法条引用白名单防编造；牵头 8 域全量复测清零 <strong>31 条严重故障与 65 处「规则冒充模型」假 AI 缺陷</strong>；实测 200 并发 0 错误（p95 386ms）、重启 5.65 秒无丢数，完成安卓真机 OTA 与客户原声演示。
+          </div>
         </div>
-        <div class="delivery-row">
-          <div class="delivery-key">Rag2 / PureDoc<span class="delivery-sub">主力交付 · 线上维护</span></div>
-          <div class="delivery-val">主导 7 阶段异步 RAG 文档预处理与不跨大章节语义合并，打通生产 <strong>Dify（82 库）与 RAGFlow（17 库）</strong>；独立排查封堵公网 <code>/api/documents</code> 未授权暴露漏洞，交付 290MB 政务完全离线纯净版。</div>
+
+        <div class="ledger-row">
+          <div class="ledger-name">Rag2 / PureDoc 企业知识库平台</div>
+          <div class="ledger-role">主力交付 · 线上维护</div>
+          <div class="ledger-detail">
+            主导 7 阶段异步文档预处理与不跨大章节语义合并、启发式+LLM 融合质检门禁，打通生产 <strong>Dify（82 库）与 RAGFlow（17 库）</strong> 并在 Vue 3 用户台零破坏上线分类与标签；独立排查封堵公网 <code>/api/documents</code> 未授权暴露漏洞（Playwright 验证 29 接口零回归），交付 290MB 政务完全离线纯净版。
+          </div>
         </div>
-        <div class="delivery-row">
-          <div class="delivery-key">政务离线巡察与公文<span class="delivery-sub">主导交付 · ARM64 离线</span></div>
-          <div class="delivery-val">无外网政务内网用脚本驱动 Dify 检索循环 v3.8，14 套自动判分检索引用核验 <strong>100%</strong>；公文写作以代码编译 4 套 Chatflow + 原生 DOCX 排版解耦与 <code>temperature=0</code> 双模型原意复核，通过 16/16 核心接口验收。</div>
+
+        <div class="ledger-row">
+          <div class="ledger-name">政务离线巡察问答 &amp; 公文双模型</div>
+          <div class="ledger-role">主导交付 · ARM64 离线</div>
+          <div class="ledger-detail">
+            在无外网政务内网用脚本驱动 Dify 检索循环 v3.8（零手工拖画布），14 套自动判分套件检索引用核验达 <strong>100%</strong>；公文写作以代码编译 4 套 Chatflow + 原生 DOCX 排版解耦与 <code>temperature=0</code> 原意复核门禁，攻克 Dify 提取器丢失文本框/页眉盲区，通过 16/16 核心接口验收。
+          </div>
         </div>
-        <div class="delivery-row">
-          <div class="delivery-key">昇腾 910B 压测与 OCR<span class="delivery-sub">独立交付 · 国产算力</span></div>
-          <div class="delivery-val">适配 <code>npu-smi</code> / <code>nvidia-smi</code>，8×昇腾 910B4 纯内网实测 Qwen3.8-27B（TTFT 491ms、decode 约 64.1 tok/s），纠偏 SSE 分片误计 token 口径并交付逐页 SHA-256 可回源 OCR 服务。</div>
+
+        <div class="ledger-row">
+          <div class="ledger-name">昇腾 910B 压测与可追溯 OCR</div>
+          <div class="ledger-role">独立交付 · 国产算力</div>
+          <div class="ledger-detail">
+            研发适配 <code>npu-smi</code> / <code>nvidia-smi</code> 的防 Prefix Cache 虚高压测套件，在 8×昇腾 910B4 纯内网测出 Qwen3.8-27B 基线（TTFT 491ms、decode 约 64.1 tok/s）；纠偏 SSE 分片误计 token 失真并定位串行调度瓶颈，交付逐页 SHA-256 JSONL 回源 OCR Web 服务。
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-name">电商 AIGC 视觉与扩展实践</div>
+          <div class="ledger-role">SOP 沉淀 · 独立探索</div>
+          <div class="ledger-detail">
+            两年面向淘宝服饰商家沉淀 ComfyUI/LoRA 与结构化 Prompt 规范，累计支撑 <strong>10,000+ 商业商品图交付</strong>，并基于 VTO 原型分支提交 28/29 commits 完善多模型视觉/视频网关；另探索有真实 Dify 运行时构建器（<code>openclaw-dify-expert-agent</code>）、7 阶段方案工厂（<code>Planning Factory</code>）与带时点核验的 A 股回测审计研究。
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="sec-label">03 · Working Principles / 交付边界与原则</div>
-      <div class="notes">
-        <p><strong>边界诚实</strong>：严格区分「独立开发」「主力交付」「接手主导」与「分支二开」，不包装开源底座，也不拿刷出来的单测总数充门面。</p>
-        <p><strong>确定性兜底</strong>：凡是能靠程序白名单、章节边界、权限注册表和原意复核门禁锁死的问题，绝不赌大模型自觉。</p>
-        <p><strong>现场可验</strong>：公开实践仓与脱敏交付方案均可在面试现场运行演示。</p>
+    <!-- ==================== PRINCIPLES ==================== -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="sec-title">Working Principles · 工程原则</span>
+      </div>
+      <div class="principles">
+        <div class="p-col">
+          <h3>边界诚实</h3>
+          <p>严格区分独立开发、主力交付、接手主导与分支二开，不把开源底座包装成自研，也不拿刷出来的测试数充门面。</p>
+        </div>
+        <div class="p-col">
+          <h3>确定性护栏</h3>
+          <p>能靠白名单、章节边界、权限注册表和原意复核门禁锁死的问题，绝不赌大模型发挥；所有线上改动追求可追溯、可回滚。</p>
+        </div>
+        <div class="p-col">
+          <h3>真机与现场可验</h3>
+          <p>以最终用户在真机、真实窗口或客户内网看到的结果为验收标准，所有公开仓与脱敏交付方案均支持面试现场演示。</p>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <span>钟国发 · 深圳职业技术学院（2026 届）</span>
-      <span>jazoe-1.github.io</span>
+    <footer class="footer">
+      <span>钟国发 · 深圳职业技术学院（2026 届）· 15622294127 · <a href="mailto:1875150694@qq.com">1875150694@qq.com</a></span>
+      <span><a href="https://jazoe-1.github.io">jazoe-1.github.io</a> · <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">github.com/jazoe-1</a></span>
     </footer>
   </main>
 
-  <div class="lightbox" id="lightbox"><img id="lb-img" src="" alt="" /></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <div class="lightbox-box">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+  </div>
+
   <script>
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
-    document.querySelectorAll('[data-zoom]').forEach((el) => {
-      el.addEventListener('click', () => {
-        lbImg.src = el.getAttribute('data-zoom');
-        lb.classList.add('open');
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.getAttribute('data-zoom');
+          lbCap.textContent = el.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        });
       });
-    });
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+      document.querySelectorAll('[data-switch-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const img = document.getElementById(btn.getAttribute('data-switch-target'));
+          const cap = document.getElementById(btn.getAttribute('data-cap-target'));
+          const src = btn.getAttribute('data-src');
+          const txt = btn.getAttribute('data-cap');
+          if (img && src) {
+            img.src = src;
+            img.parentElement.setAttribute('data-zoom', src);
+            img.parentElement.setAttribute('data-caption', txt);
+          }
+          if (cap && txt) cap.textContent = txt;
+          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      lb.addEventListener('click', () => lb.classList.remove('open'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
   </script>
 </body>
 </html>
