@@ -440,24 +440,27 @@
     /* Hero Right: Interactive Live Visual Stage */
     .hero-stage {
       position: relative;
+      min-width: 0;
       animation: fadeUp 0.78s var(--ease) 150ms both;
     }
 
     .stage-deck {
       display: grid;
-      grid-template-columns: 1.38fr 0.78fr;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 14px;
+      height: 468px;
       align-items: stretch;
     }
 
     .stage-main {
       position: relative;
+      min-width: 0;
+      height: 100%;
       border-radius: 16px;
       overflow: hidden;
       background: #eae6dc;
       border: 1px solid var(--line-strong);
       box-shadow: 0 24px 50px -22px rgba(20, 20, 19, 0.26);
-      aspect-ratio: 4 / 5;
       cursor: pointer;
     }
 
@@ -512,12 +515,16 @@
 
     .stage-side {
       display: grid;
-      grid-template-rows: 1fr auto;
+      grid-template-rows: minmax(0, 1fr) auto;
       gap: 12px;
+      min-width: 0;
+      height: 100%;
     }
 
     .stage-video-card {
       position: relative;
+      min-width: 0;
+      min-height: 0;
       border-radius: 16px;
       overflow: hidden;
       background: #0d0d0c;
@@ -534,7 +541,9 @@
     .stage-video-card video {
       width: 100%;
       height: 100%;
+      min-height: 0;
       object-fit: cover;
+      object-position: center 22%;
       display: block;
       flex: 1;
     }
@@ -1385,7 +1394,8 @@
     @media (max-width: 720px) {
       .wrap { padding: 0 18px; }
       .top-bar { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 20px; }
-      .stage-deck { grid-template-columns: 1fr; }
+      .stage-deck { grid-template-columns: 1fr; height: auto; }
+      .stage-main { aspect-ratio: 4 / 5; height: auto; }
       .stage-video-card { max-height: 240px; }
       .ch-head { grid-template-columns: 1fr; gap: 6px; }
       .ch-num { font-size: 32px; }
