@@ -244,7 +244,7 @@
 
     /* ==================== SECTION 0: APPLE KEYNOTE HERO ==================== */
     .hero {
-      padding: 122px 0 72px;
+      padding: 84px 0 60px;
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 60%, #f5f5f7 100%);
       text-align: center;
       border-bottom: 1px solid var(--line);
@@ -261,7 +261,7 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       font-size: 13px;
       color: var(--body);
-      margin-bottom: 28px;
+      margin-bottom: 18px;
       animation: keynoteIn 0.7s var(--ease) both;
     }
 
@@ -273,13 +273,13 @@
     }
 
     .hero-title {
-      font-size: clamp(40px, 5.6vw, 68px);
+      font-size: clamp(38px, 5vw, 60px);
       font-weight: 700;
       line-height: 1.09;
       letter-spacing: -0.04em;
       color: var(--ink);
       max-width: 880px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       animation: keynoteIn 0.8s var(--ease) 80ms both;
     }
 
@@ -291,12 +291,12 @@
     }
 
     .hero-sub {
-      font-size: clamp(16px, 1.55vw, 19px);
+      font-size: clamp(15.5px, 1.45vw, 18px);
       font-weight: 400;
       color: var(--muted);
       max-width: 680px;
-      margin: 0 auto 30px;
-      line-height: 1.65;
+      margin: 0 auto 22px;
+      line-height: 1.62;
       animation: keynoteIn 0.82s var(--ease) 150ms both;
     }
 
@@ -305,7 +305,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 44px;
+      margin-bottom: 28px;
       animation: keynoteIn 0.84s var(--ease) 220ms both;
     }
 
@@ -360,7 +360,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 1px;
       max-width: 920px;
-      margin: 0 auto 52px;
+      margin: 0 auto 30px;
       background: var(--line);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -370,11 +370,11 @@
 
     .hr-metric {
       background: #ffffff;
-      padding: 18px 14px;
+      padding: 15px 14px;
     }
 
     .hr-metric .m-val {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: var(--ink);
@@ -394,7 +394,7 @@
       gap: 16px;
       max-width: 1160px;
       margin: 0 auto;
-      height: 360px;
+      height: 310px;
       animation: keynoteIn 0.95s var(--ease) 340ms both;
     }
 
@@ -428,6 +428,7 @@
 
     .ht-card.photo img { object-position: top center; }
     .ht-card.ui img { object-position: left top; }
+    .ht-card.dark video { object-position: center 46%; }
     .ht-card:hover img,
     .ht-card:hover video { transform: scale(1.035); }
 
@@ -1251,9 +1252,12 @@
       .tech-drawer-head { padding: 5px 10px; font-size: 8.5px; }
       .mono-code { padding: 7px 10px; font-size: 8.2px; line-height: 1.44; }
       .footnote { text-align: left; font-size: 8.4px; margin-top: 5px; }
-      .device-frame { border-radius: 8px; }
+      code { font-size: 0.88em !important; padding: 0 3px !important; }
+      .device-frame { border-radius: 8px; width: fit-content; max-width: 100%; margin: 0 auto; }
+      .ecosystem-grid .device-frame { width: 100%; }
       .device-bar { display: none; }
-      .device-screen img { max-height: 70mm; object-fit: contain; margin: 0 auto; }
+      .device-screen img { max-height: 66mm; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+      .ecosystem-grid .device-screen img { width: 100%; height: auto; max-height: 64mm; }
       .digest-row { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin-top: 8px; }
       .digest-card { padding: 7px 9px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .digest-card h4 { font-size: 9.4px; margin-bottom: 2px; }
@@ -1425,7 +1429,7 @@
       </div>
 
       <div class="stage-controls" data-reveal style="--d:80ms">
-        <span class="stage-caption" id="vto-bar-cap">商业虚拟试穿实拍成图 · 点击任意照片可全屏查看细节</span>
+        <span class="stage-caption" id="vto-bar-cap">商业虚拟试穿实拍成图<span class="no-print"> · 点击任意照片可全屏查看细节</span></span>
         <div class="seg-control">
           <span class="seg-pill" aria-hidden="true"></span>
           <button type="button" class="active" data-vto-set="resort">海边女装新作</button>
@@ -1655,7 +1659,22 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         </div>
       </div>
 
-      <div class="tech-drawer" data-reveal style="--d:110ms">
+      <div class="digest-row" data-reveal style="--d:105ms">
+        <div class="digest-card">
+          <h4>只读局域网 MCP 文件桥</h4>
+          <p>纯标准库提供目录/搜索/分页读取接口，严格路径白名单与只读权限，便于内网安全排查。</p>
+        </div>
+        <div class="digest-card">
+          <h4>Agent Explain 实时阅读器</h4>
+          <p>自动解析 Codex / Claude Code 会话与静态依赖图，同步展示改了什么、为什么改与测试结果。</p>
+        </div>
+        <div class="digest-card">
+          <h4>简历与面试源码溯源</h4>
+          <p>已复查 12,030 个真实仓库文件，把每条简历指标锚定到具体提交、代码行与验证记录。</p>
+        </div>
+      </div>
+
+      <div class="tech-drawer" data-reveal style="--d:130ms">
         <div class="tech-drawer-head">
           <span class="mono">$ python3 plugins/agent-explain-tui/web_app.py . --assistant codex</span>
           <button type="button" class="copy-mini" data-copy="python3 plugins/agent-explain-tui/web_app.py . --assistant codex" data-toast="启动命令已复制">复制命令</button>
@@ -1886,7 +1905,7 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         if (topbar) {
           const inDark = darkSections.some((sec) => {
             const r = sec.getBoundingClientRect();
-            return r.top <= 42 && r.bottom >= 42;
+            return r.top <= 56 && r.bottom >= 52;
           });
           topbar.classList.toggle('dark-mode', inDark);
         }
