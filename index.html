@@ -12,7 +12,10 @@
       --body: #3c3c3a;
       --muted: #767672;
       --line: #ebebea;
+      --line-hover: #cfcfca;
       --subtle: #f7f7f5;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
       --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -21,12 +24,130 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 90% 420px at 50% -140px, rgba(24, 24, 24, 0.036), transparent 70%),
+        var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
       line-height: 1.82;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top hairline reading progress bar */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 80;
+      pointer-events: none;
+      background: rgba(24, 24, 24, 0.04);
+    }
+
+    .read-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #181818 0%, #52524e 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Quiet right-side scroll-spy chapter rail (desktop only) */
+    .side-rail {
+      position: fixed;
+      top: 50%;
+      right: max(18px, calc((100vw - 1180px) / 2));
+      transform: translateY(-50%) translateX(12px);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(24, 24, 24, 0.06);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+
+    .side-rail.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .side-rail a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 7px;
+      transition: color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .side-rail a::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #d0d0ca;
+      transition: transform 0.3s var(--spring), background 0.25s var(--ease);
+    }
+
+    .side-rail a:hover {
+      color: var(--ink);
+      background: rgba(24, 24, 24, 0.035);
+    }
+
+    .side-rail a.active {
+      color: var(--ink);
+      font-weight: 600;
+      background: rgba(24, 24, 24, 0.055);
+    }
+
+    .side-rail a.active::before {
+      background: var(--ink);
+      transform: scale(1.6);
+    }
+
+    @media (max-width: 1240px) {
+      .side-rail { display: none; }
+    }
+
+    /* Subtle floating toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 120;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(24, 24, 24, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      transform: translateX(-50%) translateY(14px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.32s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     /* Reading column + breakout visuals */
@@ -42,9 +163,38 @@
       padding: 0 22px;
     }
 
-    /* Top intro — like a real person's notebook, not a landing page */
+    /* Staggered hero entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+      to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes avatarPop {
+      from { opacity: 0; transform: scale(0.86) rotate(-4deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* Scroll reveal system */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(3px);
+      transition:
+        opacity 0.68s var(--ease),
+        transform 0.68s var(--ease),
+        filter 0.68s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-ready [data-reveal].in-view {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Top intro */
     .intro {
-      padding: 72px 0 48px;
+      padding: 74px 0 48px;
     }
 
     .me-row {
@@ -55,12 +205,25 @@
     }
 
     .avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       object-fit: cover;
       border: 1px solid var(--line);
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      animation: avatarPop 0.65s var(--spring) both;
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--ease);
+      cursor: pointer;
+    }
+
+    .avatar:hover {
+      transform: translateY(-2px) rotate(-4deg) scale(1.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+    }
+
+    .me-meta {
+      animation: heroFadeUp 0.6s var(--ease) 70ms both;
     }
 
     .me-name {
@@ -74,6 +237,26 @@
       font-size: 13.5px;
       color: var(--muted);
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2f9e44;
+      box-shadow: 0 0 0 0 rgba(47, 158, 68, 0.45);
+      animation: softPulse 2.8s ease-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0.45); }
+      70%  { box-shadow: 0 0 0 6px rgba(47, 158, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0); }
     }
 
     .intro-text {
@@ -81,6 +264,7 @@
       color: var(--body);
       line-height: 1.86;
       margin-bottom: 22px;
+      animation: heroFadeUp 0.68s var(--ease) 140ms both;
     }
 
     .intro-links {
@@ -90,34 +274,68 @@
       gap: 8px 18px;
       font-size: 13.5px;
       color: var(--muted);
+      animation: heroFadeUp 0.68s var(--ease) 220ms both;
     }
 
     .intro-links a,
     .intro-links button {
+      position: relative;
       background: none;
       border: none;
       font-family: inherit;
       font-size: 13.5px;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid #d4d4d0;
-      padding-bottom: 1px;
+      padding-bottom: 2px;
       cursor: pointer;
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
     }
 
-    .intro-links a:hover,
-    .intro-links button:hover {
-      border-bottom-color: var(--ink);
+    .intro-links a::after,
+    .intro-links button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: #d4d4d0;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .intro-links a::before,
+    .intro-links button::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s var(--ease);
+      z-index: 1;
+    }
+
+    .intro-links a:hover::before,
+    .intro-links button:hover::before {
+      transform: scaleX(1);
+    }
+
+    .intro-links button:active {
+      transform: scale(0.97);
     }
 
     hr.sep {
       border: none;
-      border-top: 1px solid var(--line);
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--line) 12%, var(--line) 88%, transparent 100%);
       max-width: 680px;
       margin: 0 auto;
     }
 
-    /* Section Heading — plain Chinese, zero uppercase English */
+    /* Section Heading */
     .part-title {
       font-size: 13.5px;
       font-weight: 600;
@@ -128,7 +346,8 @@
 
     /* Each Project Block */
     .entry {
-      margin-bottom: 84px;
+      margin-bottom: 88px;
+      scroll-margin-top: 32px;
     }
 
     .entry:last-child {
@@ -156,6 +375,19 @@
       color: var(--muted);
     }
 
+    .entry-tag a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid #d4d4d0;
+      padding-bottom: 1px;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .entry-tag a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
     .prose p {
       font-size: 14.8px;
       color: var(--body);
@@ -164,35 +396,53 @@
 
     .prose p:last-child { margin-bottom: 0; }
 
-    .prose a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid #d4d4d0;
-      padding-bottom: 1px;
-    }
-
-    .prose a:hover { border-bottom-color: var(--ink); }
-
     .honest-note {
       font-size: 13.5px;
       color: var(--muted);
       margin-top: 10px;
     }
 
-    /* === Layout 1: VTO 3-angle real fashion lookbook + prompt snippet === */
+    /* === Layout 1: VTO 3-card fashion lookbook with pointer tilt & zoom pill === */
     .vto-strip {
       margin: 22px 0 14px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px;
+      perspective: 1100px;
     }
 
     .vto-card {
-      border-radius: 6px;
+      position: relative;
+      border-radius: 10px;
       overflow: hidden;
       background: var(--subtle);
       border: 1px solid var(--line);
       cursor: zoom-in;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.42s var(--ease),
+        box-shadow 0.42s var(--ease),
+        border-color 0.3s var(--ease),
+        opacity 0.35s var(--ease);
+      will-change: transform;
+    }
+
+    .vto-card:hover {
+      border-color: var(--line-hover);
+      box-shadow:
+        0 18px 36px -14px rgba(0, 0, 0, 0.14),
+        0 4px 12px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    .vto-card.swapping {
+      opacity: 0.28;
+      transform: translateY(6px) scale(0.982) !important;
+    }
+
+    .vto-media {
+      position: relative;
+      overflow: hidden;
+      background: #f2f2ef;
     }
 
     .vto-card img {
@@ -201,48 +451,151 @@
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform 0.65s var(--ease), filter 0.35s var(--ease);
     }
 
-    .vto-card span {
+    .vto-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .zoom-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(20, 20, 20, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      transition: opacity 0.26s var(--ease), transform 0.3s var(--ease);
+      pointer-events: none;
+    }
+
+    .vto-card:hover .zoom-chip,
+    .shot-border:hover .zoom-chip,
+    .dual-desktop:hover .zoom-chip,
+    .dual-phone:hover .zoom-chip {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .vto-card .vto-cap {
       display: block;
-      padding: 7px 10px;
+      padding: 8px 11px;
       font-size: 12px;
       color: var(--muted);
       background: #fff;
       border-top: 1px solid var(--line);
+      transition: color 0.25s var(--ease);
+    }
+
+    .vto-card:hover .vto-cap {
+      color: var(--ink);
+    }
+
+    /* Prompt block with copy button */
+    .prompt-wrap {
+      position: relative;
+      margin-top: 16px;
     }
 
     .prompt-excerpt {
-      margin-top: 16px;
       padding: 14px 16px;
       background: var(--subtle);
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--line);
+      border-left: 2.5px solid #d0d0ca;
       font-family: var(--mono);
       font-size: 12px;
       line-height: 1.65;
       color: #333330;
       overflow-x: auto;
       white-space: pre-wrap;
+      transition: border-left-color 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
 
-    /* === Layout 2: Clean breakout screenshot (Vision SOP & LAN AI Bridge) === */
+    .prompt-wrap:hover .prompt-excerpt {
+      border-left-color: var(--ink);
+      background: #f4f4f1;
+      box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.07);
+    }
+
+    .copy-code-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .prompt-wrap:hover .copy-code-btn,
+    .copy-code-btn:focus-visible,
+    .copy-code-btn.copied {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .copy-code-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-hover);
+      background: #fff;
+    }
+
+    .copy-code-btn.copied {
+      color: #1f7a38;
+      border-color: #b7dfc2;
+      background: #f2fbf4;
+    }
+
+    /* === Layout 2: Clean breakout screenshot with crossfade === */
     .shot-breakout {
       margin: 22px 0 12px;
     }
 
     .shot-border {
-      border-radius: 8px;
+      position: relative;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid #e4e4e2;
       background: #fff;
       cursor: zoom-in;
+      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .shot-border:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-hover);
+      box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.14);
     }
 
     .shot-border img {
       width: 100%;
       height: auto;
       display: block;
+      transition: transform 0.6s var(--ease), opacity 0.26s var(--ease);
+    }
+
+    .shot-border:hover img {
+      transform: scale(1.012);
+    }
+
+    .shot-border img.fading {
+      opacity: 0.22;
+      transform: scale(0.99);
     }
 
     .shot-bar {
@@ -250,35 +603,62 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 9px;
+      gap: 10px;
+      margin-top: 11px;
       font-size: 12.5px;
       color: var(--muted);
     }
 
+    /* Segmented sliding-pill tab switcher */
     .tab-switch {
+      position: relative;
       display: inline-flex;
-      gap: 14px;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9px;
+      background: #f2f2ef;
+      border: 1px solid #e7e7e3;
+    }
+
+    .tab-pill {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      border-radius: 6.5px;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.34s var(--ease), width 0.34s var(--ease);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .tab-switch button {
+      position: relative;
+      z-index: 1;
       background: none;
       border: none;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       cursor: pointer;
-      padding-bottom: 1px;
-      border-bottom: 1px solid transparent;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: color 0.24s var(--ease);
+      white-space: nowrap;
     }
 
     .tab-switch button.active,
     .tab-switch button:hover {
       color: var(--ink);
-      border-bottom-color: var(--ink);
     }
 
-    /* === Layout 3: Life-Scribe desktop + Note9 real phone === */
+    .tab-switch button.active {
+      font-weight: 500;
+    }
+
+    /* === Layout 3: Life-Scribe desktop + Note9 real phone with subtle parallax === */
     .dual-wrap {
       margin: 22px 0 12px;
       display: grid;
@@ -288,17 +668,34 @@
     }
 
     .dual-desktop {
-      border-radius: 8px;
+      position: relative;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid #e4e4e2;
       cursor: zoom-in;
+      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .dual-desktop:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-hover);
+      box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.13);
     }
 
     .dual-phone {
-      border-radius: 14px;
+      position: relative;
+      border-radius: 16px;
       overflow: hidden;
       border: 2.5px solid #222;
       cursor: zoom-in;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease);
+      will-change: transform;
+    }
+
+    .dual-phone:hover {
+      transform: translateY(-6px) rotate(1deg) !important;
+      box-shadow: 0 22px 40px -14px rgba(0, 0, 0, 0.28);
     }
 
     .dual-desktop img,
@@ -306,6 +703,12 @@
       width: 100%;
       height: auto;
       display: block;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .dual-desktop:hover img,
+    .dual-phone:hover img {
+      transform: scale(1.018);
     }
 
     /* === Layout 4: Lapwing left silent motion video + right real debugging notes === */
@@ -318,10 +721,17 @@
     }
 
     .video-box {
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       background: #0f0f0f;
       border: 1px solid #262626;
+      box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.36);
+      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease);
+    }
+
+    .video-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px -16px rgba(0, 0, 0, 0.48);
     }
 
     .video-box video {
@@ -337,15 +747,27 @@
     }
 
     .video-cap {
-      padding: 8px 10px;
+      padding: 8px 11px;
       font-size: 12px;
-      color: #9e9e9a;
+      color: #a6a6a1;
       background: #141414;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #40c057;
+      flex-shrink: 0;
+      animation: softPulse 2.4s ease-out infinite;
     }
 
     .lapwing-notes {
       display: grid;
-      gap: 12px;
+      gap: 14px;
       padding-top: 2px;
     }
 
@@ -353,6 +775,14 @@
       font-size: 14.5px;
       color: var(--body);
       line-height: 1.8;
+      padding-left: 14px;
+      border-left: 2px solid var(--line);
+      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .lapwing-notes p:hover {
+      border-left-color: var(--ink);
+      transform: translateX(3px);
     }
 
     .lapwing-notes strong {
@@ -360,11 +790,29 @@
       font-weight: 600;
     }
 
-    /* Work Log Section (Huashi) */
+    /* Work Log Section (Huashi) with tactile left-bar illumination */
     .work-log {
       display: grid;
-      gap: 28px;
+      gap: 18px;
       padding-bottom: 56px;
+    }
+
+    .log-item {
+      padding: 14px 16px 14px 18px;
+      margin-left: -18px;
+      margin-right: -16px;
+      border-radius: 10px;
+      border-left: 2px solid transparent;
+      transition:
+        background 0.3s var(--ease),
+        border-left-color 0.3s var(--ease),
+        transform 0.32s var(--ease);
+    }
+
+    .log-item:hover {
+      background: #fafaf8;
+      border-left-color: var(--ink);
+      transform: translateX(3px);
     }
 
     .log-item h3 {
@@ -396,7 +844,7 @@
       color: var(--ink);
     }
 
-    /* Footer — single quiet line */
+    /* Footer */
     .foot {
       padding: 32px 0 64px;
       font-size: 13px;
@@ -408,29 +856,101 @@
       color: var(--ink);
       text-decoration: none;
       border-bottom: 1px solid #d4d4d0;
+      transition: border-color 0.2s var(--ease);
     }
 
-    /* Lightbox */
+    .foot a:hover { border-bottom-color: var(--ink); }
+
+    /* Cinematic Lightbox with blur backdrop & spring zoom */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 15, 15, 0.9);
+      background: rgba(14, 14, 14, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      cursor: zoom-out;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: min(1160px, 92vw);
+      max-height: 82vh;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      transform: scale(0.94) translateY(8px);
+      transition: transform 0.34s var(--ease);
+    }
+
+    .lightbox.open img {
+      transform: scale(1) translateY(0);
+    }
+
+    .lb-cap {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.04);
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 18px;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      cursor: zoom-out;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
     }
 
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: min(1180px, 95vw);
-      max-height: 88vh;
-      border-radius: 6px;
-      background: #fff;
-    }
+    .lb-nav.show { display: flex; }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-50%) scale(1.06); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
 
     @media (max-width: 720px) {
       .intro { padding: 44px 0 36px; }
@@ -439,12 +959,37 @@
       .dual-phone { max-width: 230px; margin: 0 auto; }
       .lapwing-split { grid-template-columns: 1fr; }
       .video-box { max-width: 300px; }
+      .log-item { margin-left: 0; margin-right: 0; padding: 12px; }
     }
 
-    /* Clean 4-Page A4 Print Stylesheet */
+    /* Respect OS reduced-motion accessibility setting */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+    /* Clean 4-Page A4 Print Stylesheet (zero animation artifacts) */
     @media print {
       @page { size: A4; margin: 12mm 14mm; }
-      body { font-size: 9.8px; line-height: 1.6; }
+      body { background: #fff !important; font-size: 9.8px; line-height: 1.6; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+      }
+      .js-ready [data-reveal], [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .read-progress, .side-rail, .toast, .zoom-chip, .copy-code-btn, .live-dot, .status-dot { display: none !important; }
       .col, .wide { max-width: 100%; padding: 0; }
       .intro { padding: 0 0 14px; }
       .me-row { margin-bottom: 10px; gap: 12px; }
@@ -453,6 +998,7 @@
       .me-sub { font-size: 10px; }
       .intro-text { font-size: 10px; line-height: 1.62; margin-bottom: 10px; }
       .intro-links { font-size: 9.5px; }
+      .intro-links a::before, .intro-links button::before, .intro-links a::after, .intro-links button::after { display: none !important; }
       .intro-links button, .tab-switch, .lightbox { display: none !important; }
       .part-title { padding-top: 16px; margin-bottom: 12px; font-size: 10px; }
       .entry { margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid; }
@@ -462,22 +1008,27 @@
       .prose p { font-size: 9.8px; margin-bottom: 5px; }
       .honest-note { font-size: 9px; margin-top: 4px; }
       .vto-strip { margin: 10px 0 8px; gap: 8px; grid-template-columns: repeat(3, 1fr) !important; }
+      .vto-card { border-radius: 6px; }
       .vto-card img { max-height: 62mm; }
-      .vto-card span { padding: 4px 6px; font-size: 8.5px; }
-      .prompt-excerpt { margin-top: 8px; padding: 8px 10px; font-size: 8.5px; line-height: 1.48; }
+      .vto-card .vto-cap { padding: 4px 6px; font-size: 8.5px; }
+      .prompt-wrap { margin-top: 8px; }
+      .prompt-excerpt { padding: 8px 10px; font-size: 8.5px; line-height: 1.48; border-left: 1px solid var(--line); }
       .shot-breakout { margin: 9px 0 6px; }
+      .shot-border { border-radius: 6px; }
       .shot-border img { max-height: 76mm; object-fit: contain; margin: 0 auto; }
       .shot-bar { margin-top: 4px; font-size: 8.8px; }
       .dual-wrap { margin: 9px 0 6px; gap: 10px; grid-template-columns: 3.15fr 1fr !important; }
+      .dual-desktop, .dual-phone { transform: none !important; }
       .dual-desktop img, .dual-phone img { max-height: 70mm; object-fit: contain; }
       .lapwing-split { margin: 9px 0 4px; grid-template-columns: 165px 1fr !important; gap: 16px; }
       .video-box video { display: none !important; }
       .video-print-fallback { display: block !important; max-height: 58mm; object-fit: contain; background: #0f0f0f; }
       .video-cap { font-size: 8.5px; padding: 5px 7px; }
       .lapwing-notes { gap: 6px; }
-      .lapwing-notes p { font-size: 9.6px; line-height: 1.56; }
+      .lapwing-notes p { font-size: 9.6px; line-height: 1.56; padding-left: 0; border-left: none; }
       .print-break { page-break-before: always; break-before: page; }
       .work-log { gap: 12px; padding-bottom: 14px; }
+      .log-item { padding: 0; margin: 0; border-left: none; background: none !important; }
       .log-item h3 { font-size: 10.8px; margin-bottom: 3px; }
       .log-item h3 span { font-size: 9px; }
       .log-item p { font-size: 9.6px; line-height: 1.56; }
@@ -488,14 +1039,27 @@
 </head>
 <body>
 
+  <!-- 顶部细线阅读进度条 -->
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="progress-fill"></div></div>
+
+  <!-- 桌面端右侧跟随章节目录 -->
+  <nav class="side-rail" id="side-rail" aria-label="页面目录">
+    <a href="#vto" data-rail="vto">Aii Studio</a>
+    <a href="#vision-sop" data-rail="vision-sop">Vision SOP</a>
+    <a href="#life-scribe" data-rail="life-scribe">生平</a>
+    <a href="#lapwing" data-rail="lapwing">Lapwing</a>
+    <a href="#lan-ai-bridge" data-rail="lan-ai-bridge">LAN AI Bridge</a>
+    <a href="#work-log" data-rail="work-log">工作记录</a>
+  </nav>
+
   <!-- 顶部：活人开场，不套落地页模板 -->
   <header class="intro">
     <div class="col">
       <div class="me-row">
-        <img class="avatar" src="./assets/avatar.png" alt="钟国发" />
-        <div>
+        <img class="avatar" src="./assets/avatar.png" alt="钟国发" title="钟国发" />
+        <div class="me-meta">
           <h1 class="me-name">钟国发</h1>
-          <div class="me-sub">深圳 / 广州 · 2003 年生 · 在做 AI 应用和智能体落地</div>
+          <div class="me-sub"><span class="status-dot" aria-hidden="true"></span>深圳 / 广州 · 2003 年生 · 在做 AI 应用和智能体落地</div>
         </div>
       </div>
 
@@ -504,11 +1068,11 @@
       </p>
 
       <div class="intro-links">
-        <span>15622294127</span>
+        <button type="button" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
         <a href="mailto:1875150694@qq.com">1875150694@qq.com</a>
         <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub</a>
         <a href="#work-log">工作记录</a>
-        <button onclick="window.print()">打印 / 存 PDF</button>
+        <button type="button" onclick="window.print()">打印 / 存 PDF</button>
       </div>
     </div>
   </header>
@@ -518,12 +1082,12 @@
   <!-- 第一部分：自己做过、能直接看效果的项目 -->
   <section id="projects">
     <div class="col">
-      <div class="part-title">做过的项目（能直接看图和效果的 5 个）</div>
+      <div class="part-title" data-reveal>做过的项目（能直接看图和效果的 5 个）</div>
     </div>
 
     <!-- 1. Aii Studio (VTO) -->
     <article class="entry" id="vto">
-      <div class="col">
+      <div class="col" data-reveal>
         <div class="entry-head">
           <h2>Aii Studio（VTO）和电商服饰 AI 出图</h2>
           <span class="entry-tag">分支二开 28/29 commits · 10,000+ 商业商品图</span>
@@ -537,30 +1101,42 @@
 
       <div class="wide">
         <div class="vto-strip" id="vto-strip">
-          <div class="vto-card" data-zoom="./assets/vto-new-1.jpg">
-            <img id="vto-img-1" src="./assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" loading="lazy" />
-            <span id="vto-cap-1">沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原</span>
+          <div class="vto-card" data-reveal style="--d:0ms" data-tilt data-zoom="./assets/vto-new-1.jpg" data-group="vto" data-cap="沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原">
+            <div class="vto-media">
+              <img id="vto-img-1" src="./assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" loading="lazy" />
+              <span class="zoom-chip">放大 ↗</span>
+            </div>
+            <span class="vto-cap" id="vto-cap-1">沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-new-2.jpg">
-            <img id="vto-img-2" src="./assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" loading="lazy" />
-            <span id="vto-cap-2">热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合</span>
+          <div class="vto-card" data-reveal style="--d:90ms" data-tilt data-zoom="./assets/vto-new-2.jpg" data-group="vto" data-cap="热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合">
+            <div class="vto-media">
+              <img id="vto-img-2" src="./assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" loading="lazy" />
+              <span class="zoom-chip">放大 ↗</span>
+            </div>
+            <span class="vto-cap" id="vto-cap-2">热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合</span>
           </div>
-          <div class="vto-card" data-zoom="./assets/vto-new-3.jpg">
-            <img id="vto-img-3" src="./assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" loading="lazy" />
-            <span id="vto-cap-3">椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感</span>
+          <div class="vto-card" data-reveal style="--d:180ms" data-tilt data-zoom="./assets/vto-new-3.jpg" data-group="vto" data-cap="椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感">
+            <div class="vto-media">
+              <img id="vto-img-3" src="./assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" loading="lazy" />
+              <span class="zoom-chip">放大 ↗</span>
+            </div>
+            <span class="vto-cap" id="vto-cap-3">椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感</span>
           </div>
         </div>
-        <div class="shot-bar">
+        <div class="shot-bar" data-reveal style="--d:120ms">
           <span id="vto-bar-cap">商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击可放大）</span>
           <div class="tab-switch">
-            <button class="active" data-vto-set="resort">海边女装新作</button>
-            <button data-vto-set="cn">秋冬同款套图</button>
+            <span class="tab-pill" aria-hidden="true"></span>
+            <button type="button" class="active" data-vto-set="resort">海边女装新作</button>
+            <button type="button" data-vto-set="cn">秋冬同款套图</button>
           </div>
         </div>
       </div>
 
-      <div class="col">
-        <pre class="prompt-excerpt"># 实际项目里沉淀的提示词结构（摘自 vto/提示词设计规范.md）
+      <div class="col" data-reveal style="--d:120ms">
+        <div class="prompt-wrap">
+          <button type="button" class="copy-code-btn" id="copy-prompt-btn">复制</button>
+          <pre class="prompt-excerpt" id="vto-prompt"># 实际项目里沉淀的提示词结构（摘自 vto/提示词设计规范.md）
 # TASK
 Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print graphics, lace trim and natural sunlight
 
@@ -569,13 +1145,14 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
 # UNCHANGED
 1. CRITICAL: keep model identity, hair flow, beach/resort daylight direction and realistic cast shadows unchanged</pre>
+        </div>
         <p class="honest-note">说明：前端原型最初来自 AI Studio 导出的 React 模板，我负责后续 28/29 次提交的多模型网关、计费后台、视频适配与实际商业提示词规范。</p>
       </div>
     </article>
 
     <!-- 2. Vision SOP -->
     <article class="entry print-break" id="vision-sop">
-      <div class="col">
+      <div class="col" data-reveal>
         <div class="entry-head">
           <h2>Vision SOP — 长录屏精炼与项目交接工作台</h2>
           <span class="entry-tag">独立开发 · Next.js + FastAPI + Chrome 录制扩展</span>
@@ -587,23 +1164,25 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         </div>
       </div>
 
-      <div class="wide">
+      <div class="wide" data-reveal style="--d:80ms">
         <div class="shot-breakout">
-          <div class="shot-border" data-zoom="./assets/vision-sop-rendered.png">
+          <div class="shot-border" data-zoom="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">
             <img id="vs-img" src="./assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP 核验界面" loading="lazy" />
+            <span class="zoom-chip">放大查看 ↗</span>
           </div>
           <div class="shot-bar">
             <span id="vs-cap">已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×</span>
             <div class="tab-switch">
-              <button class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">渲染与三帧 SOP</button>
-              <button data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留所有语音讲解">精炼审阅</button>
-              <button data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目总览页 — 接入 GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
+              <span class="tab-pill" aria-hidden="true"></span>
+              <button type="button" class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">渲染与三帧 SOP</button>
+              <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留所有语音讲解">精炼审阅</button>
+              <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目总览页 — 接入 GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col">
+      <div class="col" data-reveal style="--d:110ms">
         <div class="prose">
           <p>
             为了不烧在线 API 钱，我拿 10 段公开授权录屏在本地纯 CPU 做了实测选型：<code>Paraformer-zh INT8</code> 转 30 秒音频平均只要 1.02 秒（占 393MB 内存），配合 <code>PP-OCRv6</code> 做界面文字提取，跑通了异步渲染任务和 30 天过期分享页。
@@ -614,10 +1193,10 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
     <!-- 3. 生平 life-scribe -->
     <article class="entry" id="life-scribe">
-      <div class="col">
+      <div class="col" data-reveal>
         <div class="entry-head">
           <h2>生平（life-scribe）— 本地优先的个人私书</h2>
-          <span class="entry-tag">独立开发 · Web / Expo / Tauri macOS · <a href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid #d4d4d0;">GitHub ↗</a></span>
+          <span class="entry-tag">独立开发 · Web / Expo / Tauri macOS · <a href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">GitHub ↗</a></span>
         </div>
         <div class="prose">
           <p>
@@ -628,14 +1207,16 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
       <div class="wide">
         <div class="dual-wrap">
-          <div class="dual-desktop" data-zoom="./assets/life-scribe-desktop.png">
+          <div class="dual-desktop" data-reveal style="--d:40ms" data-zoom="./assets/life-scribe-desktop.png" data-group="ls" data-cap="生平桌面端阅读页（已打包 macOS arm64 .dmg）">
             <img src="./assets/life-scribe-desktop.png" alt="生平桌面端阅读页" loading="lazy" />
+            <span class="zoom-chip">放大查看 ↗</span>
           </div>
-          <div class="dual-phone" data-zoom="./assets/life-scribe-mobile.png">
+          <div class="dual-phone" id="ls-phone" data-reveal style="--d:150ms" data-zoom="./assets/life-scribe-mobile.png" data-group="ls" data-cap="生平三星 Note9 真机实拍">
             <img src="./assets/life-scribe-mobile.png" alt="生平三星 Note9 真机实拍" loading="lazy" />
+            <span class="zoom-chip">放大 ↗</span>
           </div>
         </div>
-        <div class="shot-bar">
+        <div class="shot-bar" data-reveal style="--d:120ms">
           <span>左：桌面端书页（已打包 macOS arm64 .dmg） · 右：三星 Note9 真机实拍</span>
         </div>
       </div>
@@ -643,7 +1224,7 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
     <!-- 4. Lapwing 3D 角色 -->
     <article class="entry print-break" id="lapwing">
-      <div class="col">
+      <div class="col" data-reveal>
         <div class="entry-head">
           <h2>Lapwing — 本地 3D 对话角色与全身动作同步</h2>
           <span class="entry-tag">独立折腾中 · Unity + DPoser-X/SMPL-X + ChromaDB</span>
@@ -657,19 +1238,19 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
       <div class="wide">
         <div class="lapwing-split">
-          <div class="video-box">
+          <div class="video-box" data-reveal style="--d:40ms">
             <video autoplay loop muted playsinline poster="./assets/lapwing-poster.png">
               <source src="./assets/lapwing-motion.mp4" type="video/mp4" />
             </video>
             <img class="video-print-fallback" src="./assets/lapwing-poster.png" alt="Lapwing Unity 实机画面" />
-            <div class="video-cap">Unity 实机原窗录像（静音循环，10 秒片段）</div>
+            <div class="video-cap"><span class="live-dot" aria-hidden="true"></span>Unity 实机原窗录像（静音循环，10 秒片段）</div>
           </div>
 
           <div class="lapwing-notes">
-            <p>
+            <p data-reveal style="--d:100ms">
               <strong>排过的真坑一（碰撞跳手）：</strong>之前神经生成的动作如果碰到角色躯干，Unity 拒绝当帧直接切回待机，左腕一帧凭空跳了 21.2 厘米。后来改成保留上一帧安全姿态，在 0.74 秒内平滑收回去，归还过程中左右腕单帧最大位移压到了 3.0 毫米和 0.8 毫米。
             </p>
-            <p>
+            <p data-reveal style="--d:180ms">
               <strong>排过的真坑二（缺音素静音）：</strong>普通话里像“痛快”的 <code>uai1</code> 超出声学模型词表时，整句合成完原窗却完全静音。按普通话词典把缺失音素展开成已有成分后，重新跑 CPU CTC 对齐恢复了 145 帧口型，实际口型延迟在 20 毫秒左右。
             </p>
           </div>
@@ -679,10 +1260,10 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
 
     <!-- 5. LAN AI Bridge -->
     <article class="entry" id="lan-ai-bridge">
-      <div class="col">
+      <div class="col" data-reveal>
         <div class="entry-head">
           <h2>LAN AI Bridge — 盯着 AI 改代码的零依赖工具</h2>
-          <span class="entry-tag">独立开发 · Python 3.12+ 纯标准库 · <a href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid #d4d4d0;">GitHub ↗</a></span>
+          <span class="entry-tag">独立开发 · Python 3.12+ 纯标准库 · <a href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">GitHub ↗</a></span>
         </div>
         <div class="prose">
           <p>
@@ -691,17 +1272,19 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         </div>
       </div>
 
-      <div class="wide">
+      <div class="wide" data-reveal style="--d:80ms">
         <div class="shot-breakout">
-          <div class="shot-border" data-zoom="./assets/lan-bridge-architecture.png">
+          <div class="shot-border" data-zoom="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">
             <img id="lan-img" src="./assets/lan-bridge-architecture.png" alt="Agent Explain 项目架构与模块协作界面" loading="lazy" />
+            <span class="zoom-chip">放大查看 ↗</span>
           </div>
           <div class="shot-bar">
             <span id="lan-cap">项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）</span>
             <div class="tab-switch">
-              <button class="active" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">模块架构</button>
-              <button data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与源码入口对照">业务流程</button>
-              <button data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟着 Codex/Claude 会话自动展示改动与测试退出码">实时概览</button>
+              <span class="tab-pill" aria-hidden="true"></span>
+              <button type="button" class="active" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">模块架构</button>
+              <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与源码入口对照">业务流程</button>
+              <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟着 Codex/Claude 会话自动展示改动与测试退出码">实时概览</button>
             </div>
           </div>
         </div>
@@ -714,31 +1297,31 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
   <!-- 第二部分：工作里真干过的活（华世智能 · 脱敏） -->
   <section class="print-break" id="work-log">
     <div class="col">
-      <div class="part-title">工作里干过的项目（华世智能 · 已脱敏）</div>
+      <div class="part-title" data-reveal>工作里干过的项目（华世智能 · 已脱敏）</div>
 
       <div class="work-log">
-        <div class="log-item">
+        <div class="log-item" data-reveal style="--d:0ms">
           <h3>多行业 AI 销售助手（SaleAssistant）<span>接手主导 · 10 天 141 commits</span></h3>
           <p>
             同事搭完早期美业版本后由我接手，要把单行业改成律所多租户。接手一测才发现不少“看起来接口全通、实际是假智能”的问题——比如演示模式伪造连通成功、空声纹直接返回随机向量、假规则硬算进语义分。我顺着 8 个模块把 31 个严重故障和 65 处假 AI/空壳缺陷清完，给律所回了 1,755 条法条和 58 条判例，强制所有法条编号只由程序从库表拼装、生成完再做一遍中英文数字归一核对防瞎编；最后压过 200 并发只读（p95 386ms、重启 5.65 秒无丢数），拿安卓真机跑完原声演示给客户验收。
           </p>
         </div>
 
-        <div class="log-item">
+        <div class="log-item" data-reveal style="--d:60ms">
           <h3>企业 RAG 文档预处理与双引擎知识库（Rag2 / PureDoc）<span>主力交付 · 线上维护</span></h3>
           <p>
             面向国企制度手册、复杂表格和扫描件做了 7 阶段异步文档预处理平台，切分时强制不跨大章节编号合并，避免把两章条款切碎或揉在一起；线上同时接了生产环境的 82 个 Dify 库和 17 个 RAGFlow 库，并在公司原有的 Vue 3 用户台里零改动表结构加上了分类和标签。排查线上环境时自己发现了公网 <code>/api/documents</code> 未授权暴露漏洞，连夜补了网关令牌注入、Scope 隔离和一键回滚脚本（Playwright 跑通用户台 19 个、管理端 10 个接口零回归）；后来又给政务无网环境剥离出一套 290MB 的离线纯净版 <code>PureDoc</code>。
           </p>
         </div>
 
-        <div class="log-item">
+        <div class="log-item" data-reveal style="--d:120ms">
           <h3>政务完全离线巡察问答与公文辅助写作<span>主导交付 · ARM64 无外网</span></h3>
           <p>
             客户内网彻底断外网、600–700 份涉密文档不能带出，我在内网做了录入框架和仿真样本生成器，并且放弃手工在 Dify 画布上拖节点——改成写脚本把检索循环从 9 节点演进到 16 节点（可 diff、可回滚），14 套自动判分套件检索引用核验 100%。公文写作那边实测踩出一个坑：Dify 1.11 自带的文档提取器会静默吞掉 Word 里的文本框和页眉，而且单模型校对老爱把本来对的公文词改成近义词；最后改成自动回退原生 DOCX 解析服务，再加一个 <code>temperature=0</code> 的复核模型逐条把关，16/16 核心接口过验并打了 ARM64 离线镜像。
           </p>
         </div>
 
-        <div class="log-item">
+        <div class="log-item" data-reveal style="--d:180ms">
           <h3>昇腾 910B 国产算力压测与可追溯 OCR 服务<span>独立交付</span></h3>
           <p>
             客户现场 8 卡昇腾 910B4 跑 Qwen3.8-27B，旧压测脚本把 SSE 分片数直接当 token 算，而且没防 vLLM Prefix Cache，跑出来的吞吐和首字延迟全失真。重写了兼容 <code>npu-smi</code> / <code>nvidia-smi</code> 的压测工具（每请求加唯一前缀防缓存虚高），实测出短请求 TTFT 491ms、decode 约 64.1 tok/s，并靠 1→4→10 并发梯度压测定位了服务端串行瓶颈；顺手把 PaddleOCR-VL 多页偶发 500 故障改成拆页隔离，交付了带逐页 SHA-256 JSONL 回源和人工质检回填的 OCR Web 服务。
@@ -758,33 +1341,190 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox"><img id="lb-img" src="" alt="" /></div>
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lb-close" id="lb-close">关闭 ESC</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">‹</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-cap" id="lb-cap"></div>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lb-img');
-      document.querySelectorAll('[data-zoom]').forEach((el) => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isPrint = window.matchMedia('print').matches;
+      if (!reducedMotion && !isPrint) {
+        document.documentElement.classList.add('js-ready');
+      }
+
+      /* 1. Toast helper + click-to-copy */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((el) => {
         el.addEventListener('click', () => {
-          lbImg.src = el.getAttribute('data-zoom');
-          lb.classList.add('open');
+          const val = el.getAttribute('data-copy');
+          if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val).then(() => {
+              showToast(el.getAttribute('data-toast') || '已复制到剪贴板');
+            }).catch(() => showToast(val));
+          }
         });
       });
+
+      const copyPromptBtn = document.getElementById('copy-prompt-btn');
+      const vtoPrompt = document.getElementById('vto-prompt');
+      if (copyPromptBtn && vtoPrompt) {
+        copyPromptBtn.addEventListener('click', () => {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(vtoPrompt.textContent).then(() => {
+            copyPromptBtn.textContent = '已复制 ✓';
+            copyPromptBtn.classList.add('copied');
+            showToast('提示词结构已复制');
+            setTimeout(() => {
+              copyPromptBtn.textContent = '复制';
+              copyPromptBtn.classList.remove('copied');
+            }, 1800);
+          });
+        });
+      }
+
+      /* 2. Scroll reveal (IntersectionObserver) */
+      const reveals = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !reducedMotion && !isPrint) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in-view'));
+      }
+
+      /* 3. Reading progress bar + right chapter rail scroll-spy + gentle Note9 parallax */
+      const progressFill = document.getElementById('progress-fill');
+      const sideRail = document.getElementById('side-rail');
+      const railLinks = Array.from(document.querySelectorAll('[data-rail]'));
+      const sections = railLinks
+        .map((a) => ({ id: a.getAttribute('data-rail'), link: a, el: document.getElementById(a.getAttribute('data-rail')) }))
+        .filter((s) => s.el);
+      const lsPhone = document.getElementById('ls-phone');
+
+      let scrollTicking = false;
+      function onScrollFrame() {
+        scrollTicking = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        if (progressFill) progressFill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+
+        if (sideRail) {
+          sideRail.classList.toggle('visible', scrollTop > 260);
+          let current = sections[0];
+          const probe = scrollTop + window.innerHeight * 0.34;
+          for (const s of sections) {
+            if (s.el.offsetTop <= probe) current = s;
+          }
+          sections.forEach((s) => s.link.classList.toggle('active', s === current));
+        }
+
+        if (lsPhone && !reducedMotion && window.innerWidth > 720) {
+          const rect = lsPhone.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (rect.bottom > 0 && rect.top < vh) {
+            const norm = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+            const shift = Math.max(-12, Math.min(12, norm * 22));
+            if (lsPhone.classList.contains('in-view')) {
+              lsPhone.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
+            }
+          }
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(onScrollFrame);
+        }
+      }, { passive: true });
+      onScrollFrame();
+
+      /* 4. Tactile pointer 3D micro-tilt on VTO cards (desktop fine pointer only) */
+      if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('[data-tilt]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const rx = (-py * 4.5).toFixed(2);
+            const ry = (px * 4.5).toFixed(2);
+            card.style.transform = 'translateY(-5px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* 5. Sliding pill tab-switch engine */
+      function positionPill(group) {
+        const pill = group.querySelector('.tab-pill');
+        const active = group.querySelector('button.active');
+        if (!pill || !active) return;
+        pill.style.width = active.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
+      }
+
+      const tabGroups = Array.from(document.querySelectorAll('.tab-switch'));
+      const syncAllPills = () => tabGroups.forEach(positionPill);
+      window.addEventListener('load', syncAllPills);
+      window.addEventListener('resize', syncAllPills);
+      requestAnimationFrame(syncAllPills);
+
+      /* Single-screenshot tab switches (Vision SOP & LAN AI Bridge) with crossfade */
       document.querySelectorAll('[data-sw]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
           const img = document.getElementById(btn.getAttribute('data-sw'));
           const cap = document.getElementById(btn.getAttribute('data-ct'));
           const src = btn.getAttribute('data-src');
           const txt = btn.getAttribute('data-cap');
-          if (img && src) {
-            img.src = src;
-            img.parentElement.setAttribute('data-zoom', src);
-          }
-          if (cap && txt) cap.textContent = txt;
+
           btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
+          positionPill(btn.parentElement);
+
+          if (img && src) {
+            img.classList.add('fading');
+            setTimeout(() => {
+              img.src = src;
+              img.parentElement.setAttribute('data-zoom', src);
+              if (txt) img.parentElement.setAttribute('data-cap', txt);
+              const done = () => img.classList.remove('fading');
+              if (img.complete) requestAnimationFrame(done);
+              else img.onload = done;
+            }, 150);
+          }
+          if (cap && txt) cap.textContent = txt;
         });
       });
+
+      /* VTO 3-card set switcher with staggered cascade animation */
       const VTO_SETS = {
         resort: {
           bar: '商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击可放大）',
@@ -803,27 +1543,92 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
           ]
         }
       };
+
       document.querySelectorAll('[data-vto-set]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
           const set = VTO_SETS[btn.getAttribute('data-vto-set')];
           if (!set) return;
+          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          positionPill(btn.parentElement);
+
           set.items.forEach((it, idx) => {
             const img = document.getElementById('vto-img-' + (idx + 1));
             const cap = document.getElementById('vto-cap-' + (idx + 1));
-            if (img) {
-              img.src = it.src;
-              img.parentElement.setAttribute('data-zoom', it.src);
-            }
-            if (cap) cap.textContent = it.cap;
+            const card = img && img.closest('.vto-card');
+            if (!img || !card) return;
+            setTimeout(() => {
+              card.classList.add('swapping');
+              setTimeout(() => {
+                img.src = it.src;
+                card.setAttribute('data-zoom', it.src);
+                card.setAttribute('data-cap', it.cap);
+                if (cap) cap.textContent = it.cap;
+                const finish = () => card.classList.remove('swapping');
+                if (img.complete) requestAnimationFrame(finish);
+                else img.onload = finish;
+              }, 140);
+            }, idx * 55);
           });
+
           const barCap = document.getElementById('vto-bar-cap');
           if (barCap) barCap.textContent = set.bar;
-          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
         });
       });
-      lb.addEventListener('click', () => lb.classList.remove('open'));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+      /* 6. Cinematic Lightbox with group navigation (←/→ & ESC) */
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      let lbList = [];
+      let lbIdx = 0;
+
+      function renderLb() {
+        const cur = lbList[lbIdx];
+        if (!cur) return;
+        lbImg.src = cur.src;
+        lbCap.textContent = cur.cap || '';
+        const multi = lbList.length > 1;
+        lbPrev.classList.toggle('show', multi);
+        lbNext.classList.toggle('show', multi);
+      }
+
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const grp = el.getAttribute('data-group');
+          if (grp) {
+            const peers = Array.from(document.querySelectorAll('[data-group="' + grp + '"]'));
+            lbList = peers.map((p) => ({ src: p.getAttribute('data-zoom'), cap: p.getAttribute('data-cap') || '' }));
+            lbIdx = Math.max(0, peers.indexOf(el));
+          } else {
+            lbList = [{ src: el.getAttribute('data-zoom'), cap: el.getAttribute('data-cap') || '' }];
+            lbIdx = 0;
+          }
+          renderLb();
+          lb.classList.add('open');
+        });
+      });
+
+      function closeLb() { lb.classList.remove('open'); }
+      function stepLb(delta) {
+        if (lbList.length <= 1) return;
+        lbIdx = (lbIdx + delta + lbList.length) % lbList.length;
+        renderLb();
+      }
+
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbClose) closeLb(); });
+      lbPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLb(-1); });
+      lbNext.addEventListener('click', (e) => { e.stopPropagation(); stepLb(1); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') stepLb(-1);
+        else if (e.key === 'ArrowRight') stepLb(1);
+      });
     })();
   </script>
 </body>
