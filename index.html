@@ -999,7 +999,7 @@
       .intro-text { font-size: 10px; line-height: 1.62; margin-bottom: 10px; }
       .intro-links { font-size: 9.5px; }
       .intro-links a::before, .intro-links button::before, .intro-links a::after, .intro-links button::after { display: none !important; }
-      .intro-links button, .tab-switch, .lightbox { display: none !important; }
+      .no-print, .tab-switch, .lightbox { display: none !important; }
       .part-title { padding-top: 16px; margin-bottom: 12px; font-size: 10px; }
       .entry { margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid; }
       .entry-head { margin-bottom: 5px; }
@@ -1072,7 +1072,7 @@
         <a href="mailto:1875150694@qq.com">1875150694@qq.com</a>
         <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub</a>
         <a href="#work-log">工作记录</a>
-        <button type="button" onclick="window.print()">打印 / 存 PDF</button>
+        <button type="button" class="no-print" onclick="window.print()">打印 / 存 PDF</button>
       </div>
     </div>
   </header>
@@ -1410,7 +1410,7 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
         reveals.forEach((el) => io.observe(el));
       } else {
         reveals.forEach((el) => el.classList.add('in-view'));
