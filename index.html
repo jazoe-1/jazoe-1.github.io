@@ -3,193 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>钟国发 — AI 应用落地与多模态作品集</title>
-  <meta name="description" content="钟国发的个人项目与工作记录：Aii Studio 虚拟试穿、Vision SOP、生平 life-scribe、Lapwing 3D 角色与 LAN AI Bridge。" />
+  <title>钟国发 — AI 应用落地与智能体实施作品集</title>
+  <meta name="description" content="钟国发作品集：Aii Studio 商业虚拟试穿、Vision SOP 长录屏精炼、生平本地私书、Lapwing 3D 角色、LAN AI Bridge 与企业一线交付。" />
   <style>
     :root {
-      --paper: #f6f4ee;
-      --paper-2: #edeae0;
-      --surface: #ffffff;
-      --ink: #141413;
-      --body: #3e3d39;
-      --muted: #76746d;
-      --line: rgba(20, 20, 19, 0.09);
-      --line-strong: rgba(20, 20, 19, 0.18);
-      --accent: #d44a27;
-      --accent-soft: rgba(212, 74, 39, 0.1);
-      --dark: #111110;
-      --dark-card: #1a1a18;
-      --dark-line: rgba(255, 255, 255, 0.1);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --bg: #ffffff;
+      --bg-alt: #f5f5f7;
+      --ink: #1d1d1f;
+      --body: #424245;
+      --muted: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --dark: #000000;
+      --dark-surface: #111113;
+      --dark-line: rgba(255, 255, 255, 0.12);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-      --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(ellipse 80% 460px at 82% -80px, rgba(212, 74, 39, 0.075), transparent 65%),
-        radial-gradient(ellipse 60% 380px at 12% 10%, rgba(20, 20, 19, 0.035), transparent 65%);
+      background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.78;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    /* Subtle paper grain overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.024;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .wrap {
-      max-width: 1140px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 28px;
     }
 
-    /* Top hairline reading progress */
-    .read-progress {
+    .container-wide {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ==================== APPLE FROSTED GLOBAL BAR ==================== */
+    .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
-      z-index: 85;
-      pointer-events: none;
+      height: 52px;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: background 0.38s var(--ease), border-color 0.38s var(--ease), color 0.38s var(--ease);
     }
 
-    .read-progress-fill {
+    .topbar.dark-mode {
+      background: rgba(12, 12, 14, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
       height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--ink) 0%, var(--accent) 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    /* Floating glass pill dock (appears smoothly after scrolling past hero) */
-    .float-nav {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-18px);
-      z-index: 75;
+    .tb-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 0.3s var(--ease);
+    }
+
+    .topbar.dark-mode .tb-brand { color: #f5f5f7; }
+
+    .tb-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .tb-nav {
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 6px;
-      border-radius: 999px;
-      background: rgba(246, 244, 238, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(20, 20, 19, 0.1);
-      box-shadow: 0 12px 34px -10px rgba(20, 20, 19, 0.16);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.36s var(--ease), transform 0.42s var(--ease);
     }
 
-    .float-nav.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .float-nav .fn-brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 3px 10px 3px 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      border-right: 1px solid var(--line);
-      margin-right: 2px;
-    }
-
-    .float-nav .fn-brand img {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .float-nav a[data-nav] {
+    .tb-nav a {
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 12.5px;
       color: var(--muted);
       text-decoration: none;
+      transition: color 0.24s var(--ease), background 0.24s var(--ease);
       white-space: nowrap;
-      transition: color 0.22s var(--ease), background 0.22s var(--ease);
     }
 
-    .float-nav a[data-nav]:hover { color: var(--ink); }
+    .tb-nav a:hover { color: var(--ink); }
+    .tb-nav a.active {
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.06);
+      font-weight: 500;
+    }
 
-    .float-nav a[data-nav].active {
+    .topbar.dark-mode .tb-nav a { color: rgba(245, 245, 247, 0.62); }
+    .topbar.dark-mode .tb-nav a:hover { color: #ffffff; }
+    .topbar.dark-mode .tb-nav a.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tb-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.22s;
+    }
+
+    .tb-link:hover { color: var(--ink); }
+    .topbar.dark-mode .tb-link { color: rgba(245, 245, 247, 0.65); }
+    .topbar.dark-mode .tb-link:hover { color: #fff; }
+
+    .tb-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: none;
       background: var(--ink);
-      color: #fff;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.24s var(--spring), background 0.24s var(--ease), color 0.24s var(--ease);
     }
+
+    .tb-pill:hover { transform: scale(1.03); background: #000000; }
+    .topbar.dark-mode .tb-pill { background: #f5f5f7; color: #000000; }
+
+    .progress-bar {
+      position: fixed;
+      top: 51px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      z-index: 81;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: background 0.35s var(--ease);
+      will-change: transform;
+    }
+
+    .topbar.dark-mode + .progress-bar .progress-fill { background: #ffffff; }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 26px;
-      z-index: 120;
-      padding: 9px 18px;
+      bottom: 28px;
+      z-index: 130;
+      padding: 10px 20px;
       border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
+      background: rgba(29, 29, 31, 0.94);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
       font-size: 13px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
       transform: translateX(-50%) translateY(16px) scale(0.95);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s var(--ease), transform 0.34s var(--spring);
+      transition: opacity 0.26s var(--ease), transform 0.34s var(--spring);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
-    /* Staggered animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+    /* ==================== MOTION SYSTEM ==================== */
+    @keyframes keynoteIn {
+      from { opacity: 0; transform: translateY(22px); }
       to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes slowKenBurns {
-      0%   { transform: scale(1) translate3d(0, 0, 0); }
-      50%  { transform: scale(1.045) translate3d(0, -6px, 0); }
-      100% { transform: scale(1) translate3d(0, 0, 0); }
-    }
-
-    @keyframes softPulse {
-      0%   { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0.5); }
-      70%  { box-shadow: 0 0 0 7px rgba(47, 158, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0); }
     }
 
     .js-ready [data-reveal] {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+      transform: translateY(34px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
       transition-delay: var(--d, 0ms);
     }
 
@@ -198,551 +230,346 @@
       transform: translateY(0);
     }
 
-    /* ======================================================
-       HERO — BOLD EDITORIAL SPLIT WITH LIVE VISUAL STAGE
-       ====================================================== */
+    .js-ready [data-scale-reveal] {
+      opacity: 0;
+      transform: translateY(42px) scale(0.955);
+      transition: opacity 0.95s var(--ease), transform 0.95s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-ready [data-scale-reveal].in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==================== SECTION 0: APPLE KEYNOTE HERO ==================== */
     .hero {
-      padding: 36px 0 64px;
+      padding: 122px 0 72px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 60%, #f5f5f7 100%);
+      text-align: center;
       border-bottom: 1px solid var(--line);
     }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 34px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      animation: fadeUp 0.55s var(--ease) both;
-    }
-
-    .brand-id {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.16);
-      transition: transform 0.36s var(--spring);
-      cursor: pointer;
-    }
-
-    .avatar:hover { transform: rotate(-5deg) scale(1.08); }
-
-    .brand-name {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 2px;
-    }
-
-    .live-dot {
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background: #2f9e44;
-      display: inline-block;
-      animation: softPulse 2.6s ease-out infinite;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 13px;
-    }
-
-    .top-actions a,
-    .top-actions button {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--body);
-      text-decoration: none;
-      cursor: pointer;
-      transition: color 0.2s var(--ease);
-    }
-
-    .top-actions a:hover,
-    .top-actions button:hover { color: var(--accent); }
-
-    .top-actions .btn-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 12.5px;
-      transition: transform 0.26s var(--spring), background 0.22s var(--ease);
-    }
-
-    .top-actions .btn-pill:hover {
-      background: var(--accent);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 48px;
-      align-items: center;
-      padding-top: 34px;
-    }
-
-    .hero-left {
-      animation: fadeUp 0.68s var(--ease) 80ms both;
-    }
-
-    .hero-kicker {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 11px;
+      gap: 10px;
+      padding: 5px 14px 5px 6px;
       border-radius: 999px;
-      margin-bottom: 20px;
-      font-weight: 500;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 28px;
+      animation: keynoteIn 0.7s var(--ease) both;
+    }
+
+    .hero-badge img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .hero-title {
-      font-size: clamp(34px, 4.3vw, 54px);
+      font-size: clamp(40px, 5.6vw, 68px);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      line-height: 1.09;
+      letter-spacing: -0.04em;
       color: var(--ink);
-      margin-bottom: 22px;
+      max-width: 880px;
+      margin: 0 auto 20px;
+      animation: keynoteIn 0.8s var(--ease) 80ms both;
     }
 
-    .hero-title .hl {
-      position: relative;
-      display: inline-block;
-      font-family: var(--serif);
-      font-weight: 700;
-      color: var(--accent);
+    .hero-title .sub-tone {
+      background: linear-gradient(180deg, #1d1d1f 0%, #6e6e73 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .hero-title .hl::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 3px;
-      height: 7px;
-      background: rgba(212, 74, 39, 0.16);
-      z-index: -1;
-      border-radius: 3px;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--body);
-      line-height: 1.85;
-      margin-bottom: 26px;
-      max-width: 520px;
+    .hero-sub {
+      font-size: clamp(16px, 1.55vw, 19px);
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+      line-height: 1.65;
+      animation: keynoteIn 0.82s var(--ease) 150ms both;
     }
 
     .hero-cta {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 30px;
+      gap: 12px;
+      margin-bottom: 44px;
+      animation: keynoteIn 0.84s var(--ease) 220ms both;
     }
 
-    .cta-primary {
+    .btn-black {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 10px 20px;
+      padding: 12px 24px;
       border-radius: 999px;
       background: var(--ink);
-      color: #fff;
-      font-size: 13.5px;
+      color: #ffffff;
+      font-size: 14.5px;
       font-weight: 500;
       text-decoration: none;
       border: none;
-      cursor: pointer;
       font-family: inherit;
-      transition: transform 0.28s var(--spring), background 0.24s var(--ease), box-shadow 0.28s var(--ease);
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), background 0.22s var(--ease), box-shadow 0.28s var(--ease);
     }
 
-    .cta-primary:hover {
-      background: var(--accent);
+    .btn-black:hover {
+      background: #000000;
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(212, 74, 39, 0.5);
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.34);
     }
 
-    .cta-ghost {
+    .btn-light {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
+      gap: 7px;
+      padding: 11px 22px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: #ffffff;
       border: 1px solid var(--line-strong);
       color: var(--ink);
-      font-size: 13px;
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.22s var(--ease), transform 0.26s var(--spring), border-color 0.22s;
-    }
-
-    .cta-ghost:hover {
-      background: #fff;
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    /* Clean factual strip — not fake KPIs, real verifiable numbers */
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .fact-num {
-      font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .fact-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* Hero Right: Interactive Live Visual Stage */
-    .hero-stage {
-      position: relative;
-      min-width: 0;
-      animation: fadeUp 0.78s var(--ease) 150ms both;
-    }
-
-    .stage-deck {
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-      gap: 14px;
-      height: 468px;
-      align-items: stretch;
-    }
-
-    .stage-main {
-      position: relative;
-      min-width: 0;
-      height: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #eae6dc;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 24px 50px -22px rgba(20, 20, 19, 0.26);
-      cursor: pointer;
-    }
-
-    .stage-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: opacity 0.36s var(--ease), transform 0.6s var(--ease);
-      animation: slowKenBurns 18s ease-in-out infinite;
-    }
-
-    .stage-main img.fit-ui {
-      object-fit: cover;
-      object-position: left top;
-      animation: none;
-    }
-
-    .stage-main img.switching { opacity: 0.15; transform: scale(0.97); }
-
-    .stage-overlay {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      padding: 10px 13px;
-      border-radius: 11px;
-      background: rgba(18, 18, 16, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stage-ov-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
-    .stage-ov-sub { font-size: 11px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; }
-    .stage-ov-go {
-      font-size: 11.5px;
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .stage-ov-go:hover { background: var(--accent); }
-
-    .stage-side {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      gap: 12px;
-      min-width: 0;
-      height: 100%;
-    }
-
-    .stage-video-card {
-      position: relative;
-      min-width: 0;
-      min-height: 0;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #0d0d0c;
-      border: 1px solid rgba(20, 20, 19, 0.2);
-      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      transition: transform 0.35s var(--ease);
-    }
-
-    .stage-video-card:hover { transform: translateY(-3px); }
-
-    .stage-video-card video {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-      flex: 1;
-    }
-
-    .stage-video-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(17, 17, 16, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f4f4f0;
-      font-size: 10.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .stage-video-cap {
-      padding: 8px 10px;
-      background: #141413;
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 11.5px;
-      line-height: 1.35;
-    }
-
-    /* Mini switcher pills below side video */
-    .stage-switcher {
-      display: grid;
-      gap: 5px;
-      padding: 10px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--line);
-    }
-
-    .stage-sw-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 9px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      color: var(--body);
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease);
-    }
-
-    .stage-sw-btn span.idx {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .stage-sw-btn:hover { background: rgba(20, 20, 19, 0.05); color: var(--ink); }
-
-    .stage-sw-btn.active {
-      background: var(--ink);
-      color: #fff;
+      font-size: 14.5px;
       font-weight: 500;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), border-color 0.22s, background 0.22s;
     }
 
-    .stage-sw-btn.active span.idx { color: rgba(255, 255, 255, 0.65); }
-
-    /* ======================================================
-       CHAPTER ARCHITECTURE — DISTINCT VISUAL WORLDS
-       ====================================================== */
-    .chapters {
-      padding: 64px 0 24px;
+    .btn-light:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
     }
 
-    .chapter {
-      margin-bottom: 96px;
-      scroll-margin-top: 76px;
-    }
-
-    .chapter:last-child { margin-bottom: 40px; }
-
-    .ch-head {
+    /* HR 5-second proof strip */
+    .hr-metrics {
       display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 20px;
-      align-items: start;
-      margin-bottom: 26px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      max-width: 920px;
+      margin: 0 auto 52px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      animation: keynoteIn 0.86s var(--ease) 280ms both;
     }
 
-    .ch-num {
-      font-family: var(--serif);
-      font-size: 46px;
-      line-height: 0.95;
-      font-weight: 400;
-      color: rgba(20, 20, 19, 0.22);
-      letter-spacing: -0.04em;
-      user-select: none;
+    .hr-metric {
+      background: #ffffff;
+      padding: 18px 14px;
     }
 
-    .ch-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-bottom: 10px;
-    }
-
-    .ch-head h2 {
-      font-size: clamp(22px, 2.5vw, 28px);
+    .hr-metric .m-val {
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
+      letter-spacing: -0.03em;
       color: var(--ink);
+      line-height: 1.15;
     }
 
-    .ch-tag {
-      font-family: var(--mono);
+    .hr-metric .m-lbl {
       font-size: 12px;
       color: var(--muted);
+      margin-top: 4px;
     }
 
-    .ch-tag a {
+    /* Hero Preview Triptych — visual magnetism right on first viewport */
+    .hero-triptych {
+      display: grid;
+      grid-template-columns: 1.08fr 1.48fr 0.84fr;
+      gap: 16px;
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 360px;
+      animation: keynoteIn 0.95s var(--ease) 340ms both;
+    }
+
+    .ht-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.16);
+      text-decoration: none;
+      display: block;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+
+    .ht-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 34px 66px -24px rgba(0, 0, 0, 0.24);
+    }
+
+    .ht-card.dark { background: #000000; border-color: rgba(255, 255, 255, 0.08); }
+
+    .ht-card img,
+    .ht-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .ht-card.photo img { object-position: top center; }
+    .ht-card.ui img { object-position: left top; }
+    .ht-card:hover img,
+    .ht-card:hover video { transform: scale(1.035); }
+
+    .ht-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .ht-card.dark .ht-label {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==================== FULL-SCREEN APPLE PRODUCT SECTIONS ==================== */
+    .stage {
+      padding: 120px 0;
+      scroll-margin-top: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage.light { background: var(--bg); }
+    .stage.alt   { background: var(--bg-alt); }
+    .stage.dark  {
+      background: var(--dark);
+      color: #f5f5f7;
+      border-bottom-color: var(--dark-line);
+    }
+
+    .stage-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .stage.dark .eyebrow { color: rgba(245, 245, 247, 0.56); }
+
+    .stage-title {
+      font-size: clamp(32px, 4.1vw, 50px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .stage.dark .stage-title { color: #ffffff; }
+
+    .stage-lead {
+      font-size: clamp(16px, 1.45vw, 18.5px);
+      color: var(--muted);
+      line-height: 1.68;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .stage.dark .stage-lead { color: rgba(245, 245, 247, 0.72); }
+
+    /* Crisp monochrome spec row */
+    .spec-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .spec-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--body);
+      background: rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .spec-chip strong { color: var(--ink); font-weight: 600; }
+    .stage.alt .spec-chip { background: #ffffff; border-color: var(--line); }
+    .stage.dark .spec-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(245, 245, 247, 0.8);
+    }
+    .stage.dark .spec-chip strong { color: #ffffff; }
+
+    .spec-link {
       color: var(--ink);
       text-decoration: none;
+      font-weight: 500;
       border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 1px;
-      transition: color 0.2s, border-color 0.2s;
+      transition: opacity 0.2s;
     }
+    .spec-link:hover { opacity: 0.65; }
 
-    .ch-tag a:hover { color: var(--accent); border-color: var(--accent); }
-
-    .ch-prose {
-      font-size: 15px;
-      color: var(--body);
-      max-width: 780px;
-      line-height: 1.84;
-    }
-
-    .proof-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .proof-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--body);
-    }
-
-    .proof-pill strong {
-      font-family: var(--mono);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* === CHAPTER 01: VTO MAGAZINE GALLERY + DARK TERMINAL PROMPT === */
-    .vto-gallery {
+    /* ==================== 01. VTO FULL-BLEED LOOKBOOK ==================== */
+    .vto-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      perspective: 1100px;
-      margin-bottom: 14px;
+      gap: 20px;
+      perspective: 1200px;
     }
 
     .vto-card {
       position: relative;
-      border-radius: 14px;
+      border-radius: 22px;
       overflow: hidden;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--line);
-      box-shadow: 0 12px 30px -18px rgba(20, 20, 19, 0.18);
+      box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.18);
       cursor: zoom-in;
-      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease), opacity 0.34s var(--ease), border-color 0.3s;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.34s var(--ease);
       will-change: transform;
     }
 
-    .vto-card:nth-child(2) { transform: translateY(-10px); }
     .vto-card:hover {
-      border-color: var(--line-strong);
-      box-shadow: 0 26px 50px -20px rgba(20, 20, 19, 0.28);
+      box-shadow: 0 34px 66px -24px rgba(0, 0, 0, 0.26);
     }
 
-    .vto-card.swapping { opacity: 0.22; transform: translateY(8px) scale(0.98) !important; }
+    .vto-card.swapping { opacity: 0.2; transform: translateY(10px) scale(0.975) !important; }
 
     .vto-media {
       position: relative;
       overflow: hidden;
-      background: #ece8df;
+      background: #ececef;
     }
 
     .vto-card img {
@@ -751,308 +578,302 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.65s var(--ease);
+      transition: transform 0.7s var(--ease);
     }
 
-    .vto-card:hover img { transform: scale(1.045); }
+    .vto-card:hover img { transform: scale(1.04); }
 
     .vto-cap {
       display: block;
-      padding: 10px 13px;
-      font-size: 12.5px;
+      padding: 13px 16px;
+      font-size: 13px;
       color: var(--body);
-      background: #fff;
+      background: #ffffff;
       border-top: 1px solid var(--line);
     }
 
-    .zoom-chip {
+    .zoom-hint {
       position: absolute;
-      top: 11px;
-      right: 11px;
-      padding: 4px 10px;
+      top: 14px;
+      right: 14px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(18, 18, 16, 0.76);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      font-size: 11px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
       opacity: 0;
       transform: translateY(-4px) scale(0.95);
-      transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
+      transition: opacity 0.26s var(--ease), transform 0.3s var(--ease);
       pointer-events: none;
     }
 
-    .vto-card:hover .zoom-chip,
-    .browser-body:hover .zoom-chip,
-    .ls-phone:hover .zoom-chip {
+    .vto-card:hover .zoom-hint,
+    .device-screen:hover .zoom-hint,
+    .phone-frame:hover .zoom-hint {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    /* Dark syntax-tinted Prompt card */
-    .prompt-card {
-      margin-top: 18px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #171715;
-      border: 1px solid rgba(20, 20, 19, 0.16);
-      box-shadow: 0 18px 38px -22px rgba(0, 0, 0, 0.38);
-    }
-
-    .prompt-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 14px;
-      background: #20201d;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.62);
-    }
-
-    .copy-btn {
-      padding: 3px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(255, 255, 255, 0.85);
-      font-family: var(--sans);
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.15); }
-    .copy-btn.copied { background: rgba(47, 158, 68, 0.25); border-color: rgba(64, 192, 87, 0.5); color: #8ce99a; }
-
-    .prompt-code {
-      padding: 15px 18px;
-      font-family: var(--mono);
-      font-size: 12.2px;
-      line-height: 1.72;
-      color: #e6e4dc;
-      overflow-x: auto;
-      white-space: pre-wrap;
-    }
-
-    .prompt-code .tk { color: #f28f6b; font-weight: 600; }
-    .prompt-code .cm { color: #8c897f; }
-    .prompt-code .kw { color: #9ecbff; }
-
-    .honest-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* === BROWSER MOCKUP FRAME (Vision SOP, 生平, LAN AI Bridge) === */
-    .browser-frame {
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 22px 48px -24px rgba(20, 20, 19, 0.22);
-      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease);
-    }
-
-    .browser-frame:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 30px 58px -24px rgba(20, 20, 19, 0.28);
-    }
-
-    .browser-chrome {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 14px;
-      background: #f2f1ec;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mac-dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .mac-dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .mac-dots i:nth-child(1) { background: #e86a5e; }
-    .mac-dots i:nth-child(2) { background: #f2be4f; }
-    .mac-dots i:nth-child(3) { background: #62c454; }
-
-    .url-bar {
-      flex: 1;
-      max-width: 420px;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(20, 20, 19, 0.07);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .browser-body {
-      position: relative;
-      cursor: zoom-in;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .browser-body img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.6s var(--ease), opacity 0.26s var(--ease);
-    }
-
-    .browser-body:hover img { transform: scale(1.012); }
-    .browser-body img.fading { opacity: 0.2; transform: scale(0.99); }
-
-    /* Control bar + sliding segmented pill */
-    .shot-bar {
+    /* Controls bar + Apple sliding pill */
+    .stage-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 13px;
-      font-size: 13px;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stage-caption {
+      font-size: 13.5px;
       color: var(--muted);
     }
 
-    .tab-switch {
+    .seg-control {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 10px;
-      background: rgba(20, 20, 19, 0.065);
-      border: 1px solid rgba(20, 20, 19, 0.06);
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
     }
 
-    .tab-pill {
+    .stage.alt .seg-control { background: rgba(0, 0, 0, 0.07); }
+
+    .seg-pill {
       position: absolute;
-      top: 3px;
-      left: 3px;
-      height: calc(100% - 6px);
-      border-radius: 7px;
-      background: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
-      transition: transform 0.34s var(--ease), width 0.34s var(--ease);
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.36s var(--ease), width 0.36s var(--ease);
       pointer-events: none;
       z-index: 0;
     }
 
-    .tab-switch button {
+    .seg-control button {
       position: relative;
       z-index: 1;
-      background: none;
       border: none;
+      background: none;
       font-family: inherit;
-      font-size: 12.2px;
+      font-size: 12.5px;
       color: var(--muted);
+      padding: 6px 15px;
+      border-radius: 999px;
       cursor: pointer;
-      padding: 5px 12px;
-      border-radius: 7px;
-      transition: color 0.24s var(--ease);
       white-space: nowrap;
+      transition: color 0.24s var(--ease);
     }
 
-    .tab-switch button.active,
-    .tab-switch button:hover { color: var(--ink); }
-    .tab-switch button.active { font-weight: 600; }
+    .seg-control button.active,
+    .seg-control button:hover { color: var(--ink); }
+    .seg-control button.active { font-weight: 600; }
 
-    /* === CHAPTER 03: LIFE-SCRIBE BOOKISH WARM STAGE === */
-    .ls-stage {
-      padding: 28px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #ede9de 0%, #e4dfd1 100%);
+    /* Compact tech details strip below showcase */
+    .tech-drawer {
+      margin-top: 24px;
+      border-radius: 18px;
+      background: #ffffff;
       border: 1px solid var(--line);
-      position: relative;
+      overflow: hidden;
     }
 
-    .ls-grid {
-      display: grid;
-      grid-template-columns: 3.15fr 1fr;
-      gap: 20px;
-      align-items: end;
+    .stage.light .tech-drawer { background: var(--bg-alt); }
+
+    .tech-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      font-size: 13px;
+      color: var(--body);
+      border-bottom: 1px solid var(--line);
     }
 
-    .ls-phone {
-      position: relative;
+    .tech-drawer-head span.mono { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .copy-mini {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .copy-mini:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .mono-code {
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .mono-code .dim { color: var(--muted); }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==================== 02 & 05. APPLE SOFTWARE DISPLAY FRAME ==================== */
+    .device-frame {
       border-radius: 22px;
-      padding: 6px;
-      background: #1b1b19;
-      box-shadow: 0 26px 50px -16px rgba(20, 20, 19, 0.42);
-      cursor: zoom-in;
-      transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease);
-      will-change: transform;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      box-shadow:
+        0 34px 70px -30px rgba(0, 0, 0, 0.2),
+        0 6px 20px -8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
     }
 
-    .ls-phone img {
+    .device-frame:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 42px 84px -28px rgba(0, 0, 0, 0.25),
+        0 8px 24px -8px rgba(0, 0, 0, 0.08);
+    }
+
+    .device-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mono-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mono-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.14);
+      display: block;
+    }
+
+    .device-url {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .device-screen {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+
+    .device-screen img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 16px;
+      transition: transform 0.65s var(--ease), opacity 0.26s var(--ease);
     }
 
-    .ls-phone:hover {
-      transform: translateY(-8px) rotate(1.5deg) !important;
-      box-shadow: 0 34px 60px -16px rgba(20, 20, 19, 0.52);
-    }
+    .device-screen:hover img { transform: scale(1.012); }
+    .device-screen img.fading { opacity: 0.18; transform: scale(0.99); }
 
-    /* === CHAPTER 04: LAPWING OBSIDIAN CINEMA STAGE === */
-    .cinema-stage {
-      position: relative;
-      border-radius: 26px;
-      padding: 44px 40px;
-      background:
-        radial-gradient(circle 420px at 22% 52%, rgba(212, 74, 39, 0.16), transparent 65%),
-        radial-gradient(circle 360px at 85% 20%, rgba(255, 255, 255, 0.05), transparent 65%),
-        var(--dark);
-      color: #f4f2ec;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 32px 70px -26px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .cinema-stage .ch-num { color: rgba(255, 255, 255, 0.18); }
-    .cinema-stage .ch-head h2 { color: #ffffff; }
-    .cinema-stage .ch-tag { color: rgba(255, 255, 255, 0.55); }
-    .cinema-stage .ch-prose { color: rgba(244, 242, 236, 0.78); }
-    .cinema-stage code {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffcdb8;
-    }
-
-    .cinema-grid {
+    /* 3-point concise HR digest row below software screen */
+    .digest-row {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 34px;
-      align-items: center;
-      margin-top: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
     }
 
-    .cinema-video-wrap {
+    .digest-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+    }
+
+    .stage.alt .digest-card { background: #ffffff; }
+
+    .digest-card h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .digest-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* ==================== 03. LIFE-SCRIBE MULTI-DEVICE CONTINUITY STAGE ==================== */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 3.1fr 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .phone-frame {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 0 60px -12px rgba(212, 74, 39, 0.28);
+      padding: 7px;
+      border-radius: 26px;
+      background: #1d1d1f;
+      box-shadow: 0 32px 64px -18px rgba(0, 0, 0, 0.36);
+      cursor: zoom-in;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+      will-change: transform;
     }
 
-    .cinema-video-wrap video {
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 19px;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-8px) !important;
+      box-shadow: 0 42px 74px -16px rgba(0, 0, 0, 0.46);
+    }
+
+    /* ==================== 04. LAPWING PURE BLACK APPLE PRO STAGE ==================== */
+    .pro-stage-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 44px;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .pro-video-box {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 90px -24px rgba(255, 255, 255, 0.18);
+    }
+
+    .pro-video-box video {
       width: 100%;
       height: auto;
       display: block;
@@ -1064,262 +885,243 @@
       height: auto;
     }
 
-    .cinema-cap {
-      padding: 9px 12px;
+    .pro-video-foot {
+      padding: 11px 15px;
       font-family: var(--mono);
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.65);
+      font-size: 11.5px;
+      color: rgba(245, 245, 247, 0.62);
       background: rgba(255, 255, 255, 0.04);
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
 
-    .telemetry-row {
+    .pro-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .tele-box {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--dark-line);
+    .pro-stat {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .tele-val {
+    .pro-stat .v {
       font-family: var(--mono);
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
+      letter-spacing: -0.02em;
     }
 
-    .tele-val span { color: #f28f6b; }
-
-    .tele-lbl {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.56);
-      margin-top: 2px;
+    .pro-stat .k {
+      font-size: 12px;
+      color: rgba(245, 245, 247, 0.56);
+      margin-top: 4px;
     }
 
-    .cinema-notes {
+    .pro-cases {
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .cinema-note {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.038);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 14px;
-      color: rgba(244, 242, 236, 0.8);
-      line-height: 1.78;
-      transition: background 0.26s var(--ease), border-color 0.26s var(--ease), transform 0.28s var(--ease);
+    .pro-case {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: background 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.28s var(--ease);
     }
 
-    .cinema-note:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(242, 143, 107, 0.4);
+    .pro-case:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.22);
       transform: translateX(4px);
     }
 
-    .cinema-note strong { color: #ffffff; }
-
-    /* === CHAPTER 05: LAN AI BRIDGE BLUEPRINT CANVAS === */
-    .blueprint-stage {
-      padding: 26px;
-      border-radius: 22px;
-      background-color: #f1efe8;
-      background-image: radial-gradient(rgba(20, 20, 19, 0.14) 1px, transparent 1px);
-      background-size: 18px 18px;
-      border: 1px solid var(--line);
+    .pro-case h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 5px;
     }
 
-    .cli-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #171715;
-      color: #e6e4dc;
-      font-family: var(--mono);
-      font-size: 12px;
+    .pro-case p {
+      font-size: 13.8px;
+      color: rgba(245, 245, 247, 0.72);
+      line-height: 1.72;
     }
 
-    .cli-strip span.ps { color: #f28f6b; margin-right: 6px; }
-
-    /* ======================================================
-       WORK LOG — 2×2 EDITORIAL CASE LEDGER (HUASHI)
-       ====================================================== */
-    .work-sec {
-      padding: 64px 0 80px;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 72px;
-    }
-
-    .work-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .work-head h2 {
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    .work-head p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .work-grid {
+    /* ==================== 06. HUASHI HR-FIRST 2×2 BENTO ==================== */
+    .bento-2x2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
-    .work-card {
+    .hr-card {
       position: relative;
-      padding: 26px 26px 24px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.88);
+      padding: 30px;
+      border-radius: 24px;
+      background: #ffffff;
       border: 1px solid var(--line);
-      box-shadow: 0 10px 26px -20px rgba(20, 20, 19, 0.18);
+      box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.14);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       overflow: hidden;
-      transition: transform 0.36s var(--ease), box-shadow 0.36s var(--ease), border-color 0.3s var(--ease);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
     }
 
-    .work-card::before {
+    .hr-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(212, 74, 39, 0.08), transparent 65%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 0, 0, 0.045), transparent 65%);
       opacity: 0;
       transition: opacity 0.35s var(--ease);
       pointer-events: none;
     }
 
-    .work-card:hover::before { opacity: 1; }
-
-    .work-card:hover {
+    .hr-card:hover::before { opacity: 1; }
+    .hr-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(212, 74, 39, 0.32);
-      box-shadow: 0 24px 44px -22px rgba(20, 20, 19, 0.2);
+      border-color: var(--line-strong);
+      box-shadow: 0 26px 52px -24px rgba(0, 0, 0, 0.18);
     }
 
-    .wc-top {
+    .hc-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .wc-idx {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .wc-role {
       font-size: 12px;
       color: var(--muted);
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-    }
-
-    .work-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
       margin-bottom: 10px;
-      line-height: 1.35;
     }
 
-    .work-card p {
-      font-size: 14px;
+    .hc-role {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-alt);
       color: var(--body);
-      line-height: 1.8;
+      font-weight: 500;
     }
 
-    .wc-metrics {
+    .hc-result {
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hc-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--body);
+      margin-bottom: 14px;
+    }
+
+    .hc-pts {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .hc-pts li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.66;
+    }
+
+    .hc-pts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .hc-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      padding-top: 14px;
+      gap: 6px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
     }
 
-    .wc-metrics span {
+    .hc-tags span {
       font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--ink);
-      background: var(--paper);
-      padding: 3px 9px;
-      border-radius: 6px;
+      color: var(--body);
+      background: var(--bg-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     code {
       font-family: var(--mono);
-      font-size: 12.6px;
-      background: rgba(20, 20, 19, 0.06);
-      padding: 1px 5px;
+      font-size: 12.5px;
+      background: rgba(0, 0, 0, 0.055);
+      padding: 1px 6px;
       border-radius: 4px;
       color: var(--ink);
     }
 
-    /* Footer */
-    .foot {
-      padding: 28px 0 56px;
+    .stage.dark code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* ==================== CLOSING CTA FOOTER ==================== */
+    .closing {
+      padding: 88px 0 72px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .closing h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .closing p {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .closing-meta {
+      margin-top: 40px;
+      padding-top: 24px;
       border-top: 1px solid var(--line);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    .foot-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .closing-meta a { color: var(--ink); text-decoration: none; }
 
-    .foot a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .foot a:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* Cinematic Lightbox */
+    /* ==================== CINEMATIC LIGHTBOX ==================== */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 110;
-      background: rgba(14, 14, 13, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1336,13 +1138,13 @@
     .lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .lightbox img {
-      max-width: min(1160px, 92vw);
+      max-width: min(1180px, 92vw);
       max-height: 82vh;
-      border-radius: 10px;
-      background: #fff;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
       transform: scale(0.94) translateY(8px);
-      transition: transform 0.34s var(--ease);
+      transition: transform 0.36s var(--ease);
     }
 
     .lightbox.open img { transform: scale(1) translateY(0); }
@@ -1353,11 +1155,11 @@
       position: fixed;
       top: 18px;
       right: 22px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+      color: #ffffff;
       font-family: inherit;
       font-size: 12px;
       cursor: pointer;
@@ -1372,580 +1174,597 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      color: #ffffff;
       font-size: 20px;
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
+
     .lb-nav.show { display: flex; }
     .lb-prev { left: 20px; }
     .lb-next { right: 20px; }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-      .cinema-grid { grid-template-columns: 1fr; }
-      .cinema-video-wrap { max-width: 320px; }
-      .work-grid { grid-template-columns: 1fr; }
+      .tb-nav { display: none; }
+      .hr-metrics { grid-template-columns: repeat(2, 1fr); }
+      .hero-triptych { grid-template-columns: 1fr 1fr; height: 280px; }
+      .ht-card:last-child { display: none; }
+      .pro-stage-grid { grid-template-columns: 1fr; gap: 28px; }
+      .pro-video-box { max-width: 320px; margin: 0 auto; }
+      .digest-row { grid-template-columns: 1fr; }
+      .bento-2x2 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
-      .wrap { padding: 0 18px; }
-      .top-bar { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 20px; }
-      .stage-deck { grid-template-columns: 1fr; height: auto; }
-      .stage-main { aspect-ratio: 4 / 5; height: auto; }
-      .stage-video-card { max-height: 240px; }
-      .ch-head { grid-template-columns: 1fr; gap: 6px; }
-      .ch-num { font-size: 32px; }
-      .vto-gallery { grid-template-columns: 1fr; }
-      .vto-card:nth-child(2) { transform: none; }
-      .ls-grid { grid-template-columns: 1fr; }
-      .ls-phone { max-width: 240px; margin: 0 auto; }
-      .cinema-stage { padding: 26px 20px; border-radius: 18px; }
-      .telemetry-row { grid-template-columns: 1fr; }
-      .float-nav { display: none; }
+      .container, .container-wide { padding: 0 18px; }
+      .hero { padding: 92px 0 56px; }
+      .hero-triptych { grid-template-columns: 1fr; height: 320px; }
+      .ht-card:nth-child(2) { display: none; }
+      .stage { padding: 72px 0; }
+      .vto-grid { grid-template-columns: 1fr; }
+      .ecosystem-grid { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 240px; margin: 0 auto; }
+      .pro-stats { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-      .js-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .js-ready [data-reveal], .js-ready [data-scale-reveal] { opacity: 1 !important; transform: none !important; }
     }
 
-    /* ======================================================
-       CLEAN 4-PAGE A4 PRINT STYLESHEET
-       ====================================================== */
+    /* ==================== CLEAN 4-PAGE A4 PRINT STYLESHEET ==================== */
     @media print {
       @page { size: A4; margin: 11mm 13mm; }
-      body { background: #fff !important; font-size: 9.6px; line-height: 1.56; color: #181818; }
-      body::before, .read-progress, .float-nav, .toast, .hero-stage, .zoom-chip, .copy-btn, .tab-switch, .lightbox, .no-print, .live-dot, .cli-strip { display: none !important; }
+      body { background: #fff !important; font-size: 9.6px; line-height: 1.54; color: #1d1d1f; }
+      .topbar, .progress-bar, .toast, .hero-triptych, .hero-cta, .zoom-hint, .copy-mini, .seg-control, .lightbox, .no-print { display: none !important; }
       *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
-      .js-ready [data-reveal], [data-reveal] { opacity: 1 !important; transform: none !important; }
-      .wrap { max-width: 100%; padding: 0; }
-      .hero { padding: 0 0 12px; }
-      .top-bar { padding-bottom: 8px; margin-bottom: 8px; }
-      .avatar { width: 34px; height: 34px; border-radius: 8px; }
-      .brand-name { font-size: 14px; }
-      .brand-meta { font-size: 9px; }
-      .top-actions { font-size: 9px; gap: 10px; }
-      .hero-grid { grid-template-columns: 1fr !important; padding-top: 4px; gap: 0; }
-      .hero-kicker { display: none; }
-      .hero-title { font-size: 18px; margin-bottom: 6px; }
-      .hero-desc { font-size: 9.6px; max-width: 100%; margin-bottom: 8px; line-height: 1.56; }
-      .hero-cta { display: none; }
-      .hero-facts { padding-top: 8px; gap: 10px; }
-      .fact-num { font-size: 12px; }
-      .fact-label { font-size: 8.5px; }
-      .chapters { padding: 12px 0 0; }
-      .chapter { margin-bottom: 18px; page-break-inside: avoid; break-inside: avoid; }
-      .ch-head { grid-template-columns: 32px 1fr; gap: 8px; margin-bottom: 8px; }
-      .ch-num { font-size: 20px; }
-      .ch-head h2 { font-size: 12.6px; }
-      .ch-tag { font-size: 8.8px; }
-      .ch-prose { font-size: 9.5px; max-width: 100%; line-height: 1.54; }
-      .proof-pills { margin-top: 5px; gap: 5px; }
-      .proof-pill { font-size: 8.4px; padding: 2px 7px; }
-      .vto-gallery { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin-bottom: 6px; }
-      .vto-card:nth-child(2) { transform: none !important; }
-      .vto-card { border-radius: 6px; }
+      .js-ready [data-reveal], .js-ready [data-scale-reveal], [data-reveal], [data-scale-reveal] { opacity: 1 !important; transform: none !important; }
+      .container, .container-wide { max-width: 100%; padding: 0; }
+      .hero { padding: 0 0 12px; background: #fff !important; text-align: left; }
+      .hero-badge { margin-bottom: 8px; padding: 3px 10px 3px 4px; font-size: 9.5px; }
+      .hero-badge img { width: 22px; height: 22px; }
+      .hero-title { font-size: 20px; margin: 0 0 6px; max-width: 100%; }
+      .hero-title .sub-tone { color: #1d1d1f !important; background: none !important; -webkit-text-fill-color: #1d1d1f !important; }
+      .hero-sub { font-size: 9.6px; margin: 0 0 10px; max-width: 100%; }
+      .hr-metrics { margin: 0; max-width: 100%; border-radius: 8px; grid-template-columns: repeat(4, 1fr) !important; }
+      .hr-metric { padding: 7px 8px; }
+      .hr-metric .m-val { font-size: 12.5px; }
+      .hr-metric .m-lbl { font-size: 8.2px; }
+      .stage { padding: 12px 0; border-bottom: none; background: #fff !important; page-break-inside: avoid; break-inside: avoid; }
+      .stage.dark { background: #0c0c0e !important; padding: 14px; border-radius: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .stage-header { text-align: left; max-width: 100%; margin: 0 0 10px; }
+      .eyebrow { font-size: 8.8px; margin-bottom: 3px; }
+      .stage-title { font-size: 14px; margin-bottom: 4px; }
+      .stage-lead { font-size: 9.5px; max-width: 100%; margin: 0 0 6px; }
+      .spec-row { justify-content: flex-start; gap: 5px; }
+      .spec-chip { font-size: 8.4px; padding: 2px 8px; }
+      .vto-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; }
+      .vto-card { border-radius: 8px; }
       .vto-card img { max-height: 58mm; }
-      .vto-cap { padding: 4px 6px; font-size: 8.3px; }
-      .prompt-card { margin-top: 8px; border-radius: 6px; background: #f6f6f4 !important; border: 1px solid #ddd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .prompt-bar { display: none; }
-      .prompt-code { padding: 7px 9px; font-size: 8.2px; line-height: 1.44; color: #222 !important; }
-      .prompt-code .tk, .prompt-code .kw, .prompt-code .cm { color: #222 !important; }
-      .honest-note { font-size: 8.6px; margin-top: 5px; }
-      .browser-frame { border-radius: 6px; }
-      .browser-chrome { display: none; }
-      .browser-body img { max-height: 74mm; object-fit: contain; margin: 0 auto; }
-      .shot-bar { margin-top: 4px; font-size: 8.6px; }
-      .ls-stage { padding: 8px; border-radius: 8px; background: #f5f3ec !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .ls-grid { grid-template-columns: 3.15fr 1fr !important; gap: 10px; }
-      .ls-phone { padding: 3px; border-radius: 10px; transform: none !important; }
-      .ls-phone img { max-height: 66mm; object-fit: contain; border-radius: 7px; }
-      .cinema-stage { padding: 12px 14px; border-radius: 10px; background: #141413 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .cinema-grid { grid-template-columns: 155px 1fr !important; gap: 14px; margin-top: 8px; }
-      .cinema-video-wrap video { display: none !important; }
-      .video-print-fallback { display: block !important; max-height: 54mm; object-fit: contain; background: #050505; }
-      .cinema-cap { font-size: 8px; padding: 4px 6px; }
-      .telemetry-row { gap: 6px; margin-bottom: 8px; grid-template-columns: repeat(3, 1fr) !important; }
-      .tele-box { padding: 5px 7px; }
-      .tele-val { font-size: 10.5px; }
-      .tele-lbl { font-size: 8px; }
-      .cinema-notes { gap: 6px; }
-      .cinema-note { padding: 6px 8px; font-size: 8.9px; line-height: 1.5; }
-      .blueprint-stage { padding: 8px; border-radius: 8px; background: #f6f5f1 !important; }
+      .vto-cap { padding: 4px 6px; font-size: 8.2px; }
+      .stage-controls { margin-top: 6px; }
+      .stage-caption { font-size: 8.5px; }
+      .tech-drawer { margin-top: 8px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tech-drawer-head { padding: 5px 10px; font-size: 8.5px; }
+      .mono-code { padding: 7px 10px; font-size: 8.2px; line-height: 1.44; }
+      .footnote { text-align: left; font-size: 8.4px; margin-top: 5px; }
+      .device-frame { border-radius: 8px; }
+      .device-bar { display: none; }
+      .device-screen img { max-height: 70mm; object-fit: contain; margin: 0 auto; }
+      .digest-row { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin-top: 8px; }
+      .digest-card { padding: 7px 9px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .digest-card h4 { font-size: 9.4px; margin-bottom: 2px; }
+      .digest-card p { font-size: 8.4px; line-height: 1.46; }
+      .ecosystem-grid { grid-template-columns: 3.1fr 1fr !important; gap: 10px; }
+      .phone-frame { padding: 3px; border-radius: 10px; transform: none !important; }
+      .phone-frame img { max-height: 64mm; object-fit: contain; border-radius: 7px; }
+      .pro-stage-grid { grid-template-columns: 165px 1fr !important; gap: 16px; }
+      .pro-video-box { border-radius: 10px; }
+      .pro-video-box video { display: none !important; }
+      .video-print-fallback { display: block !important; max-height: 56mm; object-fit: contain; background: #000; }
+      .pro-video-foot { padding: 4px 7px; font-size: 8px; }
+      .pro-stats { gap: 6px; margin-bottom: 8px; grid-template-columns: repeat(3, 1fr) !important; }
+      .pro-stat { padding: 6px 8px; border-radius: 8px; }
+      .pro-stat .v { font-size: 11px; }
+      .pro-stat .k { font-size: 8px; }
+      .pro-cases { gap: 6px; }
+      .pro-case { padding: 7px 9px; border-radius: 8px; }
+      .pro-case h4 { font-size: 9.5px; margin-bottom: 2px; }
+      .pro-case p { font-size: 8.6px; line-height: 1.48; }
+      .bento-2x2 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+      .hr-card { padding: 11px 12px; border-radius: 10px; gap: 8px; background: #f8f8fa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hc-meta { font-size: 8.2px; margin-bottom: 4px; }
+      .hc-result { font-size: 11.5px; margin-bottom: 2px; }
+      .hc-name { font-size: 9.4px; margin-bottom: 5px; }
+      .hc-pts { gap: 4px; }
+      .hc-pts li { font-size: 8.6px; line-height: 1.46; padding-left: 10px; }
+      .hc-pts li::before { top: 5.5px; width: 3px; height: 3px; }
+      .hc-tags { padding-top: 6px; gap: 4px; }
+      .hc-tags span { font-size: 8px; padding: 2px 6px; }
       .print-break { page-break-before: always; break-before: page; }
-      .work-sec { padding: 8px 0 10px; border-top: none; }
-      .work-head { margin-bottom: 10px; }
-      .work-head h2 { font-size: 13.5px; }
-      .work-head p { font-size: 9px; }
-      .work-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
-      .work-card { padding: 10px 11px; border-radius: 8px; gap: 8px; }
-      .wc-top { margin-bottom: 4px; }
-      .work-card h3 { font-size: 10.2px; margin-bottom: 4px; }
-      .work-card p { font-size: 8.8px; line-height: 1.5; }
-      .wc-metrics { padding-top: 6px; gap: 4px; }
-      .wc-metrics span { font-size: 8px; padding: 2px 5px; }
-      code { font-size: 8.4px; }
-      .foot { padding: 8px 0 0; font-size: 8.5px; }
+      .closing { padding: 10px 0 0; text-align: left; }
+      .closing h2, .closing p, .closing .hero-cta { display: none; }
+      .closing-meta { margin-top: 6px; padding-top: 8px; font-size: 8.6px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 顶部细线进度条 -->
-  <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="progress-fill"></div></div>
+  <!-- 顶部 52px Apple 风格毛玻璃导航（滚到黑屏区自动切换暗色毛玻璃） -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="tb-brand" href="#top">
+        <img src="./assets/avatar.png" alt="钟国发" />
+        <span>钟国发</span>
+      </a>
 
-  <!-- 滚动后浮现的顶部居中轻导航 -->
-  <nav class="float-nav" id="float-nav" aria-label="快捷导航">
-    <a class="fn-brand" href="#top"><img src="./assets/avatar.png" alt="" /><span>钟国发</span></a>
-    <a href="#vto" data-nav="vto">Aii Studio</a>
-    <a href="#vision-sop" data-nav="vision-sop">Vision SOP</a>
-    <a href="#life-scribe" data-nav="life-scribe">生平</a>
-    <a href="#lapwing" data-nav="lapwing">Lapwing 3D</a>
-    <a href="#lan-ai-bridge" data-nav="lan-ai-bridge">LAN Bridge</a>
-    <a href="#work-log" data-nav="work-log">工作记录</a>
-  </nav>
+      <nav class="tb-nav" aria-label="作品导航">
+        <a href="#vto" data-nav="vto">Aii Studio</a>
+        <a href="#vision-sop" data-nav="vision-sop">Vision SOP</a>
+        <a href="#life-scribe" data-nav="life-scribe">生平</a>
+        <a href="#lapwing" data-nav="lapwing">Lapwing 3D</a>
+        <a href="#lan-ai-bridge" data-nav="lan-ai-bridge">LAN Bridge</a>
+        <a href="#work-log" data-nav="work-log">企业交付</a>
+      </nav>
 
-  <!-- ==================== HERO 视觉舞台 ==================== -->
-  <header class="hero" id="top">
-    <div class="wrap">
-      <div class="top-bar">
-        <div class="brand-id">
-          <img class="avatar" src="./assets/avatar.png" alt="钟国发" title="钟国发" />
-          <div>
-            <div class="brand-name">钟国发</div>
-            <div class="brand-meta"><span class="live-dot" aria-hidden="true"></span>深圳 / 广州 · 2003 年生 · AI 应用落地与智能体实施</div>
-          </div>
-        </div>
-        <div class="top-actions">
-          <button type="button" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
-          <a href="mailto:1875150694@qq.com">1875150694@qq.com</a>
-          <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <button type="button" class="btn-pill no-print" onclick="window.print()">存为 4 页 PDF</button>
-        </div>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-left">
-          <div class="hero-kicker">AI 应用落地 · 多模态产品 · 存量排雷</div>
-          <h1 class="hero-title">把 AI 做成<br /><span class="hl">能跑、能验收</span>的东西</h1>
-          <p class="hero-desc">
-            平时主要用 Codex、Claude Code 配合 Dify、RAGFlow 干业务交付。大二给淘宝服饰商家出 AI 商品图攒出一套提示词规范和虚拟试穿工作台；在公司扛过政企离线问答、双引擎知识库和存量排雷；业余还做了本地私书、长录屏交接台和 3D 桌面角色。下面全都是实际跑起来的成图、截屏与录像。
-          </p>
-          <div class="hero-cta">
-            <a class="cta-primary" href="#vto">直接看 5 个实拍项目 ↓</a>
-            <a class="cta-ghost" href="#work-log">华世智能工作记录</a>
-            <button type="button" class="cta-ghost" data-copy="15622294127" data-toast="手机号 15622294127 已复制">复制手机号</button>
-          </div>
-          <div class="hero-facts">
-            <div>
-              <div class="fact-num" data-count="10000" data-suffix="+">10,000+</div>
-              <div class="fact-label">淘宝服饰商业 AI 成图</div>
-            </div>
-            <div>
-              <div class="fact-num" data-count="141" data-suffix=" commits">141 commits</div>
-              <div class="fact-label">10 天接手排雷与律所改造</div>
-            </div>
-            <div>
-              <div class="fact-num">82 + 17 库</div>
-              <div class="fact-label">生产 Dify / RAGFlow 双引擎</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 首屏右侧：打开即见的实时交互作品舞台 -->
-        <div class="hero-stage" id="hero-stage">
-          <div class="stage-deck">
-            <div class="stage-main" id="stage-main">
-              <img id="stage-img" src="./assets/vto-new-1.jpg" alt="Aii Studio 商业虚拟试穿成图" />
-              <div class="stage-overlay">
-                <div>
-                  <div class="stage-ov-title" id="stage-title">01 · Aii Studio 虚拟试穿</div>
-                  <div class="stage-ov-sub" id="stage-sub">海边女装实拍 · 印花/蕾丝/强日光自然融合</div>
-                </div>
-                <a class="stage-ov-go" id="stage-link" href="#vto">看详情 ↓</a>
-              </div>
-            </div>
-
-            <div class="stage-side">
-              <a class="stage-video-card" href="#lapwing" title="跳到 Lapwing 3D 角色">
-                <span class="stage-video-badge"><span class="live-dot" style="width:5px;height:5px"></span>Unity 3D 实机</span>
-                <video autoplay loop muted playsinline poster="./assets/lapwing-poster.png">
-                  <source src="./assets/lapwing-motion.mp4" type="video/mp4" />
-                </video>
-                <div class="stage-video-cap">Lapwing · 30 FPS 全身动作与 ~20ms 口型同步</div>
-              </a>
-
-              <div class="stage-switcher" id="stage-switcher">
-                <button type="button" class="stage-sw-btn active" data-stage="0"><span>Aii Studio 试穿</span><span class="idx">01</span></button>
-                <button type="button" class="stage-sw-btn" data-stage="1"><span>Vision SOP</span><span class="idx">02</span></button>
-                <button type="button" class="stage-sw-btn" data-stage="2"><span>生平私书</span><span class="idx">03</span></button>
-                <button type="button" class="stage-sw-btn" data-stage="3"><span>LAN AI Bridge</span><span class="idx">05</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="tb-actions">
+        <button type="button" class="tb-link" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
+        <a class="tb-link" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button type="button" class="tb-pill no-print" onclick="window.print()">保存 PDF</button>
       </div>
     </div>
   </header>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
 
-  <!-- ==================== 5 个项目独立视觉章节 ==================== -->
-  <main class="chapters" id="projects">
-    <div class="wrap">
+  <!-- ==================== SECTION 0: APPLE KEYNOTE OPENING ==================== -->
+  <section class="hero" id="top">
+    <div class="container-wide">
+      <div class="hero-badge">
+        <img src="./assets/avatar.png" alt="钟国发" />
+        <span>钟国发 · AI 应用落地与智能体实施 · 深圳 / 广州 · 15622294127</span>
+      </div>
 
-      <!-- 01. Aii Studio (VTO) -->
-      <article class="chapter" id="vto">
-        <div class="ch-head" data-reveal>
-          <div class="ch-num">01</div>
-          <div>
-            <div class="ch-meta-row">
-              <h2>Aii Studio（VTO）和电商服饰 AI 出图</h2>
-              <span class="ch-tag">分支二开 28/29 commits · 10,000+ 商业商品图</span>
-            </div>
-            <p class="ch-prose">
-              给淘宝服饰商家批量出图时，最难的不是“单张好看”，而是把不同款式的印花字母、烫钻图案、蕾丝花边、绑带版型自然穿到模特身上，还能跟海边强日照、草坪遮阳伞或街头石阶的光影严丝合缝。2024 到 2026 年边接单边沉淀出 ComfyUI/LoRA 工作流和 <code>TASK / CHANGES / UNCHANGED</code> 提示词写法，后来在初始原型基础上改了 28 次提交，把虚拟试穿、服装提取、多机位套图、2×2 分块放大、Kling/Runway/Seedance 视频代理和 Supabase 积分后台接成了完整的 Web 工作台。
-            </p>
-          </div>
+      <h1 class="hero-title">
+        AI 应用落地，<br />
+        <span class="sub-tone">直接拿实拍结果说话。</span>
+      </h1>
+
+      <p class="hero-sub">
+        专注企业 RAG 与多模态应用交付（Codex / Claude Code + Dify / RAGFlow）—— 做过上万张商业电商试穿图、政企无外网问答与国产算力压测，也独立开发了长录屏交接台、本地加密私书和 3D 实时交互角色。
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn-black" href="#vto">浏览 5 个实拍作品 ↓</a>
+        <a class="btn-light" href="#work-log">查看华世智能一线交付</a>
+        <button type="button" class="btn-light" data-copy="15622294127" data-toast="手机号 15622294127 已复制">复制联系方式</button>
+      </div>
+
+      <!-- HR 5 秒速览硬核成绩单 -->
+      <div class="hr-metrics">
+        <div class="hr-metric">
+          <div class="m-val" data-count="10000" data-suffix="+">10,000+</div>
+          <div class="m-lbl">商业服饰 AI 成图交付</div>
         </div>
-
-        <div class="vto-gallery" id="vto-strip">
-          <div class="vto-card" data-reveal style="--d:0ms" data-tilt data-zoom="./assets/vto-new-1.jpg" data-group="vto" data-cap="沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原">
-            <div class="vto-media">
-              <img id="vto-img-1" src="./assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" loading="lazy" />
-              <span class="zoom-chip">放大 ↗</span>
-            </div>
-            <span class="vto-cap" id="vto-cap-1">沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原</span>
-          </div>
-          <div class="vto-card" data-reveal style="--d:90ms" data-tilt data-zoom="./assets/vto-new-2.jpg" data-group="vto" data-cap="热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合">
-            <div class="vto-media">
-              <img id="vto-img-2" src="./assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" loading="lazy" />
-              <span class="zoom-chip">放大 ↗</span>
-            </div>
-            <span class="vto-cap" id="vto-cap-2">热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合</span>
-          </div>
-          <div class="vto-card" data-reveal style="--d:180ms" data-tilt data-zoom="./assets/vto-new-3.jpg" data-group="vto" data-cap="椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感">
-            <div class="vto-media">
-              <img id="vto-img-3" src="./assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" loading="lazy" />
-              <span class="zoom-chip">放大 ↗</span>
-            </div>
-            <span class="vto-cap" id="vto-cap-3">椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感</span>
-          </div>
+        <div class="hr-metric">
+          <div class="m-val" data-count="99" data-suffix=" 个">99 个</div>
+          <div class="m-lbl">生产 Dify + RAGFlow 知识库</div>
         </div>
-
-        <div class="shot-bar" data-reveal style="--d:80ms">
-          <span id="vto-bar-cap">商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击任意图放大）</span>
-          <div class="tab-switch">
-            <span class="tab-pill" aria-hidden="true"></span>
-            <button type="button" class="active" data-vto-set="resort">海边女装新作</button>
-            <button type="button" data-vto-set="cn">秋冬同款套图</button>
-          </div>
+        <div class="hr-metric">
+          <div class="m-val" data-count="141" data-suffix=" commits">141 commits</div>
+          <div class="m-lbl">10 天接手排雷与律所验收</div>
         </div>
-
-        <div class="prompt-card" data-reveal style="--d:100ms">
-          <div class="prompt-bar">
-            <span>vto / 提示词设计规范.md — 结构化防漂移写法</span>
-            <button type="button" class="copy-btn" id="copy-prompt-btn">复制片段</button>
-          </div>
-          <pre class="prompt-code" id="vto-prompt"><span class="tk"># TASK</span>
-Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw">image2:[GARMENT]</span> while preserving print graphics, lace trim and natural sunlight
-
-<span class="tk"># CHANGES</span>
-1. Garment fit: transfer exact chest print / rhinestone motif, waist ribbon lacing and sheer hem drape to match body pose
-
-<span class="tk"># UNCHANGED</span>
-1. CRITICAL: keep model identity, hair flow, beach/resort daylight direction and realistic cast shadows unchanged</pre>
-        </div>
-        <p class="honest-note">说明：前端原型最初来自 AI Studio 导出的 React 模板，我负责后续 28/29 次提交的多模型网关、计费后台、视频适配与实际商业提示词规范。</p>
-      </article>
-
-      <!-- 02. Vision SOP -->
-      <article class="chapter print-break" id="vision-sop">
-        <div class="ch-head" data-reveal>
-          <div class="ch-num">02</div>
-          <div>
-            <div class="ch-meta-row">
-              <h2>Vision SOP — 长录屏精炼与项目交接工作台</h2>
-              <span class="ch-tag">独立开发 · Next.js + FastAPI + Chrome 录制扩展</span>
-            </div>
-            <p class="ch-prose">
-              接手别人项目时经常收到一段四十分钟的操作录屏，一半时间在切窗口、等加载、翻目录，看完非常耗神。这个工具把 GitHub 仓库、PDF/Office 文档和长录屏放进同一个工作区：录屏进来后先跑视觉变化检测和词级语音对齐，把无语音的静态等待段标出来让人工确认删减，最后导出带出处引用、操作前/中/后三帧对照的 SOP 和紧凑视频。为了不烧在线 API 钱，拿 10 段公开授权录屏在本地纯 CPU 做了实测选型，跑通异步渲染与 30 天过期分享页。
-            </p>
-            <div class="proof-pills">
-              <span class="proof-pill">真值边界 <strong>F1 = 1.0 (16/16)</strong></span>
-              <span class="proof-pill">紧凑压缩比 <strong>2.25×</strong>（语音零误删）</span>
-              <span class="proof-pill">纯 CPU 选型 <strong>Paraformer-zh 1.02s / 30s</strong> · 393MB</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="browser-frame" data-reveal style="--d:80ms">
-          <div class="browser-chrome">
-            <span class="mac-dots"><i></i><i></i><i></i></span>
-            <span class="url-bar">vision-sop.local / projects / runbook-0826 / sop-rendered</span>
-          </div>
-          <div class="browser-body" data-zoom="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">
-            <img id="vs-img" src="./assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP 核验界面" loading="lazy" />
-            <span class="zoom-chip">放大查看 ↗</span>
-          </div>
-        </div>
-
-        <div class="shot-bar" data-reveal style="--d:110ms">
-          <span id="vs-cap">已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×</span>
-          <div class="tab-switch">
-            <span class="tab-pill" aria-hidden="true"></span>
-            <button type="button" class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0（16/16 边），压缩比 2.25×">渲染与三帧 SOP</button>
-            <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留所有语音讲解">精炼审阅</button>
-            <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目总览页 — 接入 GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 03. 生平 life-scribe -->
-      <article class="chapter" id="life-scribe">
-        <div class="ch-head" data-reveal>
-          <div class="ch-num">03</div>
-          <div>
-            <div class="ch-meta-row">
-              <h2>生平（life-scribe）— 本地优先的个人私书</h2>
-              <span class="ch-tag">独立开发 · Web / Expo / Tauri macOS · <a href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">GitHub ↗</a></span>
-            </div>
-            <p class="ch-prose">
-              想做一本只存在自己设备里、不替人乱改原话的记录工具。平时写的字、拍的照片和录音每约 2 秒本地加密存一次，断电或切后台中断后下次打开还能从“素材待收好”里找回来。没有填任何 API Key 也能完整离线用；真要让 AI 帮忙整理或写月度双面小传，每次都会先列出模型供应商和处理路径，点一次授权才发出去，生成的内容单独放进未校订草稿，不覆盖原话。
-            </p>
-            <div class="proof-pills">
-              <span class="proof-pill"><strong>约 2s</strong> 本地加密留存与中断恢复</span>
-              <span class="proof-pill"><strong>按次明示授权</strong> · 绝不覆盖原话</span>
-              <span class="proof-pill"><strong>macOS arm64 .dmg</strong> + 三星 Note9 真机</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ls-stage" data-reveal style="--d:70ms">
-          <div class="ls-grid">
-            <div class="browser-frame">
-              <div class="browser-chrome">
-                <span class="mac-dots"><i></i><i></i><i></i></span>
-                <span class="url-bar">生平 · THE PRIVATE LIBRARY（Tauri 桌面端）</span>
-              </div>
-              <div class="browser-body" data-zoom="./assets/life-scribe-desktop.png" data-group="ls" data-cap="生平桌面端书页与素材待收好中断恢复（已打包 macOS arm64 .dmg）">
-                <img src="./assets/life-scribe-desktop.png" alt="生平桌面端阅读页" loading="lazy" />
-                <span class="zoom-chip">放大查看 ↗</span>
-              </div>
-            </div>
-
-            <div class="ls-phone" id="ls-phone" data-zoom="./assets/life-scribe-mobile.png" data-group="ls" data-cap="生平三星 Note9 真机实拍">
-              <img src="./assets/life-scribe-mobile.png" alt="生平三星 Note9 真机实拍" loading="lazy" />
-              <span class="zoom-chip">放大 ↗</span>
-            </div>
-          </div>
-        </div>
-        <div class="shot-bar" data-reveal style="--d:100ms">
-          <span>左：桌面端书页与「素材待收好」中断恢复（macOS arm64 .dmg） · 右：三星 Note9 真机实拍</span>
-        </div>
-      </article>
-
-      <!-- 04. Lapwing 3D 角色 — 黑曜石暗房舞台 -->
-      <article class="chapter print-break" id="lapwing">
-        <div class="cinema-stage" data-reveal>
-          <div class="ch-head" style="margin-bottom: 18px;">
-            <div class="ch-num">04</div>
-            <div>
-              <div class="ch-meta-row">
-                <h2>Lapwing — 本地 3D 对话角色与全身动作同步</h2>
-                <span class="ch-tag">独立折腾中 · Unity + DPoser-X/SMPL-X + ChromaDB</span>
-              </div>
-              <p class="ch-prose">
-                从毕设一路改到现在的跨子系统项目：<code>Project Purple</code> 负责本机 ChromaDB 向量记忆、JSONL 黑匣子和桌面状态感知；<code>Phantom Puppeteer</code> 用 DPoser-X / SMPL-X 算 22 骨骼全身姿态、15 骨骼手指和 52 维 ARKit 表情，通过 WebSocket 大约 30 FPS 推给 Unity 里的 3D 角色，让角色自己决定说话时在哪几个字上手势加强、在哪句话里放缓留白。
-              </p>
-            </div>
-          </div>
-
-          <div class="cinema-grid">
-            <div class="cinema-video-wrap">
-              <video autoplay loop muted playsinline poster="./assets/lapwing-poster.png">
-                <source src="./assets/lapwing-motion.mp4" type="video/mp4" />
-              </video>
-              <img class="video-print-fallback" src="./assets/lapwing-poster.png" alt="Lapwing Unity 实机画面" />
-              <div class="cinema-cap">
-                <span><span class="live-dot" style="width:5.5px;height:5.5px;margin-right:6px"></span>Unity 原窗实录</span>
-                <span>10s 静音循环</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="telemetry-row">
-                <div class="tele-box">
-                  <div class="tele-val">~30 <span>FPS</span></div>
-                  <div class="tele-lbl">22 骨骼全身 + 52 ARKit</div>
-                </div>
-                <div class="tele-box">
-                  <div class="tele-val">21.2cm → <span>≤3mm</span></div>
-                  <div class="tele-lbl">碰撞跳手 0.74s 平滑归还</div>
-                </div>
-                <div class="tele-box">
-                  <div class="tele-val">~20 <span>ms</span></div>
-                  <div class="tele-lbl">CTC 对齐 145 帧口型延迟</div>
-                </div>
-              </div>
-
-              <div class="cinema-notes">
-                <div class="cinema-note">
-                  <strong>排过的真坑一（碰撞跳手）：</strong>之前神经生成的动作如果碰到角色躯干，Unity 拒绝当帧直接切回待机，左腕一帧凭空跳了 21.2 厘米。后来改成保留上一帧安全姿态，在 0.74 秒内平滑收回去，归还过程中左右腕单帧最大位移压到了 3.0 毫米和 0.8 毫米。
-                </div>
-                <div class="cinema-note">
-                  <strong>排过的真坑二（缺音素静音）：</strong>普通话里像“痛快”的 <code>uai1</code> 超出声学模型词表时，整句合成完原窗却完全静音。按普通话词典把缺失音素展开成已有成分后，重新跑 CPU CTC 对齐恢复了 145 帧口型，实际口型延迟压在 20 毫秒左右。
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 05. LAN AI Bridge — 工程图纸点阵舞台 -->
-      <article class="chapter" id="lan-ai-bridge">
-        <div class="ch-head" data-reveal>
-          <div class="ch-num">05</div>
-          <div>
-            <div class="ch-meta-row">
-              <h2>LAN AI Bridge — 盯着 AI 改代码的零依赖工具</h2>
-              <span class="ch-tag">独立开发 · Python 3.12+ 纯标准库 · <a href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">GitHub ↗</a></span>
-            </div>
-            <p class="ch-prose">
-              起因很直接：在 Windows 和 Mac 两台电脑上轮流用 Codex 改 <code>Lapwing</code> 那种上万个文件的仓库时，经常看不清 AI 这一轮到底动了哪些文件、有没有悄悄造出重复函数。于是只用 Python 3.12+ 标准库（不装任何第三方包，内网也能直接跑）写了三个小工具：局域网只读 MCP 文件桥（词法和 <code>realpath</code> 两道检查，防止软链绕过读到 <code>.env</code>）、跟着原生 Codex/Claude 会话实时刷新的本地网页阅读器，以及对比简历改动自动挂源码行号的复盘脚本。
-            </p>
-            <div class="proof-pills">
-              <span class="proof-pill"><strong>0</strong> 第三方 pip 依赖</span>
-              <span class="proof-pill">词法 + <strong>realpath</strong> 双重防越界</span>
-              <span class="proof-pill">实测 <strong>12,030 文件</strong>真仓只读复查</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="blueprint-stage" data-reveal style="--d:70ms">
-          <div class="browser-frame">
-            <div class="browser-chrome">
-              <span class="mac-dots"><i></i><i></i><i></i></span>
-              <span class="url-bar">127.0.0.1:8765 / agent-explain / architecture</span>
-            </div>
-            <div class="browser-body" data-zoom="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">
-              <img id="lan-img" src="./assets/lan-bridge-architecture.png" alt="Agent Explain 项目架构与模块协作界面" loading="lazy" />
-              <span class="zoom-chip">放大查看 ↗</span>
-            </div>
-          </div>
-
-          <div class="cli-strip">
-            <div><span class="ps">$</span>python3 plugins/agent-explain-tui/web_app.py . --assistant codex</div>
-            <button type="button" class="copy-btn" data-copy="python3 plugins/agent-explain-tui/web_app.py . --assistant codex" data-toast="启动命令已复制">复制命令</button>
-          </div>
-        </div>
-
-        <div class="shot-bar" data-reveal style="--d:100ms">
-          <span id="lan-cap">项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）</span>
-          <div class="tab-switch">
-            <span class="tab-pill" aria-hidden="true"></span>
-            <button type="button" class="active" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图（静态扫描入口与依赖关系；实际已在 12,030 文件真仓跑过只读复查）">模块架构</button>
-            <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与源码入口对照">业务流程</button>
-            <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟着 Codex/Claude 会话自动展示改动与测试退出码">实时概览</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </main>
-
-  <!-- ==================== 华世智能工作记录 2×2 卡片网格 ==================== -->
-  <section class="work-sec print-break" id="work-log">
-    <div class="wrap">
-      <div class="work-head" data-reveal>
-        <div>
-          <h2>工作里干过的项目</h2>
-          <p>华世智能 · 真实业务一线交付记录（已脱敏）</p>
+        <div class="hr-metric">
+          <div class="m-val">8 卡 910B</div>
+          <div class="m-lbl">国产算力压测与离线交付</div>
         </div>
       </div>
 
-      <div class="work-grid">
-        <article class="work-card" data-glow data-reveal style="--d:0ms">
-          <div>
-            <div class="wc-top">
-              <span class="wc-idx">WORK / 01</span>
-              <span class="wc-role">接手主导 · 10 天 141 commits</span>
-            </div>
-            <h3>多行业 AI 销售助手（SaleAssistant）</h3>
-            <p>
-              同事搭完早期美业版本后由我接手改律所多租户。一测发现不少“接口通但实为假智能”的问题——演示模式伪造连通成功、空声纹返回随机向量、假规则硬算语义分。顺着 8 个模块清完 31 个严重故障和 65 处假 AI/空壳缺陷，回填 1,755 条法条与 58 条判例，强制引用只从库表拼装并做中英文数字归一核对防瞎编；最后压过 200 并发只读，拿安卓真机跑完原声演示给客户验收。
-            </p>
+      <!-- 首屏三联动态预告（打开 0.5 秒直接见图见视频） -->
+      <div class="hero-triptych">
+        <a class="ht-card photo" href="#vto">
+          <img src="./assets/vto-new-1.jpg" alt="Aii Studio 商业虚拟试穿成图" />
+          <span class="ht-label">01 · Aii Studio 虚拟试穿</span>
+        </a>
+        <a class="ht-card ui" href="#vision-sop">
+          <img src="./assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP" />
+          <span class="ht-label">02 · Vision SOP 长录屏精炼台</span>
+        </a>
+        <a class="ht-card dark" href="#lapwing">
+          <video autoplay loop muted playsinline poster="./assets/lapwing-poster.png">
+            <source src="./assets/lapwing-motion.mp4" type="video/mp4" />
+          </video>
+          <span class="ht-label">04 · Lapwing Unity 3D</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01. AII STUDIO (VTO) ==================== -->
+  <section class="stage alt" id="vto">
+    <div class="container-wide">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">01 · 商业 AIGC 与多模型平台</span>
+        <h2 class="stage-title">Aii Studio（VTO）虚拟试穿工作台</h2>
+        <p class="stage-lead">
+          面向淘宝服饰商家批量出图：用结构化防漂移提示词与多模型网关，让印花、烫钻、蕾丝与实景强日光自然贴合，支撑 10,000+ 商业商品图稳定交付。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>10,000+</strong> 商业商品图</span>
+          <span class="spec-chip"><strong>28 / 29</strong> commits 二开网关与积分后台</span>
+          <span class="spec-chip"><strong>Gemini / Kling / Runway</strong> 多供应商代理</span>
+        </div>
+      </div>
+
+      <div class="vto-grid" id="vto-strip">
+        <div class="vto-card" data-scale-reveal style="--d:0ms" data-tilt data-zoom="./assets/vto-new-1.jpg" data-group="vto" data-cap="沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原">
+          <div class="vto-media">
+            <img id="vto-img-1" src="./assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="wc-metrics">
-            <span>200 并发 p95 386ms</span>
-            <span>重启 5.65s 无丢数</span>
-            <span>1,755 法条 + 58 判例</span>
+          <span class="vto-cap" id="vto-cap-1">沙滩外景 · 星星字母印花一字肩与蕾丝纹理</span>
+        </div>
+
+        <div class="vto-card" data-scale-reveal style="--d:90ms" data-tilt data-zoom="./assets/vto-new-2.jpg" data-group="vto" data-cap="热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合">
+          <div class="vto-media">
+            <img id="vto-img-2" src="./assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <span class="vto-cap" id="vto-cap-2">热带草坪 · 浅蓝双猫烫钻与强日光阴影融合</span>
+        </div>
+
+        <div class="vto-card" data-scale-reveal style="--d:180ms" data-tilt data-zoom="./assets/vto-new-3.jpg" data-group="vto" data-cap="椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感">
+          <div class="vto-media">
+            <img id="vto-img-3" src="./assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <span class="vto-cap" id="vto-cap-3">椰林木屋 · 碎花连衣裙蕾丝领口与收腰丝带</span>
+        </div>
+      </div>
+
+      <div class="stage-controls" data-reveal style="--d:80ms">
+        <span class="stage-caption" id="vto-bar-cap">商业虚拟试穿实拍成图 · 点击任意照片可全屏查看细节</span>
+        <div class="seg-control">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-vto-set="resort">海边女装新作</button>
+          <button type="button" data-vto-set="cn">秋冬同款套图</button>
+        </div>
+      </div>
+
+      <div class="tech-drawer" data-reveal style="--d:120ms">
+        <div class="tech-drawer-head">
+          <span class="mono">vto / 提示词设计规范.md — TASK / CHANGES / UNCHANGED 结构化约束</span>
+          <button type="button" class="copy-mini" id="copy-prompt-btn">复制片段</button>
+        </div>
+        <pre class="mono-code" id="vto-prompt"><span class="dim"># TASK</span>
+Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print graphics, lace trim and natural sunlight
+
+<span class="dim"># CHANGES</span>
+1. Garment fit: transfer exact chest print / rhinestone motif, waist ribbon lacing and sheer hem drape to match body pose
+
+<span class="dim"># UNCHANGED</span>
+1. CRITICAL: keep model identity, hair flow, beach/resort daylight direction and realistic cast shadows unchanged</pre>
+      </div>
+      <p class="footnote">贡献说明：前端原型基于 AI Studio React 模板起步，本人主导后续 28/29 次提交的多模型代理、2×2 分块放大、视频接入、Supabase 积分后台与商业提示词规范。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 02. VISION SOP ==================== -->
+  <section class="stage light print-break" id="vision-sop">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">02 · 多模态视频分析与知识交接</span>
+        <h2 class="stage-title">Vision SOP 长录屏精炼工作台</h2>
+        <p class="stage-lead">
+          把 GitHub 仓库、文档与几十分钟的操作录屏汇总进同一工作区：自动剔除无语音静态等待段，导出带出处引用与操作前/中/后三帧对照的可审计 SOP。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip">真值边界 <strong>F1 = 1.0 (16/16)</strong></span>
+          <span class="spec-chip">压缩比 <strong>2.25×</strong> · 语音零误删</span>
+          <span class="spec-chip">纯 CPU <strong>1.02s / 30s</strong> 零 API 费</span>
+        </div>
+      </div>
+
+      <div class="device-frame" data-scale-reveal>
+        <div class="device-bar">
+          <span class="mono-dots"><i></i><i></i><i></i></span>
+          <span class="device-url">vision-sop · Next.js + FastAPI + PostgreSQL/pgvector</span>
+          <span style="width:36px"></span>
+        </div>
+        <div class="device-screen" data-zoom="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP — 混合真值边界 F1 = 1.0，压缩比 2.25×">
+          <img id="vs-img" src="./assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP 核验界面" loading="lazy" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+      </div>
+
+      <div class="stage-controls" data-reveal style="--d:80ms">
+        <span class="stage-caption" id="vs-cap">已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP</span>
+        <div class="seg-control">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP">渲染与三帧 SOP</button>
+          <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留全部语音">精炼审阅</button>
+          <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="./assets/vision-sop-overview.png" data-cap="项目总览页 — GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
+        </div>
+      </div>
+
+      <div class="digest-row" data-reveal style="--d:110ms">
+        <div class="digest-card">
+          <h4>视觉 + 词级语音双校验</h4>
+          <p>OpenCV 三带滞回检测画面静止段，结合词级 ASR 保护窗，避免剪坏任何一句讲解。</p>
+        </div>
+        <div class="digest-card">
+          <h4>本地纯 CPU 实测选型</h4>
+          <p>基于 10 段公开授权录屏对比评测，<code>Paraformer-zh INT8</code> 仅占 393MB 内存配合 <code>PP-OCRv6</code> 提取界面文字。</p>
+        </div>
+        <div class="digest-card">
+          <h4>可追溯交接交付</h4>
+          <p>配套自研 Chrome 录制扩展、异步 FFmpeg 渲染队列与 30 天过期只读分享页。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 生平 LIFE-SCRIBE ==================== -->
+  <section class="stage alt" id="life-scribe">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">03 · 跨端产品与隐私交互设计</span>
+        <h2 class="stage-title">生平（life-scribe）本地优先私书</h2>
+        <p class="stage-lead">
+          文字、照片与录音每约 2 秒本地加密留存、断电可恢复；不填 API Key 也能完整离线，调用任何 AI 前明示模型与路径、按次授权且绝不覆盖原话。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>Web / Expo / Tauri</strong> 三端交付</span>
+          <span class="spec-chip"><strong>macOS arm64 .dmg</strong> 已打包</span>
+          <span class="spec-chip"><a class="spec-link" href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">github.com/jazoe-1/life-scribe ↗</a></span>
+        </div>
+      </div>
+
+      <div class="ecosystem-grid">
+        <div class="device-frame" data-scale-reveal style="--d:20ms">
+          <div class="device-bar">
+            <span class="mono-dots"><i></i><i></i><i></i></span>
+            <span class="device-url">生平 · 桌面端书页与「素材待收好」中断恢复</span>
+            <span style="width:36px"></span>
+          </div>
+          <div class="device-screen" data-zoom="./assets/life-scribe-desktop.png" data-group="ls" data-cap="生平桌面端书页与素材待收好中断恢复（macOS arm64 .dmg）">
+            <img src="./assets/life-scribe-desktop.png" alt="生平桌面端阅读页" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+        </div>
+
+        <div class="phone-frame" id="ls-phone" data-scale-reveal style="--d:140ms" data-zoom="./assets/life-scribe-mobile.png" data-group="ls" data-cap="生平三星 Note9 真机实拍">
+          <img src="./assets/life-scribe-mobile.png" alt="生平三星 Note9 真机实拍" loading="lazy" />
+          <span class="zoom-hint">放大</span>
+        </div>
+      </div>
+
+      <div class="digest-row" data-reveal style="--d:110ms">
+        <div class="digest-card">
+          <h4>2 秒切片加密与断电恢复</h4>
+          <p>采集中断后自动进入「素材待收好」供试听确认，真机跑通三星 Note9 拍照与录音恢复。</p>
+        </div>
+        <div class="digest-card">
+          <h4>透明披露、按次授权</h4>
+          <p>每次调用文字/看图/转写前均展示供应商与数据路径，配置变动自动失效旧授权。</p>
+        </div>
+        <div class="digest-card">
+          <h4>AI 草稿永不覆写原话</h4>
+          <p>整理结果与月度双面小传均落入「未校订」层，并保留原始素材引用溯源。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. LAPWING PURE BLACK PRO STAGE ==================== -->
+  <section class="stage dark print-break" id="lapwing" data-dark-section>
+    <div class="container-wide">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">04 · 多子系统实时同步与 3D 具身交互</span>
+        <h2 class="stage-title">Lapwing 3D 对话角色系统</h2>
+        <p class="stage-lead">
+          串联本机 ChromaDB 记忆与 DPoser-X / SMPL-X 神经姿态服务，以 ~30 FPS 通过 WebSocket 实时驱动 Unity 角色全身骨骼、手指与表情口型。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>22 骨骼全身</strong> + 15 骨骼手指</span>
+          <span class="spec-chip"><strong>52 维 ARKit</strong> 表情同步</span>
+          <span class="spec-chip"><strong>ChromaDB + Unity</strong> 跨进程编排</span>
+        </div>
+      </div>
+
+      <div class="pro-stage-grid">
+        <div class="pro-video-box" data-scale-reveal>
+          <video autoplay loop muted playsinline poster="./assets/lapwing-poster.png">
+            <source src="./assets/lapwing-motion.mp4" type="video/mp4" />
+          </video>
+          <img class="video-print-fallback" src="./assets/lapwing-poster.png" alt="Lapwing Unity 实机画面" />
+          <div class="pro-video-foot">
+            <span>Unity 原窗实录</span>
+            <span>10s 静音循环</span>
+          </div>
+        </div>
+
+        <div data-reveal style="--d:100ms">
+          <div class="pro-stats">
+            <div class="pro-stat">
+              <div class="v">~30 FPS</div>
+              <div class="k">WebSocket 实时驱动</div>
+            </div>
+            <div class="pro-stat">
+              <div class="v">≤ 3.0 mm</div>
+              <div class="k">碰撞跳手 21.2cm 压平</div>
+            </div>
+            <div class="pro-stat">
+              <div class="v">~20 ms</div>
+              <div class="k">CTC 对齐 145 帧口型</div>
+            </div>
+          </div>
+
+          <div class="pro-cases">
+            <div class="pro-case">
+              <h4>攻坚一 · 解决手臂碰撞躯干导致的 21.2cm 单帧跳手</h4>
+              <p>神经生成姿态触发碰撞时，旧逻辑直接弹回待机导致画面撕裂。改为保留上一安全帧并在 0.74 秒内平滑归还，左右腕单帧最大位移分别压至 3.0mm 与 0.8mm。</p>
+            </div>
+            <div class="pro-case">
+              <h4>攻坚二 · 修复普通话词外音素导致的整句静音</h4>
+              <p>面对 <code>uai1</code> 等超出声学词表的音素，按普通话词典自动展开为已有成分并重跑 CPU CTC 对齐，完整恢复 145 帧口型同步，音画延迟稳定在 20ms 左右。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. LAN AI BRIDGE ==================== -->
+  <section class="stage light" id="lan-ai-bridge">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">05 · AI 编程审计与零依赖开发者工具</span>
+        <h2 class="stage-title">LAN AI Bridge 协作与审计三件套</h2>
+        <p class="stage-lead">
+          纯 Python 3.12+ 标准库零外部依赖，可在受限内网开箱运行：局域网只读 MCP 文件桥、Codex/Claude 实时架构阅读器与简历源码溯源工具。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>0</strong> 第三方 pip 依赖</span>
+          <span class="spec-chip"><strong>12,030 文件</strong> 真仓复查</span>
+          <span class="spec-chip"><a class="spec-link" href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">github.com/jazoe-1/lan-ai-bridge ↗</a></span>
+        </div>
+      </div>
+
+      <div class="device-frame" data-scale-reveal>
+        <div class="device-bar">
+          <span class="mono-dots"><i></i><i></i><i></i></span>
+          <span class="device-url">127.0.0.1:8765 · Agent Explain 本地实时网页</span>
+          <span style="width:36px"></span>
+        </div>
+        <div class="device-screen" data-zoom="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图 — 静态扫描源码入口与模块依赖关系">
+          <img id="lan-img" src="./assets/lan-bridge-architecture.png" alt="Agent Explain 项目架构与模块协作界面" loading="lazy" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+      </div>
+
+      <div class="stage-controls" data-reveal style="--d:80ms">
+        <span class="stage-caption" id="lan-cap">项目架构与模块协作视图 — 静态扫描源码入口与依赖关系</span>
+        <div class="seg-control">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图 — 静态扫描源码入口与依赖关系">模块架构</button>
+          <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与代码入口对照">业务流程</button>
+          <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="./assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟随 Codex/Claude 会话自动记录文件改动与测试结果">实时概览</button>
+        </div>
+      </div>
+
+      <div class="tech-drawer" data-reveal style="--d:110ms">
+        <div class="tech-drawer-head">
+          <span class="mono">$ python3 plugins/agent-explain-tui/web_app.py . --assistant codex</span>
+          <button type="button" class="copy-mini" data-copy="python3 plugins/agent-explain-tui/web_app.py . --assistant codex" data-toast="启动命令已复制">复制命令</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06. 华世智能 · 企业实战交付（HR 15 秒速览版） ==================== -->
+  <section class="stage alt print-break" id="work-log">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        <span class="eyebrow">06 · 企业生产一线交付（已脱敏）</span>
+        <h2 class="stage-title">华世智能实战项目</h2>
+        <p class="stage-lead">
+          直接扛业务交付与线上排雷：覆盖多租户改造、双引擎知识库安全热修、政企无外网部署与国产算力实测验收。
+        </p>
+      </div>
+
+      <div class="bento-2x2">
+        <article class="hr-card" data-glow data-reveal style="--d:0ms">
+          <div>
+            <div class="hc-meta">
+              <span>01 / SaleAssistant</span>
+              <span class="hc-role">接手主导 · 10 天 141 commits</span>
+            </div>
+            <div class="hc-result">200 并发 0 错误 · 清零 96 处假 AI 与故障</div>
+            <div class="hc-name">多行业 AI 销售助手律所改造与 8 模块排雷</div>
+            <ul class="hc-pts">
+              <li>接手早期美业版本改律所多租户，回填 1,755 条法条与 58 条判例，强制程序查表拼装引用 + 中英文数字归一核对防乱编。</li>
+              <li>逐模块清掉 31 个严重故障与 65 处假规则/空壳缺陷；实测 200 并发只读 p95 386ms、重启 5.65s 无丢数，安卓真机原声验收。</li>
+            </ul>
+          </div>
+          <div class="hc-tags">
+            <span>FastAPI</span><span>WeKnora</span><span>Cross-Encoder</span><span>Android OTA</span>
           </div>
         </article>
 
-        <article class="work-card" data-glow data-reveal style="--d:80ms">
+        <article class="hr-card" data-glow data-reveal style="--d:80ms">
           <div>
-            <div class="wc-top">
-              <span class="wc-idx">WORK / 02</span>
-              <span class="wc-role">主力交付 · 线上安全热修</span>
+            <div class="hc-meta">
+              <span>02 / Rag2 &amp; PureDoc</span>
+              <span class="hc-role">主力交付 · 线上安全热修</span>
             </div>
-            <h3>企业 RAG 文档预处理与双引擎知识库（Rag2 / PureDoc）</h3>
-            <p>
-              面向国企制度手册、复杂表格和扫描件做了 7 阶段异步文档预处理平台，切分时强制不跨大章节编号合并，避免把两章条款切碎或揉在一起；线上同时接了生产环境的 82 个 Dify 库和 17 个 RAGFlow 库，并在原有 Vue 3 用户台零改动表结构上线分类和标签。自查发现公网 <code>/api/documents</code> 未授权暴露漏洞，连夜补了网关令牌注入、Scope 隔离和一键回滚；并剥离出 290MB 无网纯净版 <code>PureDoc</code>。
-            </p>
+            <div class="hc-result">82 Dify + 17 RAGFlow · 290MB 无网纯净包</div>
+            <div class="hc-name">企业 RAG 文档预处理与双引擎知识库平台</div>
+            <ul class="hc-pts">
+              <li>7 阶段异步文档切分，强制不跨大章节边界合并；在原有 Vue 3 用户台零改动表结构上线分类与标签。</li>
+              <li>自查封堵公网 <code>/api/documents</code> 未授权漏洞（网关令牌注入 + 一键回滚，Playwright 29 接口零回归），剥离交付政务离线版。</li>
+            </ul>
           </div>
-          <div class="wc-metrics">
-            <span>82 Dify + 17 RAGFlow</span>
-            <span>Playwright 29 接口零回归</span>
-            <span>290MB 纯净离线包</span>
+          <div class="hc-tags">
+            <span>Dify</span><span>RAGFlow</span><span>Redis/RQ</span><span>Vue 3</span><span>Nginx</span>
           </div>
         </article>
 
-        <article class="work-card" data-glow data-reveal style="--d:140ms">
+        <article class="hr-card" data-glow data-reveal style="--d:140ms">
           <div>
-            <div class="wc-top">
-              <span class="wc-idx">WORK / 03</span>
-              <span class="wc-role">主导交付 · ARM64 无外网</span>
+            <div class="hc-meta">
+              <span>03 / 政务离线智能体</span>
+              <span class="hc-role">主导交付 · ARM64 无外网</span>
             </div>
-            <h3>政务完全离线巡察问答与公文辅助写作</h3>
-            <p>
-              客户内网彻底断外网、600–700 份涉密文档不能带出，在内网做了录入框架和仿真样本生成器，放弃手拖 Dify 画布——改成写脚本把检索循环从 9 节点演进到 16 节点（可 diff、可回滚）。公文写作实测踩出 Dify 1.11 自带提取器静默吞掉 Word 文本框与页眉的坑，改为自动回退原生 DOCX 解析服务，再加 <code>temperature=0</code> 复核模型把关，过验并打了 ARM64 离线镜像。
-            </p>
+            <div class="hc-result">14 套判分引用 100% · 16/16 核心接口过验</div>
+            <div class="hc-name">政务离线巡察问答与公文辅助写作服务</div>
+            <ul class="hc-pts">
+              <li>针对 600–700 份涉密文档不能出内网构建仿真样本生成器，用脚本把 Dify 检索循环从 9 节点演进到 16 节点（可 diff 回滚）。</li>
+              <li>绕过 Dify 提取器静默吞掉 Word 文本框/页眉的盲区，回退原生 DOCX 解析并加 <code>temperature=0</code> 复核模型，打成 ARM64 离线镜像。</li>
+            </ul>
           </div>
-          <div class="wc-metrics">
-            <span>14 套判分引用 100%</span>
-            <span>16/16 接口过验</span>
-            <span>ARM64 离线镜像</span>
+          <div class="hc-tags">
+            <span>Qwen3.5-27B</span><span>GraphRAG</span><span>Dify 1.11</span><span>python-docx</span>
           </div>
         </article>
 
-        <article class="work-card" data-glow data-reveal style="--d:200ms">
+        <article class="hr-card" data-glow data-reveal style="--d:200ms">
           <div>
-            <div class="wc-top">
-              <span class="wc-idx">WORK / 04</span>
-              <span class="wc-role">独立交付 · 国产算力</span>
+            <div class="hc-meta">
+              <span>04 / 昇腾 910B 压测与 OCR</span>
+              <span class="hc-role">独立交付 · 国产算力</span>
             </div>
-            <h3>昇腾 910B 国产算力压测与可追溯 OCR 服务</h3>
-            <p>
-              客户现场 8 卡昇腾 910B4 跑 Qwen3.8-27B，旧压测脚本把 SSE 分片数直接当 token 算且没防 vLLM Prefix Cache，吞吐和首字延迟全失真。重写兼容 <code>npu-smi</code> / <code>nvidia-smi</code> 的压测工具（每请求加唯一前缀防缓存虚高），靠 1→4→10 并发梯度定位服务端串行瓶颈；顺手把 PaddleOCR-VL 多页偶发 500 改成拆页隔离，交付带逐页 SHA-256 JSONL 回源和人工质检回填的 OCR Web 服务。
-            </p>
+            <div class="hc-result">8 卡 910B 实测 TTFT 491ms · 逐页 SHA-256 回源</div>
+            <div class="hc-name">国产算力防失真压测工具与可追溯 OCR 服务</div>
+            <ul class="hc-pts">
+              <li>修正旧脚本把 SSE 分片误计 token 且未防 Prefix Cache 的失真口径，在 8 卡 910B4 测出真实基线（decode ~64.1 tok/s）并定位串行瓶颈。</li>
+              <li>把 PaddleOCR-VL 多页偶发 500 改为拆页隔离，交付带逐页 SHA-256 JSONL 回源与页面人工质检回填的容器化 Web 服务。</li>
+            </ul>
           </div>
-          <div class="wc-metrics">
-            <span>TTFT 491ms</span>
-            <span>decode ~64.1 tok/s</span>
-            <span>逐页 SHA-256 回源</span>
+          <div class="hc-tags">
+            <span>npu-smi</span><span>vLLM</span><span>PaddleOCR-VL</span><span>Docker</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <div>钟国发 · 深圳职业技术学院 2026 届（大专）· 个人项目与脱敏材料面试时均可现场打开演示</div>
-      <div>
-        15622294127 · <a href="mailto:1875150694@qq.com">1875150694@qq.com</a> ·
+  <!-- ==================== CLOSING ==================== -->
+  <footer class="closing">
+    <div class="container">
+      <h2 data-reveal>所有项目均支持面试现场演示</h2>
+      <p data-reveal style="--d:60ms">深圳 / 广州 · AI 应用落地与智能体实施工程师 · 欢迎直接联系沟通具体岗位职责</p>
+      <div class="hero-cta" data-reveal style="--d:110ms">
+        <button type="button" class="btn-black" data-copy="15622294127" data-toast="手机号 15622294127 已复制">复制手机：15622294127</button>
+        <a class="btn-light" href="mailto:1875150694@qq.com">发邮件：1875150694@qq.com</a>
+        <a class="btn-light" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button type="button" class="btn-light no-print" onclick="window.print()">打印 / 保存 4 页 PDF</button>
+      </div>
+      <div class="closing-meta">
+        钟国发 · 深圳职业技术学院 2026 届（大专）· 15622294127 ·
+        <a href="mailto:1875150694@qq.com">1875150694@qq.com</a> ·
         <a href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">github.com/jazoe-1</a>
       </div>
     </div>
@@ -1960,7 +1779,6 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
   </div>
 
-  <!-- 轻提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1998,66 +1816,13 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
           if (!navigator.clipboard) return;
           navigator.clipboard.writeText(vtoPrompt.textContent).then(() => {
             copyPromptBtn.textContent = '已复制 ✓';
-            copyPromptBtn.classList.add('copied');
             showToast('提示词结构已复制');
-            setTimeout(() => { copyPromptBtn.textContent = '复制片段'; copyPromptBtn.classList.remove('copied'); }, 1800);
+            setTimeout(() => { copyPromptBtn.textContent = '复制片段'; }, 1800);
           });
         });
       }
 
-      /* 2. Hero Live Visual Stage Switcher (auto-cycles calmly, pauses on hover) */
-      const HERO_SLIDES = [
-        { src: './assets/vto-new-1.jpg', title: '01 · Aii Studio 虚拟试穿', sub: '海边女装实拍 · 印花/蕾丝/强日光自然融合', href: '#vto', ui: false },
-        { src: './assets/vision-sop-rendered.png', title: '02 · Vision SOP 长录屏精炼', sub: '渲染 0:44 紧凑媒体 + 操作前/中/后三帧 SOP', href: '#vision-sop', ui: true },
-        { src: './assets/life-scribe-mobile.png', title: '03 · 生平（life-scribe）', sub: '本地加密私书 · 三星 Note9 真机与 macOS .dmg', href: '#life-scribe', ui: false },
-        { src: './assets/lan-bridge-architecture.png', title: '05 · LAN AI Bridge', sub: '纯标准库零依赖 · 模块架构与会话实时审计', href: '#lan-ai-bridge', ui: true }
-      ];
-      const stageImg = document.getElementById('stage-img');
-      const stageTitle = document.getElementById('stage-title');
-      const stageSub = document.getElementById('stage-sub');
-      const stageLink = document.getElementById('stage-link');
-      const stageBtns = Array.from(document.querySelectorAll('[data-stage]'));
-      const heroStage = document.getElementById('hero-stage');
-      let curStage = 0;
-      let stagePaused = false;
-
-      function setHeroSlide(idx) {
-        const s = HERO_SLIDES[idx];
-        if (!s || !stageImg) return;
-        curStage = idx;
-        stageBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
-        stageImg.classList.add('switching');
-        setTimeout(() => {
-          stageImg.src = s.src;
-          stageImg.classList.toggle('fit-ui', s.ui);
-          if (stageTitle) stageTitle.textContent = s.title;
-          if (stageSub) stageSub.textContent = s.sub;
-          if (stageLink) stageLink.setAttribute('href', s.href);
-          const done = () => stageImg.classList.remove('switching');
-          if (stageImg.complete) requestAnimationFrame(done);
-          else stageImg.onload = done;
-        }, 170);
-      }
-
-      stageBtns.forEach((b) => {
-        b.addEventListener('click', () => setHeroSlide(Number(b.getAttribute('data-stage'))));
-      });
-      document.getElementById('stage-main')?.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        const target = document.querySelector(HERO_SLIDES[curStage].href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-      heroStage?.addEventListener('mouseenter', () => { stagePaused = true; });
-      heroStage?.addEventListener('mouseleave', () => { stagePaused = false; });
-      if (!reducedMotion && !isPrint) {
-        setInterval(() => {
-          if (!stagePaused && window.scrollY < 500) {
-            setHeroSlide((curStage + 1) % HERO_SLIDES.length);
-          }
-        }, 4600);
-      }
-
-      /* 3. Smooth Hero number count-up (always snap to exact value on print) */
+      /* 2. Count-up numbers (snap cleanly on print) */
       const countEls = Array.from(document.querySelectorAll('[data-count]'));
       function snapCounts() {
         countEls.forEach((el) => {
@@ -2072,7 +1837,7 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
           const target = Number(el.getAttribute('data-count'));
           const suffix = el.getAttribute('data-suffix') || '';
           const start = performance.now();
-          const dur = 850;
+          const dur = 880;
           function tick(now) {
             if (window.matchMedia('print').matches) { snapCounts(); return; }
             const t = Math.min(1, (now - start) / dur);
@@ -2084,8 +1849,8 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
         });
       }
 
-      /* 4. Scroll Reveal */
-      const reveals = document.querySelectorAll('[data-reveal]');
+      /* 3. Scroll Reveal */
+      const revealEls = document.querySelectorAll('[data-reveal], [data-scale-reveal]');
       if ('IntersectionObserver' in window && !reducedMotion && !isPrint) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -2095,18 +1860,19 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
             }
           });
         }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
-        reveals.forEach((el) => io.observe(el));
+        revealEls.forEach((el) => io.observe(el));
       } else {
-        reveals.forEach((el) => el.classList.add('in-view'));
+        revealEls.forEach((el) => el.classList.add('in-view'));
       }
 
-      /* 5. Progress bar + floating nav scroll-spy + Note9 gentle parallax */
+      /* 4. Topbar auto light/dark glass switch + scroll progress + scroll-spy + Note9 parallax */
+      const topbar = document.getElementById('topbar');
       const progressFill = document.getElementById('progress-fill');
-      const floatNav = document.getElementById('float-nav');
       const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
-      const sections = navLinks
+      const navSections = navLinks
         .map((a) => ({ link: a, el: document.getElementById(a.getAttribute('data-nav')) }))
         .filter((s) => s.el);
+      const darkSections = Array.from(document.querySelectorAll('[data-dark-section]'));
       const lsPhone = document.getElementById('ls-phone');
 
       let ticking = false;
@@ -2116,21 +1882,29 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progressFill) progressFill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
 
-        if (floatNav) {
-          floatNav.classList.toggle('visible', y > 460);
-          let cur = sections[0];
-          const probe = y + window.innerHeight * 0.34;
-          for (const s of sections) {
-            if (s.el.offsetTop <= probe) cur = s;
-          }
-          sections.forEach((s) => s.link.classList.toggle('active', s === cur));
+        // Auto-invert topbar when over pure-black Lapwing section
+        if (topbar) {
+          const inDark = darkSections.some((sec) => {
+            const r = sec.getBoundingClientRect();
+            return r.top <= 42 && r.bottom >= 42;
+          });
+          topbar.classList.toggle('dark-mode', inDark);
         }
 
-        if (lsPhone && !reducedMotion && window.innerWidth > 720) {
+        // Scroll-spy active pill
+        let cur = null;
+        const probe = y + window.innerHeight * 0.34;
+        for (const s of navSections) {
+          if (s.el.offsetTop <= probe) cur = s;
+        }
+        navSections.forEach((s) => s.link.classList.toggle('active', s === cur));
+
+        // Gentle parallax on Samsung Note9 device
+        if (lsPhone && !reducedMotion && window.innerWidth > 720 && lsPhone.classList.contains('in-view')) {
           const r = lsPhone.getBoundingClientRect();
           const vh = window.innerHeight;
           if (r.bottom > 0 && r.top < vh) {
-            const shift = Math.max(-14, Math.min(14, ((r.top + r.height * 0.5 - vh * 0.5) / vh) * 24));
+            const shift = Math.max(-16, Math.min(16, ((r.top + r.height * 0.5 - vh * 0.5) / vh) * 28));
             lsPhone.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
           }
         }
@@ -2141,16 +1915,14 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
       }, { passive: true });
       onScroll();
 
-      /* 6. Pointer 3D tilt (VTO cards) + warm radial sheen (Huashi work cards) */
+      /* 5. Subtle 3D tilt (VTO cards) + monochrome radial spotlight (Huashi cards) */
       if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('[data-tilt]').forEach((card) => {
-          const isMid = card === card.parentElement?.children[1];
           card.addEventListener('mousemove', (e) => {
             const r = card.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - 0.5;
             const py = (e.clientY - r.top) / r.height - 0.5;
-            const baseY = isMid ? -15 : -6;
-            card.style.transform = 'translateY(' + baseY + 'px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 4.5).toFixed(2) + 'deg)';
+            card.style.transform = 'translateY(-6px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 4).toFixed(2) + 'deg)';
           });
           card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
@@ -2164,17 +1936,17 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
         });
       }
 
-      /* 7. Sliding Pill Tab Engine */
+      /* 6. Apple Segmented Sliding Pill */
       function positionPill(group) {
-        const pill = group.querySelector('.tab-pill');
+        const pill = group.querySelector('.seg-pill');
         const active = group.querySelector('button.active');
         if (!pill || !active) return;
         pill.style.width = active.offsetWidth + 'px';
-        pill.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
+        pill.style.transform = 'translateX(' + (active.offsetLeft - 4) + 'px)';
       }
 
-      const tabGroups = Array.from(document.querySelectorAll('.tab-switch'));
-      const syncAllPills = () => tabGroups.forEach(positionPill);
+      const segGroups = Array.from(document.querySelectorAll('.seg-control'));
+      const syncAllPills = () => segGroups.forEach(positionPill);
       window.addEventListener('load', syncAllPills);
       window.addEventListener('resize', syncAllPills);
       requestAnimationFrame(syncAllPills);
@@ -2208,19 +1980,19 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
 
       const VTO_SETS = {
         resort: {
-          bar: '商业虚拟试穿实拍成图（印花/烫钻/蕾丝细节与实景光影融合 · 点击任意图放大）',
+          bar: '商业虚拟试穿实拍成图 · 点击任意照片可全屏查看细节',
           items: [
-            { src: './assets/vto-new-1.jpg', cap: '沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原' },
-            { src: './assets/vto-new-2.jpg', cap: '热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合' },
-            { src: './assets/vto-new-3.jpg', cap: '椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感' }
+            { src: './assets/vto-new-1.jpg', cap: '沙滩外景 · 星星字母印花一字肩与蕾丝纹理' },
+            { src: './assets/vto-new-2.jpg', cap: '热带草坪 · 浅蓝双猫烫钻与强日光阴影融合' },
+            { src: './assets/vto-new-3.jpg', cap: '椰林木屋 · 碎花连衣裙蕾丝领口与收腰丝带' }
           ]
         },
         cn: {
-          bar: '秋冬同款跨场景套图（同人同款从棚拍迁移到石阶/街景）',
+          bar: '秋冬同款跨场景套图 · 棚拍与自然光外景服装一致性',
           items: [
-            { src: './assets/vto-cn-1.jpg', cap: '棚拍对镜 — 藏蓝衬衫、灰针织披肩与格纹斜挎包基准造型' },
-            { src: './assets/vto-cn-2.jpg', cap: '石阶外景 — 同套服装与人物迁移到自然光街景' },
-            { src: './assets/vto-cn-3.jpg', cap: '街头近景 — 保持面料垂感、包扣纹路与日常手持道具衔接' }
+            { src: './assets/vto-cn-1.jpg', cap: '棚拍对镜 · 藏蓝衬衫、灰针织披肩与格纹包' },
+            { src: './assets/vto-cn-2.jpg', cap: '石阶外景 · 同套服装与人物自然光迁移' },
+            { src: './assets/vto-cn-3.jpg', cap: '街头近景 · 面料垂感、包扣纹路与细节衔接' }
           ]
         }
       };
@@ -2257,7 +2029,7 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
         });
       });
 
-      /* 8. Cinematic Lightbox */
+      /* 7. Lightbox */
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lb-img');
       const lbCap = document.getElementById('lb-cap');
