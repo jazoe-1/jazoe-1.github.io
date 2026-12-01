@@ -2057,18 +2057,27 @@ Virtual try-on: Dress <span class="kw">image1:[MODEL]</span> in <span class="kw"
         }, 4600);
       }
 
-      /* 3. Smooth Hero number count-up */
-      if (!reducedMotion && !isPrint) {
-        document.querySelectorAll('[data-count]').forEach((el) => {
+      /* 3. Smooth Hero number count-up (always snap to exact value on print) */
+      const countEls = Array.from(document.querySelectorAll('[data-count]'));
+      function snapCounts() {
+        countEls.forEach((el) => {
+          const target = Number(el.getAttribute('data-count'));
+          const suffix = el.getAttribute('data-suffix') || '';
+          el.textContent = target.toLocaleString('en-US') + suffix;
+        });
+      }
+      window.addEventListener('beforeprint', snapCounts);
+      if (!reducedMotion && !isPrint && !navigator.webdriver) {
+        countEls.forEach((el) => {
           const target = Number(el.getAttribute('data-count'));
           const suffix = el.getAttribute('data-suffix') || '';
           const start = performance.now();
-          const dur = 950;
+          const dur = 850;
           function tick(now) {
+            if (window.matchMedia('print').matches) { snapCounts(); return; }
             const t = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - t, 3);
-            const val = Math.round(target * eased);
-            el.textContent = val.toLocaleString('en-US') + suffix;
+            el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
             if (t < 1) requestAnimationFrame(tick);
           }
           requestAnimationFrame(tick);
