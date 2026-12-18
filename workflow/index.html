@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>钟国发 — AI 应用开发、工作流编排与效果评测作品集</title>
-  <meta name="description" content="钟国发作品集（电商/互联网内部 AI 工作流与评测方向）：Aii Studio 批量商拍工作台、Dify/RAG 落地与模型速度评测排错、Vision SOP 与 LAN AI Bridge。" />
+  <meta name="description" content="钟国发作品集（电商/互联网内部 AI 工作流与评测方向）：Aii Studio 批量商拍工作台、Dify/RAG 落地与模型速度评测排错、Vision SOP 内部交接工作台。" />
   <style>
     :root {
       --bg: #ffffff;
@@ -49,7 +49,7 @@
       padding: 0 28px;
     }
 
-    /* ==================== APPLE FROSTED GLOBAL BAR ==================== */
+    
     .topbar {
       position: fixed;
       top: 0;
@@ -212,7 +212,7 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
-    /* ==================== MOTION SYSTEM ==================== */
+    
     @keyframes keynoteIn {
       from { opacity: 0; transform: translateY(22px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -242,7 +242,7 @@
       transform: translateY(0) scale(1);
     }
 
-    /* ==================== SECTION 0: MINIMAL PERSONAL HERO ==================== */
+    
     .hero {
       padding: 108px 0 64px;
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 68%, #f5f5f7 100%);
@@ -396,7 +396,7 @@
     /* Hero Preview Triptych — visual work leads the first viewport */
     .hero-triptych {
       display: grid;
-      grid-template-columns: 1.04fr 1.44fr 1.12fr;
+      grid-template-columns: 1.0fr 1.54fr 1.0fr;
       gap: 18px;
       height: 410px;
       animation: keynoteIn 0.88s var(--ease) 120ms both;
@@ -457,7 +457,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* ==================== FULL-SCREEN APPLE PRODUCT SECTIONS ==================== */
+    
     .stage {
       padding: 120px 0;
       scroll-margin-top: 52px;
@@ -545,7 +545,7 @@
     }
     .spec-link:hover { opacity: 0.65; }
 
-    /* ==================== 01. VTO FULL-BLEED LOOKBOOK ==================== */
+    
     .vto-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -734,7 +734,7 @@
       text-align: center;
     }
 
-    /* ==================== 02 & 05. APPLE SOFTWARE DISPLAY FRAME ==================== */
+    
     .device-frame {
       border-radius: 22px;
       overflow: hidden;
@@ -828,7 +828,7 @@
       line-height: 1.68;
     }
 
-    /* ==================== 03. LIFE-SCRIBE MULTI-DEVICE CONTINUITY STAGE ==================== */
+    
     .ecosystem-grid {
       display: grid;
       grid-template-columns: 3.1fr 1fr;
@@ -859,7 +859,7 @@
       box-shadow: 0 42px 74px -16px rgba(0, 0, 0, 0.46);
     }
 
-    /* ==================== 04. LAPWING PURE BLACK APPLE PRO STAGE ==================== */
+    
     .pro-stage-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -961,7 +961,7 @@
       line-height: 1.72;
     }
 
-    /* ==================== 06. HUASHI HR-FIRST 2×2 BENTO ==================== */
+    
     .bento-2x2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1089,7 +1089,7 @@
       color: #ffffff;
     }
 
-    /* ==================== CLOSING CTA FOOTER ==================== */
+    
     .closing {
       padding: 88px 0 72px;
       text-align: center;
@@ -1119,7 +1119,7 @@
 
     .closing-meta a { color: var(--ink); text-decoration: none; }
 
-    /* ==================== CINEMATIC LIGHTBOX ==================== */
+    
     .lightbox {
       position: fixed;
       inset: 0;
@@ -1222,7 +1222,7 @@
       .js-ready [data-reveal], .js-ready [data-scale-reveal] { opacity: 1 !important; transform: none !important; }
     }
 
-    /* ==================== CLEAN 4-PAGE A4 PRINT STYLESHEET ==================== */
+    
     @media print {
       @page { size: A4; margin: 11mm 13mm; }
       body { background: #fff !important; font-size: 9.6px; line-height: 1.54; color: #1d1d1f; }
@@ -1262,7 +1262,7 @@
       .device-frame { border-radius: 8px; width: fit-content; max-width: 100%; margin: 0 auto; }
       .ecosystem-grid .device-frame { width: 100%; }
       .device-bar { display: none; }
-      .device-screen img { max-height: 58mm; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+      .device-screen img { max-height: 54mm; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
       .ecosystem-grid .device-screen img { width: 100%; height: auto; max-height: 64mm; }
       .digest-row { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin-top: 8px; }
       .digest-card { padding: 7px 9px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1302,22 +1302,14 @@
   </style>
 </head>
 <body>
-
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a class="tb-brand" href="#top">
-        <img src="../assets/avatar.png" alt="钟国发" />
-        <span>钟国发</span>
-      </a>
-
+      <a class="tb-brand" href="#top"><img src="../assets/avatar.png" alt="钟国发" /><span>钟国发</span></a>
       <nav class="tb-nav" aria-label="作品导航">
         <a href="#vto" data-nav="vto">Aii Studio</a>
-        <a href="#work-log" data-nav="work-log">工作流与评测</a>
+        <a href="#work-log" data-nav="work-log">Dify 与 AI 评测</a>
         <a href="#vision-sop" data-nav="vision-sop">Vision SOP</a>
-        <a href="#lan-ai-bridge" data-nav="lan-ai-bridge">LAN Bridge</a>
-        <a href="#lapwing" data-nav="lapwing">3D 探索</a>
       </nav>
-
       <div class="tb-actions">
         <button type="button" class="tb-link" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
         <a class="tb-link" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -1339,10 +1331,9 @@
             </div>
           </div>
           <p class="hero-bio">
-            从 ComfyUI 本地生图摸清瓶颈后，转向云端生图模型与自建批量工作台，帮淘宝服饰商家累计跑通 <strong>10,000+</strong> 商业商品图；在公司从 Dify 工作流编排做到 Python 轻量服务落地，熟悉企业 RAG 文档切分、解析排错与大模型速度评测，也独立做了多模态交接台 <strong>Vision SOP</strong> 与代码协作工具 <strong>LAN AI Bridge</strong>。
+            专注企业内部 AI 提效与多模态工作流落地：从 ComfyUI 转向云端生图模型与自建批量工作台，帮淘宝服饰商家累计跑通 <strong>10,000+</strong> 商业商品图；在公司负责 Dify 工作流编排、Python 轻量服务、RAG 文档解析与大模型速度评测排错，也独立做了纯 CPU 离线多模态交接台 <strong>Vision SOP</strong>。
           </p>
         </div>
-
         <div class="hero-side">
           <div class="hero-meta-row">
             <button type="button" class="hero-inline-link" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
@@ -1352,7 +1343,7 @@
             <a class="hero-inline-link" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
           <div class="hero-cta">
-            <a class="btn-black" href="#vto">浏览商拍与工具 ↓</a>
+            <a class="btn-black" href="#vto">看商拍成图 ↓</a>
             <a class="btn-light" href="#work-log">Dify 与评测记录</a>
           </div>
         </div>
@@ -1360,16 +1351,16 @@
 
       <div class="hero-triptych">
         <a class="ht-card photo" href="#vto">
-          <img src="../assets/vto-new-1.jpg" alt="Aii Studio 商业虚拟试穿成图" />
-          <span class="ht-label">01 · Aii Studio 商拍工作台</span>
+          <img src="../assets/vto-new-1.jpg" alt="Aii Studio 海边女装虚拟试穿成图" />
+          <span class="ht-label">01 · Aii Studio 批量商拍</span>
         </a>
         <a class="ht-card ui" href="#vision-sop">
-          <img src="../assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP" />
-          <span class="ht-label">03 · Vision SOP 录屏精炼台</span>
+          <img src="../assets/vision-sop-rendered.png" alt="Vision SOP 紧凑媒体与三帧 SOP" />
+          <span class="ht-label">03 · Vision SOP 内部交接工作台</span>
         </a>
-        <a class="ht-card ui" href="#lan-ai-bridge">
-          <img src="../assets/lan-bridge-architecture.png" alt="LAN AI Bridge 代码架构阅读器" />
-          <span class="ht-label">04 · LAN Bridge 架构阅读器</span>
+        <a class="ht-card photo" href="#vto">
+          <img src="../assets/vto-cn-1.jpg" alt="Aii Studio 棚拍同款虚拟试穿成图" />
+          <span class="ht-label">01 · 跨场景多机位套图</span>
         </a>
       </div>
     </div>
@@ -1530,7 +1521,7 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
   <section class="stage light" id="vision-sop">
     <div class="container">
       <div class="stage-header" data-reveal>
-        <span class="eyebrow">03 · 多模态工作流与离线工具</span>
+        <span class="eyebrow">03 · 内部提效 · 多模态工作流原型</span>
         <h2 class="stage-title">Vision SOP 长录屏精炼与项目交接台</h2>
         <p class="stage-lead">
           把 GitHub 仓库、文档和长操作录屏汇总到同一个交接工作区。支持本地纯 CPU 自动精炼录屏（剔除静态等待且保留完整讲解），生成带出处引用与操作前/中/后三帧对照的 SOP，并可一键分享给接手人。
@@ -1580,133 +1571,16 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
       </div>
     </div>
   </section>
-  <section class="stage alt print-break" id="lan-ai-bridge">
-    <div class="container">
-      <div class="stage-header" data-reveal>
-        <span class="eyebrow">04 · AI 编程协作与代码理解工具</span>
-        <h2 class="stage-title">LAN AI Bridge 跨机协作工具集</h2>
-        <p class="stage-lead">
-          纯 Python 标准库开发的跨机 AI 编程协作工具集（零第三方依赖），包含局域网只读 MCP 文件桥、跟随 Codex / Claude 会话实时展示模块架构与改动的本地阅读器，以及源码出处核验工具。
-        </p>
-        <div class="spec-row">
-          <span class="spec-chip"><strong>Python 3.12+ 纯标准库零依赖</strong></span>
-          <span class="spec-chip"><strong>MCP 协议 + AST 静态分析</strong></span>
-          <span class="spec-chip"><a class="spec-link" href="https://github.com/jazoe-1/lan-ai-bridge" target="_blank" rel="noreferrer">github.com/jazoe-1/lan-ai-bridge ↗</a></span>
-        </div>
-      </div>
-
-      <div class="device-frame" data-scale-reveal>
-        <div class="device-bar">
-          <span class="mono-dots"><i></i><i></i><i></i></span>
-          <span class="device-url">127.0.0.1:8765 · Agent Explain 本地实时网页</span>
-          <span style="width:36px"></span>
-        </div>
-        <div class="device-screen" data-zoom="../assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图 — 静态扫描源码入口与模块依赖关系">
-          <img id="lan-img" src="../assets/lan-bridge-architecture.png" alt="Agent Explain 项目架构与模块协作界面" />
-          <span class="zoom-hint">点击放大</span>
-        </div>
-      </div>
-
-      <div class="stage-controls" data-reveal style="--d:80ms">
-        <span class="stage-caption" id="lan-cap">项目架构与模块协作视图 — 静态扫描源码入口与依赖关系</span>
-        <div class="seg-control">
-          <span class="seg-pill" aria-hidden="true"></span>
-          <button type="button" class="active" data-sw="lan-img" data-ct="lan-cap" data-src="../assets/lan-bridge-architecture.png" data-cap="项目架构与模块协作视图 — 静态扫描源码入口与依赖关系">模块架构</button>
-          <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="../assets/lan-bridge-flow.png" data-cap="业务流程视图 — 自动梳理文档主流程与代码入口对照">业务流程</button>
-          <button type="button" data-sw="lan-img" data-ct="lan-cap" data-src="../assets/lan-bridge-overview.png" data-cap="实时工作概览 — 跟随 Codex/Claude 会话自动记录文件改动与测试结果">实时概览</button>
-        </div>
-      </div>
-
-      <div class="digest-row" data-reveal style="--d:105ms">
-        <div class="digest-card">
-          <h4>只读局域网 MCP 文件桥</h4>
-          <p>纯标准库提供目录/搜索/分页读取接口，严格路径白名单与只读权限，便于内网安全排查。</p>
-        </div>
-        <div class="digest-card">
-          <h4>Agent Explain 实时阅读器</h4>
-          <p>自动解析 Codex / Claude Code 会话与静态依赖图，同步展示改了什么、为什么改与测试结果。</p>
-        </div>
-        <div class="digest-card">
-          <h4>简历与交付源码溯源</h4>
-          <p>自动扫描真实项目仓库，把每条交付成果锚定到具体提交、代码文件与测试记录，杜绝凭空编造。</p>
-        </div>
-      </div>
-
-      <div class="tech-drawer" data-reveal style="--d:130ms">
-        <div class="tech-drawer-head">
-          <span class="mono">$ python3 plugins/agent-explain-tui/web_app.py . --assistant codex</span>
-          <button type="button" class="copy-mini" data-copy="python3 plugins/agent-explain-tui/web_app.py . --assistant codex" data-toast="启动命令已复制">复制命令</button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="stage dark" id="lapwing" data-dark-section>
-    <div class="container-wide">
-      <div class="stage-header" data-reveal>
-        <span class="eyebrow">05 · 业余长期自驱 · 3D 交互探索</span>
-        <h2 class="stage-title">Lapwing 本地 3D 对话角色系统</h2>
-        <p class="stage-lead">
-          业余持续打磨的 3D 对话交互原型：完整跑通记忆管线（SQLite + 审查模型 + ChromaDB）、多款语音 TTS 效果对比与口型同步、VRM / SMPL-X 骨骼与神经动作生成选型，以实时 WebSocket 驱动 Unity 角色全身与表情联动。
-        </p>
-        <div class="spec-row">
-          <span class="spec-chip"><strong>记忆管线</strong> SQLite + 审查模型 + ChromaDB</span>
-          <span class="spec-chip"><strong>TTS 选型</strong> + 表情口型同步</span>
-          <span class="spec-chip"><strong>VRM / SMPL-X</strong> 骨骼动作 + Unity 实机驱动</span>
-        </div>
-      </div>
-
-      <div class="pro-stage-grid">
-        <div class="pro-video-box" data-scale-reveal>
-          <video autoplay loop muted playsinline poster="../assets/lapwing-poster.png">
-            <source src="../assets/lapwing-motion.mp4" type="video/mp4" />
-          </video>
-          <img class="video-print-fallback" src="../assets/lapwing-poster.png" alt="Lapwing Unity 实机画面" />
-          <div class="pro-video-foot">
-            <span>Unity 原窗实录</span>
-            <span>10s 静音循环</span>
-          </div>
-        </div>
-
-        <div data-reveal style="--d:100ms">
-          <div class="pro-stats">
-            <div class="pro-stat">
-              <div class="v">记忆管线</div>
-              <div class="k">SQLite + 审查模型 + Chroma 长期记忆</div>
-            </div>
-            <div class="pro-stat">
-              <div class="v">消除跳手</div>
-              <div class="k">手臂碰撞躯干后平滑归还无撕裂</div>
-            </div>
-            <div class="pro-stat">
-              <div class="v">口型同步</div>
-              <div class="k">TTS 选型与中文词外音素对齐修复</div>
-            </div>
-          </div>
-
-          <div class="pro-cases">
-            <div class="pro-case">
-              <h4>动作体验调优 · 解决手臂碰撞躯干导致的画面跳手</h4>
-              <p>神经生成姿态触发碰撞时，旧逻辑直接弹回待机姿态导致手臂大幅跳变。改为保留上一安全姿态并平滑过渡归还，消除了穿模后的闪跳观感。</p>
-            </div>
-            <div class="pro-case">
-              <h4>语音交互排错 · 修复普通话词外音素导致的整句静音</h4>
-              <p>面对 <code>uai1</code> 等超出声学词表的普通话音素，按拼音字典自动拆解映射并重跑对齐，彻底解决长句口型突然卡死静音的问题。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer class="closing">
     <div class="container">
       <h2 data-reveal>所有作品均支持面试现场演示</h2>
-      <p data-reveal style="--d:60ms">深圳 / 广州 · AI 应用开发、工作流编排与效果评测 · 欢迎直接沟通具体业务</p>
+      <p data-reveal style="--d:60ms">深圳 / 广州 · 电商与互联网内部 AI 应用、工作流编排与效果评测</p>
       <div class="hero-cta" data-reveal style="--d:110ms">
         <button type="button" class="btn-black" data-copy="15622294127" data-toast="手机号 15622294127 已复制">复制手机：15622294127</button>
         <a class="btn-light" href="mailto:1875150694@qq.com">发邮件：1875150694@qq.com</a>
         <a class="btn-light" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <button type="button" class="btn-light no-print" onclick="window.print()">打印 / 保存 PDF</button>
+        <button type="button" class="btn-light no-print" onclick="window.print()">打印 / 保存 2 页 PDF</button>
       </div>
       <div class="closing-meta">
         钟国发 · 深圳职业技术学院 2026 届（大专）· 15622294127 ·
@@ -1827,7 +1701,7 @@ Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print 
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progressFill) progressFill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
 
-        // Auto-invert topbar when over pure-black Lapwing section
+        // Auto-invert topbar when over pure-black dark section
         if (topbar) {
           const inDark = darkSections.some((sec) => {
             const r = sec.getBoundingClientRect();
