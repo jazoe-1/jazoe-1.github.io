@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钟国发 — AI 交互产品原型、3D 角色与多模态作品集</title>
+  <meta name="description" content="钟国发作品集（AI 陪伴/虚拟人/AI 硬件/游戏 AI 交互方向）：Lapwing 本地 3D 对话角色、生平跨端私书、Aii Studio 多模态工作台、Vision SOP 与企业 Dify/Python 落地。" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f5f5f7;
+      --ink: #1d1d1f;
+      --body: #424245;
+      --muted: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --dark: #000000;
+      --dark-surface: #111113;
+      --dark-line: rgba(255, 255, 255, 0.12);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .container-wide {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ==================== APPLE FROSTED GLOBAL BAR ==================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: background 0.38s var(--ease), border-color 0.38s var(--ease), color 0.38s var(--ease);
+    }
+
+    .topbar.dark-mode {
+      background: rgba(12, 12, 14, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tb-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 0.3s var(--ease);
+    }
+
+    .topbar.dark-mode .tb-brand { color: #f5f5f7; }
+
+    .tb-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .tb-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tb-nav a {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.24s var(--ease), background 0.24s var(--ease);
+      white-space: nowrap;
+    }
+
+    .tb-nav a:hover { color: var(--ink); }
+    .tb-nav a.active {
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.06);
+      font-weight: 500;
+    }
+
+    .topbar.dark-mode .tb-nav a { color: rgba(245, 245, 247, 0.62); }
+    .topbar.dark-mode .tb-nav a:hover { color: #ffffff; }
+    .topbar.dark-mode .tb-nav a.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tb-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.22s;
+    }
+
+    .tb-link:hover { color: var(--ink); }
+    .topbar.dark-mode .tb-link { color: rgba(245, 245, 247, 0.65); }
+    .topbar.dark-mode .tb-link:hover { color: #fff; }
+
+    .tb-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.24s var(--spring), background 0.24s var(--ease), color 0.24s var(--ease);
+    }
+
+    .tb-pill:hover { transform: scale(1.03); background: #000000; }
+    .topbar.dark-mode .tb-pill { background: #f5f5f7; color: #000000; }
+
+    .progress-bar {
+      position: fixed;
+      top: 51px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      z-index: 81;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: background 0.35s var(--ease);
+      will-change: transform;
+    }
+
+    .topbar.dark-mode + .progress-bar .progress-fill { background: #ffffff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 130;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(29, 29, 31, 0.94);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 13px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      transform: translateX(-50%) translateY(16px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease), transform 0.34s var(--spring);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+    /* ==================== MOTION SYSTEM ==================== */
+    @keyframes keynoteIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-ready [data-reveal].in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready [data-scale-reveal] {
+      opacity: 0;
+      transform: translateY(42px) scale(0.955);
+      transition: opacity 0.95s var(--ease), transform 0.95s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-ready [data-scale-reveal].in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==================== SECTION 0: MINIMAL PERSONAL HERO ==================== */
+    .hero {
+      padding: 108px 0 64px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 68%, #f5f5f7 100%);
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 42px;
+      animation: keynoteIn 0.72s var(--ease) both;
+    }
+
+    .hero-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-id img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-role {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .hero-bio {
+      font-size: clamp(16px, 1.45vw, 18px);
+      font-weight: 400;
+      color: var(--body);
+      max-width: 720px;
+      line-height: 1.72;
+    }
+
+    .hero-bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .hero-inline-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--body);
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .hero-inline-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--line-strong);
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .closing .hero-cta {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .btn-black {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), background 0.22s var(--ease), box-shadow 0.28s var(--ease);
+    }
+
+    .btn-black:hover {
+      background: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.34);
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), border-color 0.22s, background 0.22s;
+    }
+
+    .btn-light:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Preview Triptych — visual work leads the first viewport */
+    .hero-triptych {
+      display: grid;
+      grid-template-columns: 0.86fr 1.48fr 1.06fr;
+      gap: 18px;
+      height: 410px;
+      animation: keynoteIn 0.88s var(--ease) 120ms both;
+    }
+
+    .ht-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.16);
+      text-decoration: none;
+      display: block;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+
+    .ht-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 34px 66px -24px rgba(0, 0, 0, 0.24);
+    }
+
+    .ht-card.dark { background: #000000; border-color: rgba(255, 255, 255, 0.08); }
+
+    .ht-card img,
+    .ht-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .ht-card.photo img { object-position: top center; }
+    .ht-card.ui img { object-position: left top; }
+    .ht-card.dark video { object-position: center 46%; }
+    .ht-card:hover img,
+    .ht-card:hover video { transform: scale(1.035); }
+
+    .ht-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .ht-card.dark .ht-label {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==================== FULL-SCREEN APPLE PRODUCT SECTIONS ==================== */
+    .stage {
+      padding: 120px 0;
+      scroll-margin-top: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage.light { background: var(--bg); }
+    .stage.alt   { background: var(--bg-alt); }
+    .stage.dark  {
+      background: var(--dark);
+      color: #f5f5f7;
+      border-bottom-color: var(--dark-line);
+    }
+
+    .stage-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .stage.dark .eyebrow { color: rgba(245, 245, 247, 0.56); }
+
+    .stage-title {
+      font-size: clamp(32px, 4.1vw, 50px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .stage.dark .stage-title { color: #ffffff; }
+
+    .stage-lead {
+      font-size: clamp(16px, 1.45vw, 18.5px);
+      color: var(--muted);
+      line-height: 1.68;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .stage.dark .stage-lead { color: rgba(245, 245, 247, 0.72); }
+
+    /* Crisp monochrome spec row */
+    .spec-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .spec-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--body);
+      background: rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .spec-chip strong { color: var(--ink); font-weight: 600; }
+    .stage.alt .spec-chip { background: #ffffff; border-color: var(--line); }
+    .stage.dark .spec-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(245, 245, 247, 0.8);
+    }
+    .stage.dark .spec-chip strong { color: #ffffff; }
+
+    .spec-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line-strong);
+      transition: opacity 0.2s;
+    }
+    .spec-link:hover { opacity: 0.65; }
+
+    /* ==================== 01. VTO FULL-BLEED LOOKBOOK ==================== */
+    .vto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      perspective: 1200px;
+    }
+
+    .vto-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.18);
+      cursor: zoom-in;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.34s var(--ease);
+      will-change: transform;
+    }
+
+    .vto-card:hover {
+      box-shadow: 0 34px 66px -24px rgba(0, 0, 0, 0.26);
+    }
+
+    .vto-card.swapping { opacity: 0.2; transform: translateY(10px) scale(0.975) !important; }
+
+    .vto-media {
+      position: relative;
+      overflow: hidden;
+      background: #ececef;
+    }
+
+    .vto-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .vto-card:hover img { transform: scale(1.04); }
+
+    .vto-cap {
+      display: block;
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--body);
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      transition: opacity 0.26s var(--ease), transform 0.3s var(--ease);
+      pointer-events: none;
+    }
+
+    .vto-card:hover .zoom-hint,
+    .device-screen:hover .zoom-hint,
+    .phone-frame:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Controls bar + Apple sliding pill */
+    .stage-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stage-caption {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .seg-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .stage.alt .seg-control { background: rgba(0, 0, 0, 0.07); }
+
+    .seg-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.36s var(--ease), width 0.36s var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .seg-control button {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.24s var(--ease);
+    }
+
+    .seg-control button.active,
+    .seg-control button:hover { color: var(--ink); }
+    .seg-control button.active { font-weight: 600; }
+
+    /* Compact tech details strip below showcase */
+    .tech-drawer {
+      margin-top: 24px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .stage.light .tech-drawer { background: var(--bg-alt); }
+
+    .tech-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      font-size: 13px;
+      color: var(--body);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tech-drawer-head span.mono { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .copy-mini {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .copy-mini:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .mono-code {
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .mono-code .dim { color: var(--muted); }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==================== 02 & 05. APPLE SOFTWARE DISPLAY FRAME ==================== */
+    .device-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      box-shadow:
+        0 34px 70px -30px rgba(0, 0, 0, 0.2),
+        0 6px 20px -8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+
+    .device-frame:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 42px 84px -28px rgba(0, 0, 0, 0.25),
+        0 8px 24px -8px rgba(0, 0, 0, 0.08);
+    }
+
+    .device-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mono-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mono-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.14);
+      display: block;
+    }
+
+    .device-url {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .device-screen {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+
+    .device-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.65s var(--ease), opacity 0.26s var(--ease);
+    }
+
+    .device-screen:hover img { transform: scale(1.012); }
+    .device-screen img.fading { opacity: 0.18; transform: scale(0.99); }
+
+    /* 3-point concise HR digest row below software screen */
+    .digest-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .digest-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+    }
+
+    .stage.alt .digest-card { background: #ffffff; }
+
+    .digest-card h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .digest-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* ==================== 03. LIFE-SCRIBE MULTI-DEVICE CONTINUITY STAGE ==================== */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 3.1fr 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .phone-frame {
+      position: relative;
+      padding: 7px;
+      border-radius: 26px;
+      background: #1d1d1f;
+      box-shadow: 0 32px 64px -18px rgba(0, 0, 0, 0.36);
+      cursor: zoom-in;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+      will-change: transform;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 19px;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-8px) !important;
+      box-shadow: 0 42px 74px -16px rgba(0, 0, 0, 0.46);
+    }
+
+    /* ==================== 04. LAPWING PURE BLACK APPLE PRO STAGE ==================== */
+    .pro-stage-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 44px;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .pro-video-box {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 90px -24px rgba(255, 255, 255, 0.18);
+    }
+
+    .pro-video-box video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-print-fallback {
+      display: none;
+      width: 100%;
+      height: auto;
+    }
+
+    .pro-video-foot {
+      padding: 11px 15px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: rgba(245, 245, 247, 0.62);
+      background: rgba(255, 255, 255, 0.04);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pro-stat {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pro-stat .v {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .pro-stat .k {
+      font-size: 12px;
+      color: rgba(245, 245, 247, 0.56);
+      margin-top: 4px;
+    }
+
+    .pro-cases {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pro-case {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: background 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+
+    .pro-case:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateX(4px);
+    }
+
+    .pro-case h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .pro-case p {
+      font-size: 13.8px;
+      color: rgba(245, 245, 247, 0.72);
+      line-height: 1.72;
+    }
+
+    /* ==================== 06. HUASHI HR-FIRST 2×2 BENTO ==================== */
+    .bento-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .hr-card {
+      position: relative;
+      padding: 30px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+    }
+
+    .hr-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 0, 0, 0.045), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    .hr-card:hover::before { opacity: 1; }
+    .hr-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 26px 52px -24px rgba(0, 0, 0, 0.18);
+    }
+
+    .hc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hc-role {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      color: var(--body);
+      font-weight: 500;
+    }
+
+    .hc-result {
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hc-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--body);
+      margin-bottom: 14px;
+    }
+
+    .hc-pts {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .hc-pts li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.66;
+    }
+
+    .hc-pts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .hc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hc-tags span {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--body);
+      background: var(--bg-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: rgba(0, 0, 0, 0.055);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .stage.dark code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* ==================== CLOSING CTA FOOTER ==================== */
+    .closing {
+      padding: 88px 0 72px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .closing h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .closing p {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .closing-meta {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .closing-meta a { color: var(--ink); text-decoration: none; }
+
+    /* ==================== CINEMATIC LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      cursor: zoom-out;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+    }
+
+    .lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .lightbox img {
+      max-width: min(1180px, 92vw);
+      max-height: 82vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      transform: scale(0.94) translateY(8px);
+      transition: transform 0.36s var(--ease);
+    }
+
+    .lightbox.open img { transform: scale(1) translateY(0); }
+
+    .lb-cap { font-size: 13px; color: rgba(255, 255, 255, 0.84); text-align: center; max-width: 720px; }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lb-nav.show { display: flex; }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .tb-nav { display: none; }
+      .hero-intro { grid-template-columns: 1fr; gap: 18px; }
+      .hero-side { align-items: flex-start; }
+      .hero-meta-row, .hero-cta { justify-content: flex-start; }
+      .hero-triptych { grid-template-columns: 1fr 1fr; height: 300px; }
+      .ht-card:last-child { display: none; }
+      .pro-stage-grid { grid-template-columns: 1fr; gap: 28px; }
+      .pro-video-box { max-width: 320px; margin: 0 auto; }
+      .digest-row { grid-template-columns: 1fr; }
+      .bento-2x2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container, .container-wide { padding: 0 18px; }
+      .hero { padding: 92px 0 56px; }
+      .hero-triptych { grid-template-columns: 1fr; height: 320px; }
+      .ht-card:nth-child(2) { display: none; }
+      .stage { padding: 72px 0; }
+      .vto-grid { grid-template-columns: 1fr; }
+      .ecosystem-grid { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 240px; margin: 0 auto; }
+      .pro-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      .js-ready [data-reveal], .js-ready [data-scale-reveal] { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ==================== CLEAN 4-PAGE A4 PRINT STYLESHEET ==================== */
+    @media print {
+      @page { size: A4; margin: 11mm 13mm; }
+      body { background: #fff !important; font-size: 9.6px; line-height: 1.54; color: #1d1d1f; }
+      .topbar, .progress-bar, .toast, .hero-triptych, .hero-cta, .zoom-hint, .copy-mini, .seg-control, .lightbox, .no-print { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+      .js-ready [data-reveal], .js-ready [data-scale-reveal], [data-reveal], [data-scale-reveal] { opacity: 1 !important; transform: none !important; }
+      .container, .container-wide { max-width: 100%; padding: 0; }
+      .hero { padding: 0 0 12px; background: #fff !important; text-align: left; border-bottom: 1px solid #e5e5e7; }
+      .hero-intro { grid-template-columns: 1fr auto; gap: 16px; margin-bottom: 0; }
+      .hero-id { margin-bottom: 6px; gap: 10px; }
+      .hero-id img { width: 32px; height: 32px; border-radius: 8px; }
+      .hero-name { font-size: 18px; }
+      .hero-role { font-size: 9.2px; margin-top: 1px; }
+      .hero-bio { font-size: 9.4px; line-height: 1.56; max-width: 100%; }
+      .hero-side { gap: 4px; }
+      .hero-meta-row { font-size: 8.8px; gap: 4px 10px; }
+      .hero-inline-link { font-size: 8.8px; }
+      .stage { padding: 10px 0; border-bottom: none; background: #fff !important; page-break-inside: avoid; break-inside: avoid; }
+      .stage.dark { background: #0c0c0e !important; padding: 11px 13px; border-radius: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .stage-header { text-align: left; max-width: 100%; margin: 0 0 10px; }
+      .eyebrow { font-size: 8.8px; margin-bottom: 3px; }
+      .stage-title { font-size: 14px; margin-bottom: 4px; }
+      .stage-lead { font-size: 9.5px; max-width: 100%; margin: 0 0 6px; }
+      .spec-row { justify-content: flex-start; gap: 5px; }
+      .spec-chip { font-size: 8.4px; padding: 2px 8px; }
+      .vto-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; }
+      .vto-card { border-radius: 8px; }
+      .vto-card img { max-height: 58mm; }
+      .vto-cap { padding: 4px 6px; font-size: 8.2px; }
+      .stage-controls { margin-top: 6px; }
+      .stage-caption { font-size: 8.5px; }
+      .tech-drawer { margin-top: 8px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tech-drawer-head { padding: 5px 10px; font-size: 8.5px; }
+      .mono-code { padding: 7px 10px; font-size: 8.2px; line-height: 1.44; }
+      .footnote { text-align: left; font-size: 8.4px; margin-top: 5px; }
+      code { font-size: 0.88em !important; padding: 0 3px !important; }
+      .device-frame { border-radius: 8px; width: fit-content; max-width: 100%; margin: 0 auto; }
+      .ecosystem-grid .device-frame { width: 100%; }
+      .device-bar { display: none; }
+      .device-screen img { max-height: 58mm; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+      .ecosystem-grid .device-screen img { width: 100%; height: auto; max-height: 64mm; }
+      .digest-row { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin-top: 8px; }
+      .digest-card { padding: 7px 9px; border-radius: 8px; background: #f5f5f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .digest-card h4 { font-size: 9.4px; margin-bottom: 2px; }
+      .digest-card p { font-size: 8.4px; line-height: 1.46; }
+      .ecosystem-grid { grid-template-columns: 3.1fr 1fr !important; gap: 10px; }
+      .phone-frame { padding: 3px; border-radius: 10px; transform: none !important; }
+      .phone-frame img { max-height: 56mm; object-fit: contain; border-radius: 7px; }
+      .pro-stage-grid { grid-template-columns: 165px 1fr !important; gap: 16px; }
+      .pro-video-box { border-radius: 10px; }
+      .pro-video-box video { display: none !important; }
+      .video-print-fallback { display: block !important; max-height: 56mm; object-fit: contain; background: #000; }
+      .pro-video-foot { padding: 4px 7px; font-size: 8px; }
+      .pro-stats { gap: 6px; margin-bottom: 8px; grid-template-columns: repeat(3, 1fr) !important; }
+      .pro-stat { padding: 6px 8px; border-radius: 8px; }
+      .pro-stat .v { font-size: 11px; }
+      .pro-stat .k { font-size: 8px; }
+      .pro-cases { gap: 6px; }
+      .pro-case { padding: 7px 9px; border-radius: 8px; }
+      .pro-case h4 { font-size: 9.5px; margin-bottom: 2px; }
+      .pro-case p { font-size: 8.6px; line-height: 1.48; }
+      .bento-2x2 { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+      .hr-card { padding: 9px 11px; border-radius: 9px; gap: 6px; background: #f8f8fa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hc-meta { font-size: 8px; margin-bottom: 3px; }
+      .hc-result { font-size: 10.6px; margin-bottom: 2px; }
+      .hc-name { font-size: 8.8px; margin-bottom: 4px; }
+      .hc-pts { gap: 3px; }
+      .hc-pts li { font-size: 8.2px; line-height: 1.42; padding-left: 10px; }
+      .hc-pts li::before { top: 5.5px; width: 3px; height: 3px; }
+      .hc-tags { padding-top: 6px; gap: 4px; }
+      .hc-tags span { font-size: 8px; padding: 2px 6px; }
+      .print-break { page-break-before: always; break-before: page; }
+      .closing { padding: 10px 0 0; text-align: left; }
+      .closing h2, .closing p, .closing .hero-cta { display: none; }
+      .closing-meta { margin-top: 6px; padding-top: 8px; font-size: 8.6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="tb-brand" href="#top">
+        <img src="../assets/avatar.png" alt="钟国发" />
+        <span>钟国发</span>
+      </a>
+
+      <nav class="tb-nav" aria-label="作品导航">
+        <a href="#lapwing" data-nav="lapwing">Lapwing 3D</a>
+        <a href="#life-scribe" data-nav="life-scribe">生平私书</a>
+        <a href="#vto" data-nav="vto">Aii Studio</a>
+        <a href="#vision-sop" data-nav="vision-sop">Vision SOP</a>
+        <a href="#work-log" data-nav="work-log">工程与排错</a>
+      </nav>
+
+      <div class="tb-actions">
+        <button type="button" class="tb-link" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
+        <a class="tb-link" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button type="button" class="tb-pill no-print" onclick="window.print()">保存 PDF</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <section class="hero" id="top">
+    <div class="container-wide">
+      <div class="hero-intro">
+        <div>
+          <div class="hero-id">
+            <img src="../assets/avatar.png" alt="钟国发" />
+            <div>
+              <h1 class="hero-name">钟国发</h1>
+              <div class="hero-role">AI 交互产品原型 · 效果调优 · AI 应用开发 · 深圳 / 可看广州</div>
+            </div>
+          </div>
+          <p class="hero-bio">
+            业余持续打磨本地 3D 对话角色 <strong>Lapwing</strong>（SQLite + 审查模型 + Chroma 记忆管线、TTS 选型与口型对齐、VRM / SMPL-X 动作调研与 Unity 实机联动）；也做过跨端个人私书 <strong>生平</strong>、累计交付 <strong>10,000+</strong> 商业图的视觉/视频工作台 <strong>Aii Studio</strong>，并在公司具备扎实的 Dify 编排、Python 轻量服务与效果排错经验。
+          </p>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-meta-row">
+            <button type="button" class="hero-inline-link" data-copy="15622294127" data-toast="手机号 15622294127 已复制">15622294127</button>
+            <span>·</span>
+            <a class="hero-inline-link" href="mailto:1875150694@qq.com">1875150694@qq.com</a>
+            <span>·</span>
+            <a class="hero-inline-link" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+          <div class="hero-cta">
+            <a class="btn-black" href="#lapwing">看 3D 交互实录 ↓</a>
+            <a class="btn-light" href="#life-scribe">跨端产品原型</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-triptych">
+        <a class="ht-card dark" href="#lapwing">
+          <video autoplay loop muted playsinline poster="../assets/lapwing-poster.png">
+            <source src="../assets/lapwing-motion.mp4" type="video/mp4" />
+          </video>
+          <span class="ht-label">01 · Lapwing 3D 交互角色</span>
+        </a>
+        <a class="ht-card ui" href="#life-scribe">
+          <img src="../assets/life-scribe-desktop.png" alt="生平本地优先跨端私书界面" />
+          <span class="ht-label">02 · 生平跨端私书原型</span>
+        </a>
+        <a class="ht-card photo" href="#vto">
+          <img src="../assets/vto-new-1.jpg" alt="Aii Studio 多模态视觉试穿成图" />
+          <span class="ht-label">03 · Aii Studio 多模态工作台</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage dark" id="lapwing" data-dark-section>
+    <div class="container-wide">
+      <div class="stage-header" data-reveal>
+        A · 长期自研 · 3D 陪伴与具身交互</span>
+        <h2 class="stage-title">Lapwing 本地 3D 对话角色系统</h2>
+        <p class="stage-lead">
+          业余持续打磨的 3D 对话交互原型：完整跑通记忆管线（SQLite + 审查模型 + ChromaDB）、多款语音 TTS 效果对比与口型同步、VRM / SMPL-X 骨骼与神经动作生成选型，以实时 WebSocket 驱动 Unity 角色全身与表情联动。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>记忆管线</strong> SQLite + 审查模型 + ChromaDB</span>
+          <span class="spec-chip"><strong>TTS 选型</strong> + 表情口型同步</span>
+          <span class="spec-chip"><strong>VRM / SMPL-X</strong> 骨骼动作 + Unity 实机驱动</span>
+        </div>
+      </div>
+
+      <div class="pro-stage-grid">
+        <div class="pro-video-box" data-scale-reveal>
+          <video autoplay loop muted playsinline poster="../assets/lapwing-poster.png">
+            <source src="../assets/lapwing-motion.mp4" type="video/mp4" />
+          </video>
+          <img class="video-print-fallback" src="../assets/lapwing-poster.png" alt="Lapwing Unity 实机画面" />
+          <div class="pro-video-foot">
+            <span>Unity 原窗实录</span>
+            <span>10s 静音循环</span>
+          </div>
+        </div>
+
+        <div data-reveal style="--d:100ms">
+          <div class="pro-stats">
+            <div class="pro-stat">
+              <div class="v">记忆管线</div>
+              <div class="k">SQLite + 审查模型 + Chroma 长期记忆</div>
+            </div>
+            <div class="pro-stat">
+              <div class="v">消除跳手</div>
+              <div class="k">手臂碰撞躯干后平滑归还无撕裂</div>
+            </div>
+            <div class="pro-stat">
+              <div class="v">口型同步</div>
+              <div class="k">TTS 选型与中文词外音素对齐修复</div>
+            </div>
+          </div>
+
+          <div class="pro-cases">
+            <div class="pro-case">
+              <h4>动作体验调优 · 解决手臂碰撞躯干导致的画面跳手</h4>
+              <p>神经生成姿态触发碰撞时，旧逻辑直接弹回待机姿态导致手臂大幅跳变。改为保留上一安全姿态并平滑过渡归还，消除了穿模后的闪跳观感。</p>
+            </div>
+            <div class="pro-case">
+              <h4>语音交互排错 · 修复普通话词外音素导致的整句静音</h4>
+              <p>面对 <code>uai1</code> 等超出声学词表的普通话音素，按拼音字典自动拆解映射并重跑对齐，彻底解决长句口型突然卡死静音的问题。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stage alt" id="life-scribe">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        B · ToC 跨端产品原型与体验打磨</span>
+        <h2 class="stage-title">生平（life-scribe）本地优先个人私书</h2>
+        <p class="stage-lead">
+          本地优先的跨端个人记录与电子书产品（Web / 移动 / macOS），将日常文字、照片与录音整理成册与双面小传。支持完全离线、本地加密与中断恢复，调用 AI 前明示路径按次授权且不覆写原话。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>Web / 移动 / 桌面</strong> 三端一体</span>
+          <span class="spec-chip"><strong>已打包 macOS 安装包</strong> · 安卓真机实测</span>
+          <span class="spec-chip"><a class="spec-link" href="https://github.com/jazoe-1/life-scribe" target="_blank" rel="noreferrer">github.com/jazoe-1/life-scribe ↗</a></span>
+        </div>
+      </div>
+
+      <div class="ecosystem-grid">
+        <div class="device-frame" data-scale-reveal style="--d:20ms">
+          <div class="device-bar">
+            <span class="mono-dots"><i></i><i></i><i></i></span>
+            <span class="device-url">生平 · 桌面端书页与「素材待收好」中断恢复</span>
+            <span style="width:36px"></span>
+          </div>
+          <div class="device-screen" data-zoom="../assets/life-scribe-desktop.png" data-group="ls" data-cap="生平桌面端书页与素材待收好中断恢复（macOS arm64 .dmg）">
+            <img src="../assets/life-scribe-desktop.png" alt="生平桌面端阅读页" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+        </div>
+
+        <div class="phone-frame" id="ls-phone" data-scale-reveal style="--d:140ms" data-zoom="../assets/life-scribe-mobile.png" data-group="ls" data-cap="生平三星 Note9 真机实拍">
+          <img src="../assets/life-scribe-mobile.png" alt="生平三星 Note9 真机实拍" />
+          <span class="zoom-hint">放大</span>
+        </div>
+      </div>
+
+      <div class="digest-row" data-reveal style="--d:110ms">
+        <div class="digest-card">
+          <h4>2 秒切片加密与断电恢复</h4>
+          <p>采集中断后自动进入「素材待收好」供试听确认，真机跑通三星 Note9 拍照与录音恢复。</p>
+        </div>
+        <div class="digest-card">
+          <h4>透明披露、按次授权</h4>
+          <p>每次调用文字/看图/转写前均展示供应商与数据路径，配置变动自动失效旧授权。</p>
+        </div>
+        <div class="digest-card">
+          <h4>AI 草稿永不覆写原话</h4>
+          <p>整理结果与月度双面小传均落入「未校订」层，并保留原始素材引用溯源。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stage light print-break" id="vto">
+    <div class="container-wide">
+      <div class="stage-header" data-reveal>
+        C · 多模态视觉与视频多模型工作台</span>
+        <h2 class="stage-title">Aii Studio（VTO）视觉与试穿工作台</h2>
+        <p class="stage-lead">
+          早期用 ComfyUI / LoRA 摸清本地算力与出图一致性瓶颈后，转向云端生图模型（Gemini / Banana 等）+ 结构化提示词 + 自建 Web 工作台。集成服装提取、多机位试穿、2×2 分块放大、多模型路由与积分计费，累计跑通 10,000+ 淘宝服饰商业成图。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>10,000+</strong> 商业商品图交付</span>
+          <span class="spec-chip"><strong>ComfyUI → 云端批量工作台</strong></span>
+          <span class="spec-chip"><strong>Gemini / Banana / Kling / Runway</strong> 多模型路由</span>
+        </div>
+      </div>
+
+      <div class="vto-grid" id="vto-strip">
+        <div class="vto-card" data-scale-reveal style="--d:0ms" data-tilt data-zoom="../assets/vto-new-1.jpg" data-group="vto" data-cap="沙滩外景 — 星星字母印花一字肩与灰白蕾丝纹理还原">
+          <div class="vto-media">
+            <img id="vto-img-1" src="../assets/vto-new-1.jpg" alt="VTO 海边一字肩星星印花上衣与蕾丝短裙成图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <span class="vto-cap" id="vto-cap-1">沙滩外景 · 星星字母印花一字肩与蕾丝纹理</span>
+        </div>
+
+        <div class="vto-card" data-scale-reveal style="--d:90ms" data-tilt data-zoom="../assets/vto-new-2.jpg" data-group="vto" data-cap="热带草坪 — 浅蓝 T 恤双猫烫钻细节与强日光阴影融合">
+          <div class="vto-media">
+            <img id="vto-img-2" src="../assets/vto-new-2.jpg" alt="VTO 海边草坪浅蓝猫咪烫钻 T 恤成图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <span class="vto-cap" id="vto-cap-2">热带草坪 · 浅蓝双猫烫钻与强日光阴影融合</span>
+        </div>
+
+        <div class="vto-card" data-scale-reveal style="--d:180ms" data-tilt data-zoom="../assets/vto-new-3.jpg" data-group="vto" data-cap="椰林木屋 — 碎花连衣裙蕾丝领口、收腰丝带与裙摆垂感">
+          <div class="vto-media">
+            <img id="vto-img-3" src="../assets/vto-new-3.jpg" alt="VTO 椰林木屋碎花绑带连衣裙成图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <span class="vto-cap" id="vto-cap-3">椰林木屋 · 碎花连衣裙蕾丝领口与收腰丝带</span>
+        </div>
+      </div>
+
+      <div class="stage-controls" data-reveal style="--d:80ms">
+        <span class="stage-caption" id="vto-bar-cap">商业虚拟试穿实拍成图<span class="no-print"> · 点击任意照片可全屏查看细节</span></span>
+        <div class="seg-control">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-vto-set="resort">海边女装新作</button>
+          <button type="button" data-vto-set="cn">秋冬同款套图</button>
+        </div>
+      </div>
+
+      <div class="tech-drawer" data-reveal style="--d:120ms">
+        <div class="tech-drawer-head">
+          <span class="mono">vto / 提示词设计规范.md — TASK / CHANGES / UNCHANGED 结构化约束</span>
+          <button type="button" class="copy-mini" id="copy-prompt-btn">复制片段</button>
+        </div>
+        <pre class="mono-code" id="vto-prompt"><span class="dim"># TASK</span>
+Virtual try-on: Dress image1:[MODEL] in image2:[GARMENT] while preserving print graphics, lace trim and natural sunlight
+
+<span class="dim"># CHANGES</span>
+1. Garment fit: transfer exact chest print / rhinestone motif, waist ribbon lacing and sheer hem drape to match body pose
+
+<span class="dim"># UNCHANGED</span>
+1. CRITICAL: keep model identity, hair flow, beach/resort daylight direction and realistic cast shadows unchanged</pre>
+      </div>
+      <p class="footnote">贡献说明：前端原型基于 AI Studio React 模板起步，本人独立完成后续多模型代理、2×2 分块放大、视频接入、Supabase 积分后台与商业提示词规范。</p>
+    </div>
+  </section>
+  <section class="stage alt print-break" id="vision-sop">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        D · 多模态工作流与本地离线原型</span>
+        <h2 class="stage-title">Vision SOP 项目交接工作台</h2>
+        <p class="stage-lead">
+          把 GitHub 仓库、文档和长操作录屏汇总到同一个交接工作区。支持本地纯 CPU 自动精炼录屏（剔除静态等待且保留完整讲解），生成带出处引用与操作前/中/后三帧对照的 SOP，并可一键分享给接手人。
+        </p>
+        <div class="spec-row">
+          <span class="spec-chip"><strong>Next.js + FastAPI + pgvector</strong></span>
+          <span class="spec-chip"><strong>纯本机 CPU 运行</strong> · 零云端 API 费用</span>
+          <span class="spec-chip"><strong>Chrome 录制扩展</strong> + 三帧对照 SOP</span>
+        </div>
+      </div>
+
+      <div class="device-frame" data-scale-reveal>
+        <div class="device-bar">
+          <span class="mono-dots"><i></i><i></i><i></i></span>
+          <span class="device-url">vision-sop · Next.js + FastAPI + PostgreSQL/pgvector</span>
+          <span style="width:36px"></span>
+        </div>
+        <div class="device-screen" data-zoom="../assets/vision-sop-rendered.png" data-cap="已渲染紧凑媒体与 12 步操作前/中/后三帧 SOP — 自动剔除静默等待段并保留全部讲解">
+          <img id="vs-img" src="../assets/vision-sop-rendered.png" alt="Vision SOP 渲染后紧凑视频与三帧 SOP 核验界面" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+      </div>
+
+      <div class="stage-controls" data-reveal style="--d:80ms">
+        <span class="stage-caption" id="vs-cap">已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP</span>
+        <div class="seg-control">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-sw="vs-img" data-ct="vs-cap" data-src="../assets/vision-sop-rendered.png" data-cap="已渲染 0:44 紧凑媒体与 12 步操作前/中/后三帧 SOP">渲染与三帧 SOP</button>
+          <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="../assets/vision-sop-refinement.png" data-cap="录屏精炼审阅页 — 自动标出无语音静态等待段，保留全部语音">精炼审阅</button>
+          <button type="button" data-sw="vs-img" data-ct="vs-cap" data-src="../assets/vision-sop-overview.png" data-cap="项目总览页 — GitHub 仓库同步、文档证据与交接风险项">项目总览</button>
+        </div>
+      </div>
+
+      <div class="digest-row" data-reveal style="--d:110ms">
+        <div class="digest-card">
+          <h4>视觉 + 语音双重校验</h4>
+          <p>用 OpenCV 检测画面长时间静止段，再叠加词级语音时间戳保护，确保剪掉等待画面但不剪断任何一句讲解。</p>
+        </div>
+        <div class="digest-card">
+          <h4>纯本地轻量化选型</h4>
+          <p>对比多款开源语音与识别方案后选用轻量 <code>Paraformer-zh</code> 配合 <code>PP-OCRv6</code> 提取界面文字，普通电脑无显卡也可离线运行。</p>
+        </div>
+        <div class="digest-card">
+          <h4>端到端交接交付</h4>
+          <p>配套自研 Chrome 录制扩展、异步 FFmpeg 渲染队列与带过期控制的只读分享页，接手人打开即看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stage light" id="work-log">
+    <div class="container">
+      <div class="stage-header" data-reveal>
+        E · 企业工程落地与效果排错（华世智能 · 已脱敏）</span>
+        <h2 class="stage-title">Dify 工作流、Python 轻量服务与效果调优</h2>
+        <p class="stage-lead">
+          在正经公司从 Dify 工作流编排做到 Python 轻量服务落地，具备 RAG 检索、文档解析、语音真机验收与大模型推理速度评测的工程基础。
+        </p>
+      </div>
+
+      <div class="bento-2x2">
+        <article class="hr-card" data-glow data-reveal style="--d:0ms">
+          <div>
+            <div class="hc-meta">
+              <span>01 / AI 销售助手</span>
+              <span class="hc-role">接手改造 · 效果排错</span>
+            </div>
+            <div class="hc-result">清理假 AI 与空壳缺陷，落地防幻觉查表引用</div>
+            <div class="hc-name">多行业对话助手重构与端到端真机验收</div>
+            <ul class="hc-pts">
+              <li>接手早期版本完成多租户权限改造，针对模型爱编造条款的问题，改为程序查表拼装引用并做数字归一核对，彻底拦截乱编。</li>
+              <li>逐模块复测清理历史故障与用假规则冒充模型的缺陷，完成高并发稳定性压测、重启无丢数与安卓真机原声验收。</li>
+            </ul>
+          </div>
+          <div class="hc-tags">
+            <span>FastAPI</span><span>WeKnora</span><span>Cross-Encoder</span><span>真机验收</span>
+          </div>
+        </article>
+
+        <article class="hr-card" data-glow data-reveal style="--d:80ms">
+          <div>
+            <div class="hc-meta">
+              <span>02 / 双引擎 RAG 平台</span>
+              <span class="hc-role">主力开发 · 线上热修</span>
+            </div>
+            <div class="hc-result">Dify + RAGFlow 文档切分与接口权限热修</div>
+            <div class="hc-name">多阶段文档预处理流水线与前端业务功能迭代</div>
+            <ul class="hc-pts">
+              <li>落地多阶段异步文档切分，防止跨大章节合并切碎语义；在不动原库表结构的前提下为 Vue 3 用户台补齐分类与标签，平稳支撑近百个业务知识库。</li>
+              <li>线上巡检主动发现公网 <code>/api/documents</code> 未授权暴露风险，补齐网关令牌注入、权限隔离与一键回滚，自动化回归零破坏。</li>
+            </ul>
+          </div>
+          <div class="hc-tags">
+            <span>Dify</span><span>RAGFlow</span><span>Redis/RQ</span><span>Vue 3</span><span>Nginx</span>
+          </div>
+        </article>
+
+        <article class="hr-card" data-glow data-reveal style="--d:140ms">
+          <div>
+            <div class="hc-meta">
+              <span>03 / 工作流与文档解析</span>
+              <span class="hc-role">脚本维护 · 盲区排错</span>
+            </div>
+            <div class="hc-result">脚本化管理 Dify 迭代，定位 Word 解析漏字盲区</div>
+            <div class="hc-name">仿真评测样本构建、原生 DOCX 回退与复核校验</div>
+            <ul class="hc-pts">
+              <li>针对敏感文档无法直接外测的约束，自行构造仿真样本迭代优化 Dify 检索与写作工作流，并用脚本管理版本做到可 diff、可回滚。</li>
+              <li>实测发现 Dify 默认提取器会静默吞掉 Word 文本框与页眉，改为原生 DOCX 解析回退并叠加 <code>temperature=0</code> 复核防同义改写。</li>
+            </ul>
+          </div>
+          <div class="hc-tags">
+            <span>Dify 1.11</span><span>GraphRAG</span><span>python-docx</span><span>离线镜像</span>
+          </div>
+        </article>
+
+        <article class="hr-card" data-glow data-reveal style="--d:200ms">
+          <div>
+            <div class="hc-meta">
+              <span>04 / 模型评测与 OCR 质检</span>
+              <span class="hc-role">独立开发 · 评测纠偏</span>
+            </div>
+            <div class="hc-result">修正大模型速度评测失真，交付人工质检 OCR 台</div>
+            <div class="hc-name">流式防失真压测工具与多页拆页容错 Web 服务</div>
+            <ul class="hc-pts">
+              <li>排查出旧压测脚本把 SSE 分片误计 token 且未防 Prefix Cache 命中的严重口径失真，重写压测脚本测出真实吞吐基线并定位串行瓶颈。</li>
+              <li>把多页 OCR 偶发服务端报错改造为拆页隔离容错，交付带逐页留痕回源与人工质检回填界面的容器化 Web 服务。</li>
+            </ul>
+          </div>
+          <div class="hc-tags">
+            <span>vLLM</span><span>Python 评测</span><span>PaddleOCR-VL</span><span>Docker</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="closing">
+    <div class="container">
+      <h2 data-reveal>所有原型与实机录像均支持面试现场演示</h2>
+      <p data-reveal style="--d:60ms">深圳 / 广州 · AI 陪伴、虚拟人、AI 硬件与游戏 AI 交互原型 · 欢迎直接聊具体产品</p>
+      <div class="hero-cta" data-reveal style="--d:110ms">
+        <button type="button" class="btn-black" data-copy="15622294127" data-toast="手机号 15622294127 已复制">复制手机：15622294127</button>
+        <a class="btn-light" href="mailto:1875150694@qq.com">发邮件：1875150694@qq.com</a>
+        <a class="btn-light" href="https://github.com/jazoe-1" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button type="button" class="btn-light no-print" onclick="window.print()">打印 / 保存 PDF</button>
+      </div>
+      <div class="closing-meta">
+        钟国发 · 深圳职业技术学院 2026 届（大专）· 15622294127 ·
+        <a href="mailto:1875150694@qq.com">1875150694@qq.com</a> ·
+        <a href="https://jazoe-1.github.io/interactive/" target="_blank" rel="noreferrer">jazoe-1.github.io/interactive</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lb-close" id="lb-close">关闭 ESC</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">‹</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-cap" id="lb-cap"></div>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isPrint = window.matchMedia('print').matches;
+      if (!reducedMotion && !isPrint) {
+        document.documentElement.classList.add('js-ready');
+      }
+
+      /* 1. Toast + Copy */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const val = el.getAttribute('data-copy');
+          if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val).then(() => showToast(el.getAttribute('data-toast') || '已复制')).catch(() => showToast(val));
+          }
+        });
+      });
+
+      const copyPromptBtn = document.getElementById('copy-prompt-btn');
+      const vtoPrompt = document.getElementById('vto-prompt');
+      if (copyPromptBtn && vtoPrompt) {
+        copyPromptBtn.addEventListener('click', () => {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(vtoPrompt.textContent).then(() => {
+            copyPromptBtn.textContent = '已复制 ✓';
+            showToast('提示词结构已复制');
+            setTimeout(() => { copyPromptBtn.textContent = '复制片段'; }, 1800);
+          });
+        });
+      }
+
+      /* 2. Count-up numbers (snap cleanly on print) */
+      const countEls = Array.from(document.querySelectorAll('[data-count]'));
+      function snapCounts() {
+        countEls.forEach((el) => {
+          const target = Number(el.getAttribute('data-count'));
+          const suffix = el.getAttribute('data-suffix') || '';
+          el.textContent = target.toLocaleString('en-US') + suffix;
+        });
+      }
+      window.addEventListener('beforeprint', snapCounts);
+      if (!reducedMotion && !isPrint && !navigator.webdriver) {
+        countEls.forEach((el) => {
+          const target = Number(el.getAttribute('data-count'));
+          const suffix = el.getAttribute('data-suffix') || '';
+          const start = performance.now();
+          const dur = 880;
+          function tick(now) {
+            if (window.matchMedia('print').matches) { snapCounts(); return; }
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      /* 3. Scroll Reveal */
+      const revealEls = document.querySelectorAll('[data-reveal], [data-scale-reveal]');
+      if ('IntersectionObserver' in window && !reducedMotion && !isPrint) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('in-view'));
+      }
+
+      /* 4. Topbar auto light/dark glass switch + scroll progress + scroll-spy + Note9 parallax */
+      const topbar = document.getElementById('topbar');
+      const progressFill = document.getElementById('progress-fill');
+      const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+      const navSections = navLinks
+        .map((a) => ({ link: a, el: document.getElementById(a.getAttribute('data-nav')) }))
+        .filter((s) => s.el);
+      const darkSections = Array.from(document.querySelectorAll('[data-dark-section]'));
+      const lsPhone = document.getElementById('ls-phone');
+
+      let ticking = false;
+      function onScroll() {
+        ticking = false;
+        const y = window.scrollY || document.documentElement.scrollTop;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressFill) progressFill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+
+        // Auto-invert topbar when over pure-black Lapwing section
+        if (topbar) {
+          const inDark = darkSections.some((sec) => {
+            const r = sec.getBoundingClientRect();
+            return r.top <= 56 && r.bottom >= 52;
+          });
+          topbar.classList.toggle('dark-mode', inDark);
+        }
+
+        // Scroll-spy active pill
+        let cur = null;
+        const probe = y + window.innerHeight * 0.34;
+        for (const s of navSections) {
+          if (s.el.offsetTop <= probe) cur = s;
+        }
+        navSections.forEach((s) => s.link.classList.toggle('active', s === cur));
+
+        // Gentle parallax on Samsung Note9 device
+        if (lsPhone && !reducedMotion && window.innerWidth > 720 && lsPhone.classList.contains('in-view')) {
+          const r = lsPhone.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (r.bottom > 0 && r.top < vh) {
+            const shift = Math.max(-16, Math.min(16, ((r.top + r.height * 0.5 - vh * 0.5) / vh) * 28));
+            lsPhone.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+      }, { passive: true });
+      onScroll();
+
+      /* 5. Subtle 3D tilt (VTO cards) + monochrome radial spotlight (Huashi cards) */
+      if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('[data-tilt]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = 'translateY(-6px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 4).toFixed(2) + 'deg)';
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        document.querySelectorAll('[data-glow]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      }
+
+      /* 6. Apple Segmented Sliding Pill */
+      function positionPill(group) {
+        const pill = group.querySelector('.seg-pill');
+        const active = group.querySelector('button.active');
+        if (!pill || !active) return;
+        pill.style.width = active.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + (active.offsetLeft - 4) + 'px)';
+      }
+
+      const segGroups = Array.from(document.querySelectorAll('.seg-control'));
+      const syncAllPills = () => segGroups.forEach(positionPill);
+      window.addEventListener('load', syncAllPills);
+      window.addEventListener('resize', syncAllPills);
+      requestAnimationFrame(syncAllPills);
+
+      document.querySelectorAll('[data-sw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
+          const img = document.getElementById(btn.getAttribute('data-sw'));
+          const cap = document.getElementById(btn.getAttribute('data-ct'));
+          const src = btn.getAttribute('data-src');
+          const txt = btn.getAttribute('data-cap');
+
+          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          positionPill(btn.parentElement);
+
+          if (img && src) {
+            img.classList.add('fading');
+            setTimeout(() => {
+              img.src = src;
+              img.parentElement.setAttribute('data-zoom', src);
+              if (txt) img.parentElement.setAttribute('data-cap', txt);
+              const done = () => img.classList.remove('fading');
+              if (img.complete) requestAnimationFrame(done);
+              else img.onload = done;
+            }, 150);
+          }
+          if (cap && txt) cap.textContent = txt;
+        });
+      });
+
+      const VTO_SETS = {
+        resort: {
+          bar: '商业虚拟试穿实拍成图 · 点击任意照片可全屏查看细节',
+          items: [
+            { src: '../assets/vto-new-1.jpg', cap: '沙滩外景 · 星星字母印花一字肩与蕾丝纹理' },
+            { src: '../assets/vto-new-2.jpg', cap: '热带草坪 · 浅蓝双猫烫钻与强日光阴影融合' },
+            { src: '../assets/vto-new-3.jpg', cap: '椰林木屋 · 碎花连衣裙蕾丝领口与收腰丝带' }
+          ]
+        },
+        cn: {
+          bar: '秋冬同款跨场景套图 · 棚拍与自然光外景服装一致性',
+          items: [
+            { src: '../assets/vto-cn-1.jpg', cap: '棚拍对镜 · 藏蓝衬衫、灰针织披肩与格纹包' },
+            { src: '../assets/vto-cn-2.jpg', cap: '石阶外景 · 同套服装与人物自然光迁移' },
+            { src: '../assets/vto-cn-3.jpg', cap: '街头近景 · 面料垂感、包扣纹路与细节衔接' }
+          ]
+        }
+      };
+
+      document.querySelectorAll('[data-vto-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
+          const set = VTO_SETS[btn.getAttribute('data-vto-set')];
+          if (!set) return;
+          btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          positionPill(btn.parentElement);
+
+          set.items.forEach((it, idx) => {
+            const img = document.getElementById('vto-img-' + (idx + 1));
+            const cap = document.getElementById('vto-cap-' + (idx + 1));
+            const card = img && img.closest('.vto-card');
+            if (!img || !card) return;
+            setTimeout(() => {
+              card.classList.add('swapping');
+              setTimeout(() => {
+                img.src = it.src;
+                card.setAttribute('data-zoom', it.src);
+                card.setAttribute('data-cap', it.cap);
+                if (cap) cap.textContent = it.cap;
+                const done = () => card.classList.remove('swapping');
+                if (img.complete) requestAnimationFrame(done);
+                else img.onload = done;
+              }, 140);
+            }, idx * 55);
+          });
+          const barCap = document.getElementById('vto-bar-cap');
+          if (barCap) barCap.textContent = set.bar;
+        });
+      });
+
+      /* 7. Lightbox */
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      let lbList = [];
+      let lbIdx = 0;
+
+      function renderLb() {
+        const cur = lbList[lbIdx];
+        if (!cur) return;
+        lbImg.src = cur.src;
+        lbCap.textContent = cur.cap || '';
+        const multi = lbList.length > 1;
+        lbPrev.classList.toggle('show', multi);
+        lbNext.classList.toggle('show', multi);
+      }
+
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const grp = el.getAttribute('data-group');
+          if (grp) {
+            const peers = Array.from(document.querySelectorAll('[data-group="' + grp + '"]'));
+            lbList = peers.map((p) => ({ src: p.getAttribute('data-zoom'), cap: p.getAttribute('data-cap') || '' }));
+            lbIdx = Math.max(0, peers.indexOf(el));
+          } else {
+            lbList = [{ src: el.getAttribute('data-zoom'), cap: el.getAttribute('data-cap') || '' }];
+            lbIdx = 0;
+          }
+          renderLb();
+          lb.classList.add('open');
+        });
+      });
+
+      function closeLb() { lb.classList.remove('open'); }
+      function stepLb(d) { if (lbList.length > 1) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; renderLb(); } }
+
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbClose) closeLb(); });
+      lbPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLb(-1); });
+      lbNext.addEventListener('click', (e) => { e.stopPropagation(); stepLb(1); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') stepLb(-1);
+        else if (e.key === 'ArrowRight') stepLb(1);
+      });
+    })();
+  </script>
+</body>
+</html>
